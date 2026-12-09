@@ -1,0 +1,102 @@
+# Jurisdiction settings for the RP Calculator
+#
+# Settings are layered. A value set under `defaults` (national) is used
+# unless the jurisdiction's EPA region overrides it under `regions`, and the
+# region's value is used unless the jurisdiction overrides it under
+# `jurisdictions`. Permit writers can still change the editable values
+# (dilution, confidence, percentile, receiving-water inputs) for a single
+# analysis in the app; those changes are not saved here.
+#
+# A state, territory or tribe becomes selectable on the landing page only
+# when it is listed under `jurisdictions` with `enabled: true`. Everything
+# else on the map and in the tribal list is shown faded.
+#
+# Keys under `jurisdictions`:
+#   states and territories  two-letter postal code (PR, WA, ...)
+#   tribes                  the ENTITY_ABBR used in EPA's criteria database
+#                           (LUM, PUYA, ...); see config/tribes_with_wqs.csv
+#
+# The info button on the permit search page shows the merged settings for
+# the selected jurisdiction and where each value came from.
+
+defaults:
+  rp:
+    # No dilution unless a mixing zone is granted.
+    dilution_ratio: 1
+  # Confidence level, target percentile and receiving-water defaults differ
+  # between permitting authorities, so each jurisdiction (or its region)
+  # must set them. The app will not start if an enabled jurisdiction is
+  # missing one:
+  #   rp.confidence_level, rp.target_percentile,
+  #   receiving_water.hardness_mg_l, receiving_water.ph_su,
+  #   receiving_water.temperature_c
+
+regions:
+  "1":  { name: EPA Region 1 }
+  "2":  { name: EPA Region 2 }
+  "3":  { name: EPA Region 3 }
+  "4":  { name: EPA Region 4 }
+  "5":  { name: EPA Region 5 }
+  "6":  { name: EPA Region 6 }
+  "7":  { name: EPA Region 7 }
+  "8":  { name: EPA Region 8 }
+  "9":  { name: EPA Region 9 }
+  "10": { name: EPA Region 10 }
+
+jurisdictions:
+  PR:
+    name: Puerto Rico
+    type: territory
+    region: 2
+    enabled: true
+
+    # Facilities shown on the permit search page: permit IDs starting with
+    # one of these prefixes.
+    permit_prefixes: [PR]
+    default_permit: PR0001031
+
+    # Projected maximum effluent concentration (TSD method)
+    rp:
+      confidence_level: 0.95
+      target_percentile: 0.95
+
+    # Used for hardness-dependent metals and the total ammonia nitrogen
+    # formula when no site data is entered.
+    receiving_water:
+      hardness_mg_l: 100
+      ph_su: 6.0
+      temperature_c: 30
+
+    wqs:
+      title: Puerto Rico Water Quality Standards
+      url: https://www.epa.gov/sites/default/files/2014-12/documents/prwqs.pdf
+
+    # Crosswalk from ICIS parameter codes to this jurisdiction's criteria.
+    crosswalk: data/crosswalk_v2.csv
+
+    # Water Type choices on the search and standalone pages. `classes` are
+    # the USE_CLASS_NAME_LOCATION_ETC values each choice selects in the
+    # crosswalk. "All" is always offered as well.
+    water_types:
+      - label: Class SB
+        value: class SB waters
+        classes: [class SB waters]
+      - label: Class SD
+        value: SD
+        classes: [class SD waters, class SD waters- drinking water]
+      - label: Class SG
+        value: SG
+        classes: [class SG waters, class SG waters- drinking water]
+      - label: Surface Waters
+        value: surface waters
+        classes: [surface waters]
+    default_water_type: class SB waters
+
+    # The receiving-water inputs (hardness, pH, temperature) are shown only
+    # when one of these water types is selected.
+    receiving_water_inputs_for: [SD]
+
+    notes: >
+      Hardness-dependent metals use the Puerto Rico freshwater (Class SD)
+      equations. Total ammonia nitrogen uses the pH- and
+      temperature-dependent formula in PRWQS Rule 1303.2(C)(2)(l).

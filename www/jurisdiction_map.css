@@ -1,0 +1,99 @@
+/* Landing page: jurisdiction map and tribal list */
+
+.jmap-wrap { position: relative; }
+.jmap { width: 100%; height: auto; display: block; overflow: visible; }
+
+.jmap .jur {
+  stroke: #ffffff;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s ease, fill 0.15s ease, filter 0.15s ease;
+}
+.jmap .jur.off { fill: #dfe3e7; stroke-width: 0.6; }
+.jmap .jur.on  { fill: #07648d; cursor: pointer; }
+.jmap .jur.on:hover,
+.jmap .jur.on:focus {
+  fill: #054c6b;
+  transform: scale(1.18);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
+  outline: none;
+}
+
+.jmap .region-outline {
+  fill: none;
+  stroke: #8a959e;
+  stroke-width: 1.1;
+  pointer-events: none;
+}
+.jmap .region-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #5f6b73;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  paint-order: stroke;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.jmap .inset-frame { fill: none; stroke: #c9ced3; stroke-width: 1; }
+.jmap .inset-label {
+  font-size: 10px;
+  fill: #5f6b73;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.jmap-tip {
+  position: absolute;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid #c9ced3;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  display: none;
+  z-index: 10;
+}
+.jmap-tip .tip-status { color: #5f6b73; font-size: 12px; }
+
+.jmap-legend { font-size: 13px; color: #5f6b73; margin-top: 6px; }
+.jmap-legend .swatch {
+  display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+  vertical-align: -1px; margin: 0 4px 0 12px;
+}
+
+/* Tribal list */
+.tribe-panel {
+  border: 1px solid #e4e7ea;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: left;
+}
+.tribe-panel h4 { font-size: 1.05rem; margin: 0 0 6px 0; }
+.tribe-scroll { max-height: 470px; overflow-y: auto; margin-top: 8px; }
+.tribe-region {
+  font-size: 12px; font-weight: 600; color: #5f6b73;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  margin: 10px 0 2px 0;
+}
+.tribe-item {
+  display: block; width: 100%; text-align: left;
+  border: none; background: none; border-radius: 4px;
+  padding: 3px 6px; font-size: 13px; line-height: 1.3;
+}
+.tribe-item.off { color: #9aa3ab; cursor: default; }
+.tribe-item.on  { color: #07648d; font-weight: 600; cursor: pointer; }
+.tribe-item.on:hover, .tribe-item.on:focus { background: #e6f0f5; outline: none; }
+
+/* Jurisdiction strip on the search / standalone pages */
+.jur-strip {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: -6px 0 12px 0;
+}
+.jur-strip .jur-name { font-size: 1.25rem; font-weight: 600; }
+.jur-strip .jur-region { color: #5f6b73; }

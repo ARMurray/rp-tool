@@ -17,6 +17,29 @@ library(plotly)
 
 # Load helper functions
 source("R/functions.R")
+source("R/jurisdictions.R")
+
+# ── Jurisdiction settings (config/jurisdictions.yml) ─────────────────────────
+# Defaults, water types, permit prefixes and WQS links per state, territory
+# or tribe. Only jurisdictions with `enabled: true` can be picked on the
+# landing map. See R/jurisdictions.R.
+JUR_CONFIG <- load_jurisdiction_config("config/jurisdictions.yml")
+landing_map_df <- load_landing_map("config/landing_map.csv")
+tribes_df <- load_tribes("config/tribes_with_wqs.csv")
+
+# The app loads one crosswalk at startup, so every enabled jurisdiction must
+# share it until crosswalks are loaded per jurisdiction.
+CROSSWALK_PATH <- unique(vapply(
+  JUR_CONFIG$jurisdictions[enabled_jurisdictions(JUR_CONFIG)],
+  `[[`, "", "crosswalk"
+))
+if (length(CROSSWALK_PATH) != 1) {
+  stop(
+    "config/jurisdictions.yml: enabled jurisdictions use different crosswalk ",
+    "files, which this version of the app does not support yet.",
+    call. = FALSE
+  )
+}
 
 # Write directory for tinytex
 texmf_var <- file.path(Sys.getenv("HOME"), ".TinyTeX", "texmf-var")
@@ -165,7 +188,7 @@ prior_limit_info <- function(obs, wqs_unit) {
 #      to the Manual row while preserving intentional dual labels (pH
 #      min/max) that share the same join method.
 crosswalk <- read_csv(
-  "data/crosswalk_v2.csv",
+  CROSSWALK_PATH,
   col_types = cols(parameter_code = col_character())
 ) %>%
   mutate(parameter_code = str_pad(parameter_code, 5, "left", pad = "0")) %>%
@@ -312,6 +335,10 @@ ui <- fluidPage(
   # previously touched the edge); applies uniformly across pages.
   style = "padding-top: 12px;",
   useShinyjs(),
+  tags$head(
+    tags$link(rel = "stylesheet", href = "jurisdiction_map.css"),
+    tags$script(src = "jurisdiction_map.js")
+  ),
   #theme = bslib::bs_theme(),
   theme = bslib::bs_theme(
     bg = "#ffffff",
@@ -327,14 +354,16 @@ ui <- fluidPage(
     titlePanel(
       title = span(
         img(src = "epa_logo.png", height = 75, style = "margin-right: 15px;"),
-        "Puerto Rico Reasonable Potential (RP) Calculator",
+        # Jurisdiction name (e.g. "Puerto Rico") once one is picked
+        textOutput("title_jurisdiction", inline = TRUE),
+        "Reasonable Potential (RP) Calculator",
         tags$small(
           class = "text-muted",
           style = "font-size: 45%; margin-left: 10px;",
           paste0("v", APP_VERSION)
         )
       ),
-      windowTitle = "Puerto Rico RP Calculator"
+      windowTitle = "RP Calculator"
     ),
     div(
       style = "display: flex; gap: 8px; margin-top: 20px; margin-right: 20px;",
@@ -411,8 +440,70 @@ server <- function(input, output, session) {
     saved_date_start = NULL,
     saved_date_end = NULL,
     saved_npdes_forms = NULL,
-    saved_water_type = NULL
+    saved_water_type = NULL,
+    # Jurisdiction picked on the landing map (key in config/jurisdictions.yml)
+    jurisdiction = NULL
   )
+
+  # ── Jurisdiction ────────────────────────────────────────────────────────────
+  # Merged settings for the picked jurisdiction: list(id, settings, source).
+  jur <- reactive({
+    req(rv$jurisdiction)
+    jurisdiction_settings(JUR_CONFIG, rv$jurisdiction)
+  })
+  # Settings read once when a page renders (no reactive dependency, for the
+  # same reason select_ui() isolates rv$saved_*).
+  jur_s <- function() isolate(jur())$settings
+
+  output$title_jurisdiction <- renderText({
+    if (is.null(rv$jurisdiction) || current_page() == "landing") {
+      ""
+    } else {
+      paste0(jur()$settings$name, " ")
+    }
+  })
+
+  observeEvent(input$pick_jurisdiction, {
+    id <- input$pick_jurisdiction
+    if (!id %in% enabled_jurisdictions(JUR_CONFIG)) {
+      return()
+    }
+    # A different jurisdiction: forget search-page choices from the last one
+    # (permit, water type) so its own defaults apply.
+    if (!identical(id, rv$jurisdiction)) {
+      rv$saved_permit_id <- NULL
+      rv$saved_water_type <- NULL
+      rv$saved_npdes_forms <- NULL
+    }
+    rv$jurisdiction <- id
+    current_page("select")
+  })
+
+  observeEvent(input$show_jurisdiction_info, {
+    showModal(jurisdiction_info_modal(jur(), crosswalk))
+  })
+
+  observeEvent(input$change_jurisdiction, {
+    current_page("landing")
+  })
+
+  # Strip at the top of the search and standalone pages: name, region,
+  # settings info button, link back to the map.
+  jurisdiction_strip <- function() {
+    s <- jur_s()
+    div(
+      class = "jur-strip",
+      span(class = "jur-name", s$name),
+      span(class = "jur-region", s$region_name),
+      actionButton(
+        "show_jurisdiction_info",
+        "Settings",
+        icon = icon("circle-info"),
+        class = "btn-sm btn-outline-primary"
+      ),
+      actionLink("change_jurisdiction", "Change jurisdiction")
+    )
+  }
 
   # Reactive wrapper around global_permit_data so it can be refreshed
   permit_data_rv <- reactiveVal(global_permit_data)
@@ -476,8 +567,13 @@ server <- function(input, output, session) {
     req(current_page() == "select")
     pd <- permit_data_rv()
     req(!is.null(pd) && nrow(pd) > 0)
+    # Only the picked jurisdiction's permits (by permit-number prefix)
+    s <- jur_s()
+    prefixes <- unlist(s$permit_prefixes)
+    keep <- Reduce(`|`, lapply(prefixes, function(p) startsWith(pd$SourceID, p)))
+    pd <- pd[keep, , drop = FALSE]
     choice_list <- setNames(pd$SourceID, pd$display_label)
-    restored_id <- isolate(rv$saved_permit_id) %||% "PR0001031"
+    restored_id <- isolate(rv$saved_permit_id) %||% s$default_permit %||% ""
     session$onFlushed(function() {
       updateSelectizeInput(
         session,
@@ -542,6 +638,11 @@ server <- function(input, output, session) {
 
   # --- PAGE ROUTING ---
   output$page_content <- renderUI({
+    # Pages after the landing map need a jurisdiction; without one (e.g. a
+    # stale navigation event) fall back to the map.
+    if (current_page() != "landing" && is.null(isolate(rv$jurisdiction))) {
+      return(landing_ui())
+    }
     switch(
       current_page(),
       "landing" = landing_ui(),
@@ -554,90 +655,89 @@ server <- function(input, output, session) {
 
   # --- UI PAGE DEFINITIONS ---
   landing_ui <- function() {
+    n_tribes_on <- sum(tribes_df$id %in% enabled_jurisdictions(JUR_CONFIG))
     div(
-      class = "container",
-      style = "margin-top: 50px; text-align: center;",
-      br(),
+      class = "container-fluid",
+      style = "max-width: 1400px; margin-top: 10px;",
       p(
-        "This application is designed to aid permit writers in determining if reasonable potential exists for effluent discharging from NPDES permitted facilities to exceed published water quality standards. For detailed information on how to use this application, refer to the User Guide which can be accessed in the top right corner."
+        style = "max-width: 1000px;",
+        "This application helps permit writers determine whether effluent from an NPDES permitted facility has reasonable potential to exceed water quality standards. For details, see the User Guide in the top right corner."
       ),
-      br(),
-      br(),
-      h2("Select Analysis Workflow"),
-      br(),
+      h3("Select a state, territory or tribe"),
+      p(
+        class = "text-muted",
+        "Jurisdictions shown in color are available. Gray ones are not set up yet."
+      ),
       fluidRow(
         column(
-          6,
-          wellPanel(
-            icon("search", "fa-3x"),
-            h4("Calculate RWC Using NPDES Data"),
-            actionButton(
-              "go_npdes",
-              "Connect to ICIS-NPDES",
-              class = "btn-primary"
-            ),
-            br(),
-            br(),
-            if (!is.null(db_last_updated)) {
-              tagList(
-                tags$small(
-                  class = "text-muted",
-                  icon("clock"),
-                  sprintf(
-                    " Data last updated: %s",
-                    db_last_updated$run_timestamp
-                  )
-                ),
-                br(),
-                tags$small(
-                  class = "text-muted",
-                  sprintf(
-                    "%s facilities | %s DMR records",
-                    format(db_last_updated$n_facilities, big.mark = ","),
-                    format(db_last_updated$n_dmr_records, big.mark = ",")
-                  )
-                )
-              )
-            } else {
-              tags$small(class = "text-warning", "⚠ Database status unknown")
-            },
-            br(),
-            p(
-              "Choose this if you have the NPDES ID. You will have the option to add local data if needed."
-            )
+          8,
+          div(
+            class = "jmap-wrap",
+            jurisdiction_map_svg(landing_map_df, JUR_CONFIG),
+            div(class = "jmap-tip")
+          ),
+          div(
+            class = "jmap-legend",
+            span(class = "swatch", style = "background:#07648d; margin-left:0;"),
+            "Available",
+            span(class = "swatch", style = "background:#dfe3e7;"),
+            "Not yet available",
+            span(style = "margin-left: 12px;", "Outlines show EPA regions.")
           )
         ),
         column(
-          6,
-          wellPanel(
-            icon("file-upload", "fa-3x"),
-            h4("Calculate RWC Using Local Data"),
-            actionButton(
-              "go_calc",
-              "Standalone Calculator",
-              class = "btn-primary"
+          4,
+          div(
+            class = "tribe-panel",
+            h4("Tribes"),
+            tags$small(
+              class = "text-muted",
+              sprintf(
+                "%d tribes with standards in EPA's criteria database; %d available.",
+                nrow(tribes_df),
+                n_tribes_on
+              )
             ),
-            br(),
-            br(),
-            p("Choose this if no NPDES ID exists but you have data to use.")
+            tags$input(
+              type = "search",
+              class = "form-control form-control-sm tribe-search",
+              style = "margin-top: 8px;",
+              placeholder = "Search tribes...",
+              `aria-label` = "Search tribes"
+            ),
+            div(class = "tribe-scroll", tribe_list_ui(tribes_df, JUR_CONFIG))
           )
         )
       ),
-      br(),
-      br(),
-      downloadButton(
-        "download_user_guide",
-        "Download User Guide PDF",
-        icon = icon("file-pdf")
-      ),
-      br(),
-      br(),
-      tags$small(class = "text-muted", paste("Version", APP_VERSION))
+      hr(),
+      div(
+        class = "text-muted small",
+        style = "display: flex; gap: 24px; flex-wrap: wrap; align-items: center;",
+        if (!is.null(db_last_updated)) {
+          span(
+            icon("clock"),
+            sprintf(
+              " ICIS data last updated %s: %s facilities, %s DMR records",
+              db_last_updated$run_timestamp,
+              format(db_last_updated$n_facilities, big.mark = ","),
+              format(db_last_updated$n_dmr_records, big.mark = ",")
+            )
+          )
+        } else {
+          span(class = "text-warning", "\u26a0 Database status unknown")
+        },
+        downloadLink(
+          "download_user_guide",
+          tagList(icon("file-pdf"), " Download User Guide PDF")
+        ),
+        span(paste("Version", APP_VERSION))
+      )
     )
   }
 
   standalone_ui <- function() {
-    sidebarLayout(
+    s <- jur_s()
+    tagList(jurisdiction_strip(), sidebarLayout(
       sidebarPanel(
         h4("Standalone Analysis Settings"),
 
@@ -652,13 +752,7 @@ server <- function(input, output, session) {
         selectInput(
           inputId = "water_type_filter",
           label = "Water Type",
-          choices = c(
-            "All" = "all",
-            "Class SB" = "class SB waters",
-            "Class SD" = "SD",
-            "Class SG" = "SG",
-            "Surface Waters" = "surface waters"
-          ),
+          choices = water_type_choices(s),
           selected = "all",
           multiple = TRUE
         ),
@@ -675,11 +769,16 @@ server <- function(input, output, session) {
           accept = ".csv"
         ),
         hr(),
-        numericInput("rp_dr", "Dilution Ratio", value = 1, min = 1),
+        numericInput(
+          "rp_dr",
+          "Dilution Ratio",
+          value = s$rp$dilution_ratio,
+          min = 1
+        ),
         numericInput(
           "confidence_level",
           "Confidence Level",
-          value = 0.95,
+          value = s$rp$confidence_level,
           min = 0.5,
           max = 0.999,
           step = 0.01
@@ -687,24 +786,23 @@ server <- function(input, output, session) {
         numericInput(
           "target_percentile",
           "Target Percentile (upper bound)",
-          value = 0.95,
+          value = s$rp$target_percentile,
           min = 0.8,
           max = 0.999,
           step = 0.01
         ),
         hr(),
-        # In summary_ui(), replace the Hardness Setting + pH/temp blocks with:
 
         tags$hr(),
         conditionalPanel(
           # Show only if Class SD is selected in Water Type multi-select
-          condition = "Array.isArray(input.water_type_filter) && input.water_type_filter.indexOf('SD') >= 0",
-          h5("Receiving Water Inputs (Class SD)"),
+          condition = receiving_water_condition(s),
+          h5("Receiving Water Inputs"),
           # Hardness (numeric only; used for RP calculation)
           numericInput(
             inputId = "hardness_value",
             label = "Hardness (mg/L as CaCO3)",
-            value = 100,
+            value = s$receiving_water$hardness_mg_l,
             min = 1,
             max = 1000,
             step = 1
@@ -718,7 +816,7 @@ server <- function(input, output, session) {
           numericInput(
             inputId = "ph_value",
             label = "Receiving Water pH (SU)",
-            value = 6,
+            value = s$receiving_water$ph_su,
             min = 0,
             max = 14,
             step = 0.1
@@ -726,7 +824,7 @@ server <- function(input, output, session) {
           numericInput(
             inputId = "temp_value",
             label = "Receiving Water Temperature (°C)",
-            value = 30,
+            value = s$receiving_water$temperature_c,
             min = 0,
             max = 50,
             step = 0.1
@@ -742,7 +840,7 @@ server <- function(input, output, session) {
         hr(),
         actionButton(
           "back_home_from_standalone",
-          "← Back to Home",
+          "← Back to Search",
           class = "btn-outline-secondary",
           style = "width:100%;"
         ),
@@ -751,10 +849,11 @@ server <- function(input, output, session) {
         h4("Data Overview"),
         dataTableOutput("coverage_summary")
       )
-    )
+    ))
   }
 
   select_ui <- function() {
+    s <- jur_s()
     # Read the saved search-page state ONCE at render time, without taking
     # a reactive dependency. Without isolate(), every write to rv$saved_*
     # (which happens on every input change) would re-fire the parent
@@ -766,9 +865,10 @@ server <- function(input, output, session) {
       (Sys.Date() - years(5))
     default_date_end <- isolate(rv$saved_date_end) %||% Sys.Date()
     default_npdes <- isolate(rv$saved_npdes_forms) %||% character(0)
-    default_water_type <- isolate(rv$saved_water_type) %||% "class SB waters"
+    default_water_type <- isolate(rv$saved_water_type) %||%
+      s$default_water_type
 
-    sidebarLayout(
+    tagList(jurisdiction_strip(), sidebarLayout(
       sidebarPanel(
         # Show retry UI when facility cache failed to load
         uiOutput("facility_load_status"),
@@ -788,10 +888,14 @@ server <- function(input, output, session) {
         hr(),
         actionButton("back_home", "Return Home"),
         hr(),
-        tags$a(
-          href = "https://www.epa.gov/sites/default/files/2014-12/documents/prwqs.pdf",
-          target = "_blank",
-          "Puerto Rico Water Quality Standards"
+        tags$a(href = s$wqs$url, target = "_blank", s$wqs$title),
+        br(),
+        br(),
+        tags$small(
+          class = "text-muted",
+          "No NPDES ID? ",
+          actionLink("go_calc", "Use the standalone calculator"),
+          " with your own data."
         )
       ),
       mainPanel(
@@ -822,13 +926,7 @@ server <- function(input, output, session) {
                   selectInput(
                     inputId = "water_type_filter",
                     label = "Water Type",
-                    choices = c(
-                      "All" = "all",
-                      "Class SB" = "class SB waters",
-                      "Class SD" = "SD",
-                      "Class SG" = "SG",
-                      "Surface Waters" = "surface waters"
-                    ),
+                    choices = water_type_choices(s),
                     selected = default_water_type,
                     multiple = TRUE
                   )
@@ -846,10 +944,11 @@ server <- function(input, output, session) {
           )
         )
       )
-    )
+    ))
   }
 
   summary_ui <- function() {
+    s <- jur_s()
     fluidPage(
       fluidRow(
         # ── Left panel: settings + run buttons ────────────────────────────────
@@ -861,11 +960,16 @@ server <- function(input, output, session) {
               tags$b("NPDES Forms:"),
               paste(input$npdes_forms, collapse = ", ")
             ),
-            numericInput("rp_dr", "Dilution Ratio", value = 1, min = 1),
+            numericInput(
+          "rp_dr",
+          "Dilution Ratio",
+          value = s$rp$dilution_ratio,
+          min = 1
+        ),
             numericInput(
               "confidence_level",
               "Confidence Level",
-              value = 0.95,
+              value = s$rp$confidence_level,
               min = 0.5,
               max = 0.999,
               step = 0.01
@@ -873,19 +977,19 @@ server <- function(input, output, session) {
             numericInput(
               "target_percentile",
               "Target Percentile (upper bound)",
-              value = 0.95,
+              value = s$rp$target_percentile,
               min = 0.8,
               max = 0.999,
               step = 0.01
             ),
             tags$hr(),
             conditionalPanel(
-              condition = "Array.isArray(input.water_type_filter) && input.water_type_filter.indexOf('SD') >= 0",
-              h5("Receiving Water Inputs (Class SD)"),
+              condition = receiving_water_condition(s),
+              h5("Receiving Water Inputs"),
               numericInput(
                 "hardness_value",
                 "Hardness (mg/L as CaCO3)",
-                value = 100,
+                value = s$receiving_water$hardness_mg_l,
                 min = 1,
                 max = 1000,
                 step = 1
@@ -898,7 +1002,7 @@ server <- function(input, output, session) {
               numericInput(
                 "ph_value",
                 "Receiving Water pH (SU)",
-                value = 6,
+                value = s$receiving_water$ph_su,
                 min = 0,
                 max = 14,
                 step = 0.1
@@ -906,7 +1010,7 @@ server <- function(input, output, session) {
               numericInput(
                 "temp_value",
                 "Receiving Water Temperature (°C)",
-                value = 30,
+                value = s$receiving_water$temperature_c,
                 min = 0,
                 max = 50,
                 step = 0.1
@@ -1047,9 +1151,6 @@ server <- function(input, output, session) {
   observeEvent(input$back_to_start, {
     current_page("landing")
   })
-  observeEvent(input$go_npdes, {
-    current_page("select")
-  })
   observeEvent(input$back_home, {
     current_page("landing")
   })
@@ -1060,7 +1161,7 @@ server <- function(input, output, session) {
     current_page("standalone")
   })
   observeEvent(input$back_home_from_standalone, {
-    current_page("landing")
+    current_page("select")
   })
 
   # Reveal filters and fetch button after loading facility
@@ -1099,24 +1200,13 @@ server <- function(input, output, session) {
       return(unique(crosswalk$USE_CLASS_NAME_LOCATION_ETC))
     }
 
-    base <- character(0)
-    map_one <- function(x) {
-      switch(
-        x,
-        "SD" = c("class SD waters", "class SD waters- drinking water"),
-        "SG" = c("class SG waters", "class SG waters- drinking water"),
-        "class SB waters" = "class SB waters",
-        "surface waters" = "surface waters",
-        character(0)
-      )
-    }
     # "surface waters" carries the PRWQS Rule 1303.1 general standards, which
     # apply to ALL waters regardless of class — temperature, asbestos,
     # radium-226, strontium-90, gross beta. It is not a user-selectable class,
     # so it must always be appended or those criteria silently disappear
     # whenever a specific class is chosen.
     c(
-      unname(unique(unlist(lapply(sel, map_one)))),
+      water_type_classes(jur()$settings, sel),
       "surface waters"
     ) %>%
       unique()
@@ -1364,19 +1454,9 @@ server <- function(input, output, session) {
     selected_water_classes <- if ("all" %in% wt_sel) {
       unique(crosswalk$USE_CLASS_NAME_LOCATION_ETC)
     } else {
-      map_one_wt <- function(x) {
-        switch(
-          x,
-          "SD" = c("class SD waters", "class SD waters- drinking water"),
-          "SG" = c("class SG waters", "class SG waters- drinking water"),
-          "class SB waters" = "class SB waters",
-          "surface waters" = "surface waters",
-          character(0)
-        )
-      }
       # surface waters is selectable; include it only when selected (see the
       # reactive helper above).
-      unname(unique(unlist(lapply(wt_sel, map_one_wt))))
+      water_type_classes(jur_s(), wt_sel)
     }
 
     # ── crosswalk_full: water class only, no form filter ─────────────────────
@@ -2462,19 +2542,9 @@ server <- function(input, output, session) {
     avail_classes <- if ("all" %in% wt_sel) {
       unique(crosswalk$USE_CLASS_NAME_LOCATION_ETC)
     } else {
-      map_one_wt <- function(x) {
-        switch(
-          x,
-          "SD" = c("class SD waters", "class SD waters- drinking water"),
-          "SG" = c("class SG waters", "class SG waters- drinking water"),
-          "class SB waters" = "class SB waters",
-          "surface waters" = "surface waters",
-          character(0)
-        )
-      }
       # surface waters is selectable; include it only when selected (see the
       # reactive helper above).
-      unname(unique(unlist(lapply(wt_sel, map_one_wt))))
+      water_type_classes(jur_s(), wt_sel)
     }
 
     case_labels <- c(
@@ -3079,11 +3149,14 @@ server <- function(input, output, session) {
 
       hardness_setting <- suppressWarnings(as.numeric(input$hardness_value))
       if (!is.finite(hardness_setting)) {
+        hardness_setting <- jur_s()$receiving_water$hardness_mg_l
         showNotification(
-          "Invalid hardness value; using default 100 mg/L as CaCO3.",
+          sprintf(
+            "Invalid hardness value; using default %s mg/L as CaCO3.",
+            hardness_setting
+          ),
           type = "warning"
         )
-        hardness_setting <- 100
       }
 
       limits_filt <- all_metals_limits %>%
@@ -4506,9 +4579,11 @@ server <- function(input, output, session) {
             date_start = as.character(input$date_start),
             date_end = as.character(input$date_end),
             forms = paste(input$npdes_forms, collapse = ", "),
-            dilution_ratio = input$rp_dr %||% 1,
-            confidence_level = input$confidence_level %||% 0.95,
-            target_percentile = input$target_percentile %||% 0.95,
+            dilution_ratio = input$rp_dr %||% jur_s()$rp$dilution_ratio,
+            confidence_level = input$confidence_level %||%
+              jur_s()$rp$confidence_level,
+            target_percentile = input$target_percentile %||%
+              jur_s()$rp$target_percentile,
             # There is no hardness_mode input: the RP always uses the entered
             # hardness, and the range view is the plots-only checkbox. The old
             # `input$hardness_mode %||% "range"` was therefore always "range",
