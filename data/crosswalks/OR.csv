@@ -1,0 +1,387 @@
+NPDES_Pollutant,CRITERION_ID,POLLUTANT_NAME,CRITERION_VALUE,UNIT_NAME,Method,Formula,CRITERIATYPEAQUAHUMHLTH.x,CRITERIATYPEFRESHSALTWATER.x,USE_CLASS_NAME_LOCATION_ETC,NPDES_WQS_Join,parameter_code,CRITERIATYPEAQUAHUMHLTH.y,CRITERIATYPEFRESHSALTWATER.y,USE_CLASS_NAME_LOCATION_ETC_ID,sub_class,rp_method,rp_operator,statistic,criterion_form,criterion_label,no_exceed_rp,rp_note,CRITERIATYPE_ACUTECHRONIC,CRITERIATYPE_WATERORG,use_class_detail,EFFECTIVE_DATE,ENTITY_ABBR
+,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+.alpha.-Endosulfan,55589,alpha-endosulfan,8.9,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34361,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+.alpha.-Endosulfan,55589,alpha-endosulfan,8.9,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,78428,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+.alpha.-Endosulfan,55590,alpha-endosulfan,8.5,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34361,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+.alpha.-Endosulfan,55590,alpha-endosulfan,8.5,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,78428,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+.beta.-Endosulfan,55866,beta-endosulfan,8.9,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34356,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+.beta.-Endosulfan,55867,beta-endosulfan,8.5,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34356,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,1,2,2-tetrachloroethane",54641,"1,1,2,2-tetrachloroethane",0.4,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34516,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,1,2,2-tetrachloroethane",54642,"1,1,2,2-tetrachloroethane",0.12,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34516,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,1,2-trichloroethane",54643,"1,1,2-trichloroethane",16,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34511,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,1,2-trichloroethane",54644,"1,1,2-trichloroethane",0.44,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34511,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,1-dichloroethane",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+"1,1-dichloroethylene",54645,"1,1-dichloroethylene",710,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34501,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,1-dichloroethylene",54646,"1,1-dichloroethylene",230,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34501,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,2,4,5-Tetrachlorobenzene",54271,"tetrachlorobenzene,1,2,4,5-",0.11,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,77734,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,2,4,5-Tetrachlorobenzene",54272,"tetrachlorobenzene,1,2,4,5-",0.11,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,77734,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,2,4-trichlorobenzene",54647,"1,2,4-trichlorobenzene",7,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34551,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,2,4-trichlorobenzene",54648,"1,2,4-trichlorobenzene",6.4,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34551,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,2-dichlorobenzene",54649,"1,2-dichlorobenzene",130,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34536,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,2-dichlorobenzene",54650,"1,2-dichlorobenzene",110,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34536,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,2-dichloroethane",55913,"1,2-dichloroethane",3.7,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,32103,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,2-dichloroethane",55914,"1,2-dichloroethane",0.35,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,32103,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,2-dichloropropane",55915,"1,2-dichloropropane",1.5,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34541,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,2-dichloropropane",55916,"1,2-dichloropropane",0.38,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34541,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,2-diphenylhydrazine",55917,"1,2-diphenylhydrazine",0.02,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34346,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,2-diphenylhydrazine",55918,"1,2-diphenylhydrazine",0.014,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34346,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,3-dichlorobenzene",55921,"1,3-dichlorobenzene (m-dichlorobenzene)",96,ug/L,Concentration,NA,H,NA,"Human health, organism only",NORM_PR,34566,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,3-dichlorobenzene",55922,"1,3-dichlorobenzene (m-dichlorobenzene)",80,ug/L,Concentration,NA,H,NA,"Human health, water + organism",NORM_PR,34566,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,3-dichloropropylene",55923,"1,3-dichloropropene",2.1,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,77163,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,3-dichloropropylene",55924,"1,3-dichloropropene",0.3,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,77163,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"1,4-dichlorobenzene",55925,"1,4-dichlorobenzene",19,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34571,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"1,4-dichlorobenzene",55926,"1,4-dichlorobenzene",16,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34571,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4,5-Trichlorophenol",55927,"2,4,5-trichlorophenol",360,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,61023,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4,5-Trichlorophenol",55927,"2,4,5-trichlorophenol",360,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,77687,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4,5-Trichlorophenol",55928,"2,4,5-trichlorophenol",330,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,61023,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4,5-Trichlorophenol",55928,"2,4,5-trichlorophenol",330,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,77687,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4,6-Trichlorophenol",55929,"2,4,6-trichlorophenol",0.24,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34621,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4,6-Trichlorophenol",55930,"2,4,6-trichlorophenol",0.23,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34621,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4,6-trichlorophenol",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+"2,4-dichlorophenol",55931,"2,4-dichlorophenol",29,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34601,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4-dichlorophenol",55932,"2,4-dichlorophenol",23,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34601,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4-Dichlorophenoxyacetic acid",55372,"chlorophenoxy herbicide (2,4-d)",100,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,39730,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4-dimethylphenol",55933,"2,4-dimethylphenol",85,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34606,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4-dimethylphenol",55934,"2,4-dimethylphenol",76,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34606,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4-dinitrophenol",55935,"2,4-dinitrophenol",530,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34616,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4-dinitrophenol",55936,"2,4-dinitrophenol",62,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34616,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,4-dinitrotoluene",55937,"2,4-dinitrotoluene",0.34,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34611,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"2,4-dinitrotoluene",55938,"2,4-dinitrotoluene",0.084,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34611,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"2,6-dinitrotoluene",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+2-chloroethylvinyl ether,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+2-chloronaphthalene,55939,2-chloronaphthalene,160,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34581,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+2-chloronaphthalene,56039,2-chloronaphthalene,150,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34581,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+2-chlorophenol,56040,2-chlorophenol,15,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34586,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+2-chlorophenol,56041,2-chlorophenol,14,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34586,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+2-nitrophenol,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+"3,3-dichlorobenzidine",55470,"3,3'-dichlorobenzidine",0.0027,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34631,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"3,3-dichlorobenzidine",56042,"3,3'-dichlorobenzidine",0.0028,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34631,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"3,4-benzofluoranthene",55862,benzo(b) fluoranthene,0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34230,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"3,4-benzofluoranthene",55863,benzo(b) fluoranthene,0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34230,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"4,4'-DDD",55471,"4,4'-ddd",3.1e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39310,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"4,4'-DDD",55472,"4,4'-ddd",3.1e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39310,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"4,4'-DDE",55473,"4,4'-dde",2.2e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39320,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"4,4'-DDE",55474,"4,4'-dde",2.2e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39320,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+4-bromophenyl phenyl ether,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+4-chlorophenyl phenyl ether,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+4-nitrophenol,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Acenaphthene,55483,acenaphthene,99,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34205,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Acenaphthene,55579,acenaphthene,95,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34205,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Acenaphthylene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Acrolein,55580,acrolein,0.93,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34210,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Acrolein,55581,acrolein,0.88,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34210,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Acrylonitrile,55582,acrylonitrile,0.025,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34215,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Acrylonitrile,55583,acrylonitrile,0.018,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34215,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Aldrin,55585,aldrin,3,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39330,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Aldrin,55584,aldrin,1.3,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39330,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Aldrin,55586,aldrin,5e-06,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39330,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Aldrin,55587,aldrin,5e-06,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39330,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Anthracene,55841,anthracene,4000,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34220,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Anthracene,55842,anthracene,2900,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34220,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Antimony,55843,antimony,64,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01095,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Antimony,55843,antimony,64,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01097,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Antimony,55843,antimony,64,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01268,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Antimony,55844,antimony,5.1,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01095,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Antimony,55844,antimony,5.1,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01097,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Antimony,55844,antimony,5.1,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01268,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Antimony,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Arsenic,55848,arsenic,340,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,01002,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Arsenic,55847,arsenic,150,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,01002,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Arsenic,55846,arsenic,69,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01002,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Arsenic,55845,arsenic,36,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01002,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Arsenic,55849,arsenic,1,ug/L,Concentration,NA,H,S,"Human health, organism only",EXACT_PR,01002,H,S,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Arsenic,55850,arsenic,2.1,ug/L,Concentration,NA,H,F,"Human health, organism only",EXACT_PR,01002,H,F,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Arsenic,55851,arsenic,2.1,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01002,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Arsenic,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Asbestos,55852,asbestos,7,million fibers/l,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,00948,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Benzene,55854,benzene,1.4,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34030,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Benzene,55855,benzene,0.44,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34030,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Benzidine,55856,benzidine,2e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39120,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Benzidine,55857,benzidine,1.8e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39120,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Benzo (a) anthracene,55858,benzo(a) anthracene,0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34526,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Benzo (a) anthracene,55859,benzo(a) anthracene,0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34526,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Benzo (a) pyrene,55860,benzo(a) pyrene,0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34247,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Benzo (a) pyrene,55861,benzo(a) pyrene,0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34247,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Benzo (ghi) perylene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Benzo (k) fluoranthene,55864,benzo(k) fluoranthene,0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34242,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Benzo (k) fluoranthene,55865,benzo(k) fluoranthene,0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34242,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Benzo(a)anthracene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Benzo(a)pyrene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Benzo(ghi)perylene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Benzo(k)fluoranthene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Beryllium,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Biochemical oxygen demand (BOD),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Biochemical oxygen demand (BOD5),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Biochemical oxygen demand (CBOD),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Bis (2-chloroethoxy) methane,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Bis (2-chloroethyl) ether,55870,bis(2-chloroethyl) ether,0.05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34273,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Bis (2-chloroethyl) ether,55871,bis(2-chloroethyl) ether,0.02,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34273,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Bis (2-chloroisopropyl) ether,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Bis (2-ethylhexyl) phthalate,55972,bis(2-ethylhexyl) phthalate,0.22,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39100,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Bis (2-ethylhexyl) phthalate,56131,bis(2-ethylhexyl) phthalate,0.2,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39100,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Bis[chloromethyl] ether,54370,"ether, bis(chloromethyl)",2.9e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,34268,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Bis[chloromethyl] ether,54371,"ether, bis(chloromethyl)",2.4e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,34268,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Bromoform,56132,bromoform,14,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,32104,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Bromoform,54326,bromoform,3.3,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,32104,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Butyl benzyl phthalate,54329,butyl benzyl phthalate,190,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,34292,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Butyl benzyl phthalate,54330,butyl benzyl phthalate,190,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,34292,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Cadmium,54334,cadmium,3.9,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,01027,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Cadmium,54333,cadmium,40,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01027,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Cadmium,54331,cadmium,8.8,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01027,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Carbon tetrachloride,54335,carbon tetrachloride,0.16,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,32102,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Carbon tetrachloride,54336,carbon tetrachloride,0.1,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,32102,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Chemical oxygen demand (COD),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Chlordane,54340,chlordane,2.4,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,51032,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Chlordane,54338,chlordane,0.0043,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,51032,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Chlordane,54339,chlordane,0.09,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,51032,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Chlordane,54337,chlordane,0.004,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,51032,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Chlordane,54341,chlordane,8.1e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,51032,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Chlordane,54342,chlordane,8.1e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,51032,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"Chlorine (total residual, TRC)",54348,chlorine,19,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,50060,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+"Chlorine (total residual, TRC)",54346,chlorine,11,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,50060,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+"Chlorine (total residual, TRC)",54347,chlorine,13,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,50060,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+"Chlorine (total residual, TRC)",54345,chlorine,7.5,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,50060,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+"Chlorine (total residual, TRC)",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Chlorobenzene,54349,chlorobenzene (monochlorobenzene),160,ug/L,Concentration,NA,H,NA,"Human health, organism only",NORM_PR,34301,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Chlorobenzene,54350,chlorobenzene (monochlorobenzene),74,ug/L,Concentration,NA,H,NA,"Human health, water + organism",NORM_PR,34301,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Chloroethane,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Chloroform,54351,chloroform,1100,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,32106,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Chloroform,54352,chloroform,260,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,32106,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Chlorophyll A,54577,chlorophyll a,0.015,mg/L,Concentration,NA,NA,NA,"Natural lakes that do not thermally stratify, reservoirs, rivers, estuaries",ICIS_DESC_EXACT,32230,NA,NA,2189,,projected,>,DAILY_MAX,numeric,,NO,,,,"natural lakes that do not thermally stratify, reservoirs, rivers, estuaries",2011-02-18,OR
+Chlorophyll A,54578,chlorophyll a,0.01,mg/L,Concentration,NA,NA,NA,Natural lakes that thermally stratify,ICIS_DESC_EXACT,32230,NA,NA,2190,,projected,>,DAILY_MAX,numeric,,NO,,,,natural lakes that thermally stratify,2011-02-18,OR
+"Chromium, hexavalent [as Cr]",55380,chromium (vi),16,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",NORM_VALENCE,01032,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+"Chromium, hexavalent [as Cr]",55379,chromium (vi),11,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",NORM_VALENCE,01032,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+"Chromium, hexavalent [as Cr]",55382,chromium (vi),1100,ug/L,Concentration,NA,A,S,"Aquatic life, marine",NORM_VALENCE,01032,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+"Chromium, hexavalent [as Cr]",55381,chromium (vi),50,ug/L,Concentration,NA,A,S,"Aquatic life, marine",NORM_VALENCE,01032,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Chrysene,55484,chrysene,0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34320,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Chrysene,55485,chrysene,0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34320,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Copper,55487,copper,4.8,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01042,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Copper,55486,copper,3.1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01042,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Copper,55490,copper,1300,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01042,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Cyanide,55494,cyanide,22,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,00720,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Cyanide,55492,cyanide,5.2,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,00720,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Cyanide,55493,cyanide,1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,00720,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Cyanide,55491,cyanide,1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,00720,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Cyanide,55495,cyanide,130,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,00720,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Cyanide,55496,cyanide,130,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,00720,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Demeton,55497,demeton,0.1,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39560,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Demeton,55753,demeton,0.1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39560,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Design flow rate,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+di-n-butyl phthalate,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Di-n-octyl phthalate,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+di-n-octyl phthalate,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+"Dibenzo (a,h) anthracene",55754,"dibenz(a,h)anthracene",0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34556,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"Dibenzo (a,h) anthracene",55755,"dibenz(a,h)anthracene",0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34556,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"Dibenzo(a,h)anthracene",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Dichlorobromomethane,55760,dichlorobromomethane,1.7,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,32101,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Dichlorobromomethane,55761,dichlorobromomethane,0.42,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,32101,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Dieldrin,55763,dieldrin,0.24,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39380,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Dieldrin,55762,dieldrin,0.056,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39380,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Dieldrin,55765,dieldrin,0.71,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39380,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Dieldrin,55764,dieldrin,0.0019,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39380,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Dieldrin,55766,dieldrin,5.4e-06,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39380,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Dieldrin,55767,dieldrin,5.3e-06,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39380,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Diethyl phthalate,55768,diethyl phthalate,4400,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34336,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Diethyl phthalate,55769,diethyl phthalate,3800,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34336,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Dimethyl phthalate,55770,dimethyl phthalate,110000,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34341,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Dimethyl phthalate,55770,dimethyl phthalate,110000,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34342,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Dimethyl phthalate,55771,dimethyl phthalate,84000,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34341,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Dimethyl phthalate,55771,dimethyl phthalate,84000,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34342,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Discharge flow,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Dissolved oxygen,54957,dissolved oxygen,6.5,mg/L,Min,NA,NA,NA,Estuarine water,EXACT_PR,00300,NA,NA,2183,,direct,<,DAILY_MIN,numeric,,DEPENDS,"Compared directly against the reported minimum (or maximum, for a saturation cap). Some dissolved oxygen criteria are averages or apply only in certain seasons or to intergravel water. Confirm against the state rule.",,,estuarine water,2011-02-18,OR
+Dissolved oxygen,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+E. coli,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Endosulfan sulfate,55875,endosulfan sulfate,8.9,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34351,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Endosulfan sulfate,55876,endosulfan sulfate,8.5,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34351,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"Endosulfan, total",55874,endosulfan,0.22,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",NORM_PR,39388,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+"Endosulfan, total",55873,endosulfan,0.056,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",NORM_PR,39388,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+"Endosulfan, total",55872,endosulfan,0.034,ug/L,Concentration,NA,A,S,"Aquatic life, marine",NORM_PR,39388,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+"Endosulfan, total",55776,endosulfan,0.0087,ug/L,Concentration,NA,A,S,"Aquatic life, marine",NORM_PR,39388,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Endrin,55878,endrin,0.086,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39390,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Endrin,55877,endrin,0.036,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39390,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Endrin,54365,endrin,0.037,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39390,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Endrin,55879,endrin,0.0023,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39390,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Endrin,54366,endrin,0.024,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39390,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Endrin,54367,endrin,0.024,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39390,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Endrin aldehyde,54368,endrin aldehyde,0.03,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34366,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Endrin aldehyde,54369,endrin aldehyde,0.03,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34366,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Ethylbenzene,54372,ethylbenzene,210,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34371,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Ethylbenzene,54372,ethylbenzene,210,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,37371,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Ethylbenzene,54372,ethylbenzene,210,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,78113,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Ethylbenzene,54373,ethylbenzene,160,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34371,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Ethylbenzene,54373,ethylbenzene,160,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,37371,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Ethylbenzene,54373,ethylbenzene,160,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,78113,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,74055,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,74057,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,31613,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,31615,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,31616,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,31625,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,31641,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Fecal coliform,56043,fecal coliform,14,#/100mL,Concentration,NA,NA,NA,Marine waters and estuarine shellfish growing waters,EXACT_PR,48201,NA,NA,2187,,direct,>,GEOMEAN,numeric,Fecal coliform (geometric mean),DEPENDS,"The criteria database does not record whether a bacteria value is a geometric mean or a single-sample maximum. This crosswalk treats the lowest value for a use as the geometric mean and higher values as single-sample maximums, and compares reported values directly with no dilution. Confirm the statistic and averaging period against the state rule before concluding on reasonable potential.",,,marine waters and estuarine shellfish growing waters,2011-02-18,OR
+Flow,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Fluoranthene,54374,fluoranthene,14,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34376,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Fluoranthene,54375,fluoranthene,14,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34376,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Fluorene,54376,fluorene,530,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34381,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Fluorene,54377,fluorene,390,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34381,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Hardness (as CaCO3),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Heptachlor,54386,heptachlor,0.0038,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39410,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Heptachlor,54388,heptachlor,0.52,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39410,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Heptachlor,54385,heptachlor,0.0036,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39410,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Heptachlor,54387,heptachlor,0.053,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39410,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Heptachlor,54389,heptachlor,7.9e-06,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39410,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Heptachlor,54390,heptachlor,7.9e-06,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39410,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Heptachlor epoxide,54391,heptachlor epoxide,3.9e-06,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39420,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Heptachlor epoxide,54392,heptachlor epoxide,3.9e-06,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39420,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Hexachlorobenzene,54393,hexachlorobenzene,2.9e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39700,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Hexachlorobenzene,54394,hexachlorobenzene,2.9e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39700,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Hexachlorobutadiene,54395,hexachlorobutadiene,1.8,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34391,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Hexachlorobutadiene,54395,hexachlorobutadiene,1.8,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39702,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Hexachlorobutadiene,54396,hexachlorobutadiene,0.36,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34391,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Hexachlorobutadiene,54396,hexachlorobutadiene,0.36,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39702,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Hexachlorocyclo-pentadiene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Hexachlorocyclopentadiene,54465,hexachlorocyclopentadiene,110,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34386,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Hexachlorocyclopentadiene,54466,hexachlorocyclopentadiene,30,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34386,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Hexachloroethane,54467,hexachloroethane,0.33,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34396,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Hexachloroethane,54468,hexachloroethane,0.29,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34396,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"Indeno (1,2,3-cd) pyrene",54469,"indeno (1,2,3-cd) pyrene",0.0018,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34403,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+"Indeno (1,2,3-cd) pyrene",54470,"indeno (1,2,3-cd) pyrene",0.0013,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34403,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"Indeno(1,2,3-cd)pyrene",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Iron,54471,iron,1000,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",ICIS_DESC_EXACT,01258,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Isophorone,54472,isophorone,96,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34408,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Isophorone,54473,isophorone,27,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34408,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Kjeldahl nitrogen,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Lead,54476,lead,210,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01051,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Lead,54474,lead,8.1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01051,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Malathion,54478,malathion,0.1,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39530,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Malathion,54479,malathion,0.1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39530,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Mercury,54484,mercury,2.4,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,71900,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Mercury,54481,mercury,0.012,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,71900,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Mercury,54483,mercury,2.1,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,71900,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Mercury,54482,mercury,0.025,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,71900,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Methoxychlor,54485,methoxychlor,0.03,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39480,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Methoxychlor,54486,methoxychlor,0.03,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39480,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Methoxychlor,54487,methoxychlor,100,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39480,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Methyl chloride,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Methylene chloride,54488,methylene chloride,59,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34423,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Methylene chloride,54489,methylene chloride,4.3,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34423,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Mirex,54491,mirex,0.001,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39755,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Mirex,54492,mirex,0.001,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39755,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+N-nitrosodi-n-propylamine,54573,n-nitrosodi-n-propylamine,0.051,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34428,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+N-nitrosodi-n-propylamine,54574,n-nitrosodi-n-propylamine,0.0046,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34428,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+N-Nitrosodibutylamine,54565,"nitrosodibutylamine, n",0.022,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,78207,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+N-Nitrosodibutylamine,54566,"nitrosodibutylamine, n",0.005,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,78207,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+N-Nitrosodiethylamine,54567,"nitrosodiethylamine, n",0.046,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,78200,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+N-Nitrosodiethylamine,54568,"nitrosodiethylamine, n",0.00079,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,78200,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+N-nitrosodimethylamine,54569,"nitrosodimethylamine, n",0.3,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,34438,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+N-nitrosodimethylamine,54570,"nitrosodimethylamine, n",0.00068,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,34438,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+N-nitrosodiphenylamine,54575,n-nitrosodiphenylamine,0.6,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34433,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+N-nitrosodiphenylamine,54576,n-nitrosodiphenylamine,0.55,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34433,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+N-Nitrosopyrrolidine,54571,"nitrosopyrrolidine, n",3.4,ug/L,Concentration,NA,H,NA,"Human health, organism only",CAS_PR,78206,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+N-Nitrosopyrrolidine,54572,"nitrosopyrrolidine, n",0.016,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,78206,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Naphthalene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Nickel,54555,nickel,74,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01067,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Nickel,54554,nickel,8.2,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01067,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Nickel,54558,nickel,170,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01067,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Nickel,54559,nickel,140,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01067,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Nitrate/nitrite,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Nitrobenzene,54561,nitrobenzene,69,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34447,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Nitrobenzene,54562,nitrobenzene,14,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34447,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Oil and grease,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Parathion,54581,parathion,0.065,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39540,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Parathion,54580,parathion,0.013,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39540,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+PCB-1016,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+PCB-1221,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+PCB-1232,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+PCB-1242,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+PCB-1248,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+PCB-1254,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+PCB-1260,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Pentachlorobenzene,56047,pentachlorobenzene,0.15,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,77793,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Pentachlorobenzene,56048,pentachlorobenzene,0.15,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,77793,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Pentachlorophenol,56051,pentachlorophenol,13,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39032,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Pentachlorophenol,56049,pentachlorophenol,7.9,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39032,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Pentachlorophenol,56053,pentachlorophenol,0.3,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39032,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Pentachlorophenol,56054,pentachlorophenol,0.15,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39032,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+pH (maximum),54652,pH (acidity/alkalinity),8.5,SU,Max,NA,NA,NA,Marine waters,EXACT_PR,00400,NA,NA,2186,,direct,>,DAILY_MAX,numeric,,NO,,,,marine waters,2011-02-18,OR
+pH (maximum),56055,pH (acidity/alkalinity),9,SU,Max,NA,NA,NA,Site specific; various waters,EXACT_PR,00400,NA,NA,2192,,direct,>,DAILY_MAX,numeric,,NO,,,,site specific; various waters,2011-02-18,OR
+pH (minimum),54652,pH (acidity/alkalinity),7,SU,Min,NA,NA,NA,Marine waters,EXACT_PR,00400,NA,NA,2186,,direct,<,DAILY_MIN,numeric,,NO,,,,marine waters,2011-02-18,OR
+pH (minimum),56055,pH (acidity/alkalinity),6,SU,Min,NA,NA,NA,Site specific; various waters,EXACT_PR,00400,NA,NA,2192,,direct,<,DAILY_MIN,numeric,,NO,,,,site specific; various waters,2011-02-18,OR
+pH (report as range),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Phenanthrene,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Phenol,56056,phenol,86000,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34694,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Phenol,56057,phenol,9400,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34694,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"Phenols, total",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Polychlorinated biphenyls [PCBs],56061,polychlorinated biphenyls (pcbs),2,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39516,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Polychlorinated biphenyls [PCBs],56059,polychlorinated biphenyls (pcbs),0.014,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39516,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Polychlorinated biphenyls [PCBs],56062,polychlorinated biphenyls (pcbs),10,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39516,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Polychlorinated biphenyls [PCBs],56060,polychlorinated biphenyls (pcbs),0.03,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39516,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Polychlorinated biphenyls [PCBs],56063,polychlorinated biphenyls (pcbs),6.4e-06,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39516,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Polychlorinated biphenyls [PCBs],56064,polychlorinated biphenyls (pcbs),6.4e-06,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39516,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Pyrene,56065,pyrene,400,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34469,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Pyrene,56066,pyrene,290,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34469,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Selenium,56069,selenium,4.6,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,01147,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Selenium,56070,selenium,290,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01147,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Selenium,56068,selenium,71,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01147,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Selenium,54264,selenium,420,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01147,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Selenium,54265,selenium,120,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01147,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Silver,54266,silver,0.1,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,01077,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Silver,54267,silver,1.9,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01077,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Silvex,55371,"chlorophenoxy herbicide (2,4,5-tp)",10,ug/L,Concentration,NA,H,NA,"Human health, water + organism",CAS_PR,39760,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Temperature,54662,temperature,16,deg C,Max,NA,NA,NA,Coldwater,EXACT_PR,00010,NA,NA,2181,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,coldwater,2011-02-18,OR
+Temperature,54658,temperature,9,deg C,Max,NA,NA,NA,Stream with bull trout spawning and juvenile rearing use,EXACT_PR,00010,NA,NA,2211,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,stream with bull trout spawning and juvenile rearing use,2011-02-18,OR
+Temperature,54654,temperature,16,deg C,Max,NA,NA,NA,Stream with core cold water habitat use,EXACT_PR,00010,NA,NA,2212,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,stream with core cold water habitat use,2011-02-18,OR
+Temperature,54657,temperature,20,deg C,Max,NA,NA,NA,Stream with lahontan cutthroat trout or redband trout use,EXACT_PR,00010,NA,NA,2213,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,stream with lahontan cutthroat trout or redband trout use,2011-02-18,OR
+Temperature,54656,temperature,20,deg C,Max,NA,NA,NA,Stream with migration corridor use,EXACT_PR,00010,NA,NA,2214,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,stream with migration corridor use,2011-02-18,OR
+Temperature,54653,temperature,13,deg C,Max,NA,NA,NA,Stream with salmon and steelhead spawning use,EXACT_PR,00010,NA,NA,2215,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,stream with salmon and steelhead spawning use,2011-02-18,OR
+Temperature,54655,temperature,18,deg C,Max,NA,NA,NA,Stream with salmon and trout rearing and migration use,EXACT_PR,00010,NA,NA,2216,,direct,>,DAILY_MAX,numeric,,DEPENDS,"Compared directly against the daily maximum. Many of this state's temperature criteria are 7-day average daily maximums or limits on the rise above ambient, which a daily DMR value does not measure. Confirm the criterion's averaging period before concluding on reasonable potential.",,,stream with salmon and trout rearing and migration use,2011-02-18,OR
+Tetrachloroethylene,54273,tetrachloroethylene,0.33,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34475,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Tetrachloroethylene,54273,tetrachloroethylene,0.33,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,85814,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Tetrachloroethylene,54274,tetrachloroethylene,0.24,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34475,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Tetrachloroethylene,54274,tetrachloroethylene,0.24,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,85814,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Thallium,54275,thallium,0.047,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01059,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Thallium,54276,thallium,0.043,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01059,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Toluene,54277,toluene,1500,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34010,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Toluene,54277,toluene,1500,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,34481,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Toluene,54278,toluene,720,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34010,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Toluene,54278,toluene,720,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,34481,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Total dissolved solids,54279,total dissolved solids,500,mg/L,Concentration,NA,NA,NA,Site-specific; all other river miles of main stem columbia river,EXACT_PR,70295,NA,NA,2193,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; all other river miles of main stem columbia river,2011-02-18,OR
+Total dissolved solids,54280,total dissolved solids,500,mg/L,Concentration,NA,NA,NA,Site-specific; deschutes basin,EXACT_PR,70295,NA,NA,2194,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; deschutes basin,2011-02-18,OR
+Total dissolved solids,54281,total dissolved solids,200,mg/L,Concentration,NA,NA,NA,Site-specific; grande ronde river,EXACT_PR,70295,NA,NA,2195,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; grande ronde river,2011-02-18,OR
+Total dissolved solids,54282,total dissolved solids,500,mg/L,Concentration,NA,NA,NA,Site-specific; hood basin,EXACT_PR,70295,NA,NA,2196,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; hood basin,2011-02-18,OR
+Total dissolved solids,54283,total dissolved solids,500,mg/L,Concentration,NA,NA,NA,Site-specific; john day river and tributaries,EXACT_PR,70295,NA,NA,2197,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; john day river and tributaries,2011-02-18,OR
+Total dissolved solids,54284,total dissolved solids,200,mg/L,Concentration,NA,NA,NA,Site-specific; main stem columbia river (river miles 120 to 147 and 218-309),EXACT_PR,70295,NA,NA,2198,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; main stem columbia river (river miles 120 to 147 and 218-309),2011-02-18,OR
+Total dissolved solids,54285,total dissolved solids,750,mg/L,Concentration,NA,NA,NA,Site-specific; main stem snake river,EXACT_PR,70295,NA,NA,2199,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; main stem snake river,2011-02-18,OR
+Total dissolved solids,54286,total dissolved solids,100,mg/L,Concentration,NA,NA,NA,Site-specific; mid-coast basin,EXACT_PR,70295,NA,NA,2200,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; mid-coast basin,2011-02-18,OR
+Total dissolved solids,54287,total dissolved solids,100,mg/L,Concentration,NA,NA,NA,Site-specific; north coast basin,EXACT_PR,70295,NA,NA,2201,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; north coast basin,2011-02-18,OR
+Total dissolved solids,54288,total dissolved solids,750,mg/L,Concentration,NA,NA,NA,Site-specific; owyhee basin,EXACT_PR,70295,NA,NA,2202,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; owyhee basin,2011-02-18,OR
+Total dissolved solids,54289,total dissolved solids,500,mg/L,Concentration,NA,NA,NA,Site-specific; rogue basin,EXACT_PR,70295,NA,NA,2203,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; rogue basin,2011-02-18,OR
+Total dissolved solids,54290,total dissolved solids,100,mg/L,Concentration,NA,NA,NA,Site-specific; sandy basin,EXACT_PR,70295,NA,NA,2204,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; sandy basin,2011-02-18,OR
+Total dissolved solids,54291,total dissolved solids,750,mg/L,Concentration,NA,NA,NA,Site-specific; snake river,EXACT_PR,70295,NA,NA,2205,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; snake river,2011-02-18,OR
+Total dissolved solids,54292,total dissolved solids,100,mg/L,Concentration,NA,NA,NA,Site-specific; south coast,EXACT_PR,70295,NA,NA,2206,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; south coast,2011-02-18,OR
+Total dissolved solids,54293,total dissolved solids,500,mg/L,Concentration,NA,NA,NA,Site-specific; umpqua basin,EXACT_PR,70295,NA,NA,2207,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; umpqua basin,2011-02-18,OR
+Total dissolved solids,54294,total dissolved solids,200,mg/L,Concentration,NA,NA,NA,Site-specific; walla walla basin,EXACT_PR,70295,NA,NA,2208,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; walla walla basin,2011-02-18,OR
+Total dissolved solids,54295,total dissolved solids,100,mg/L,Concentration,NA,NA,NA,Site-specific; willamette river and tributaries,EXACT_PR,70295,NA,NA,2209,,projected,>,DAILY_MAX,numeric,,NO,,,,site-specific; willamette river and tributaries,2011-02-18,OR
+Total Kjeldahl nitrogen (TKN),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Total organic carbon (TOC),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Total phenolic compounds,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Total suspended solids (TSS),NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Toxaphene,55159,toxaphene,0.73,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39400,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Toxaphene,54296,toxaphene,0.0002,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,39400,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Toxaphene,55158,toxaphene,0.21,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39400,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Toxaphene,55157,toxaphene,0.0002,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,39400,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Toxaphene,55160,toxaphene,2.8e-05,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39400,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Toxaphene,55161,toxaphene,2.8e-05,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39400,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+"trans-1,2-dichloroethylene",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,none,,,,NA,NA,NA,NA,OR
+Tributyltin,55165,tributyltin (tbt),0.46,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,03824,A,F,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Tributyltin,55163,tributyltin (tbt),0.063,ug/L,Concentration,NA,A,F,"Aquatic life, freshwater",EXACT_PR,03824,A,F,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Tributyltin,55164,tributyltin (tbt),0.37,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,03824,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Tributyltin,55162,tributyltin (tbt),0.01,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,03824,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Trichloroethylene,55166,trichloroethylene (tce),3,ug/L,Concentration,NA,H,NA,"Human health, organism only",NORM_PR,34485,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Trichloroethylene,55167,trichloroethylene (tce),1.4,ug/L,Concentration,NA,H,NA,"Human health, water + organism",NORM_PR,34485,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Vinyl chloride,55168,vinyl chloride,0.24,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,39175,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Vinyl chloride,55169,vinyl chloride,0.023,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,39175,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR
+Zinc,55171,zinc,90,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01092,A,S,3974,acute,projected,>,DAILY_MAX,numeric,,NO,,A,,aquatic life,2013-01-31,OR
+Zinc,55170,zinc,81,ug/L,Concentration,NA,A,S,"Aquatic life, marine",EXACT_PR,01092,A,S,3974,chronic,projected,>,DAILY_MAX,numeric,,NO,,C,,aquatic life,2013-01-31,OR
+Zinc,55174,zinc,2600,ug/L,Concentration,NA,H,NA,"Human health, organism only",EXACT_PR,01092,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,O,human health,2011-10-17,OR
+Zinc,55175,zinc,2100,ug/L,Concentration,NA,H,NA,"Human health, water + organism",EXACT_PR,01092,H,NA,3975,,projected,>,DAILY_MAX,numeric,,NO,,,W,human health,2011-10-17,OR

@@ -41,7 +41,55 @@ regions:
   "7":  { name: EPA Region 7 }
   "8":  { name: EPA Region 8 }
   "9":  { name: EPA Region 9 }
-  "10": { name: EPA Region 10 }
+  "10":
+    name: EPA Region 10
+    rp:
+      # Region 10 fact sheets generally use the 99th percentile at 99%
+      # confidence. Confirm with Region 10.
+      confidence_level: 0.99
+      target_percentile: 0.99
+    # Placeholders. Region 10's hardness- and pH-dependent criteria are
+    # equations the app does not compute yet, so these inputs are hidden
+    # (receiving_water_inputs_for is empty) and do not change any result.
+    receiving_water:
+      hardness_mg_l: 25
+      ph_su: 7.0
+      temperature_c: 20
+    receiving_water_inputs_for: []
+    # Criteria groups come from other/build_state_crosswalks.py. Aquatic
+    # life acute and chronic criteria are both applied; the acute/chronic
+    # split shows next to the water class in the results.
+    water_types:
+      - label: Fresh water, drinking water source
+        value: fresh_dw
+        classes:
+          - "Aquatic life, freshwater"
+          - "Aquatic life"
+          - "Human health, water + organism"
+          - "Human health"
+          - "Drinking water (MCL)"
+          - "All waters"
+      - label: Fresh water, not a drinking water source
+        value: fresh
+        classes:
+          - "Aquatic life, freshwater"
+          - "Aquatic life"
+          - "Human health, organism only"
+          - "Human health"
+          - "All waters"
+      - label: Marine or estuarine
+        value: marine
+        classes:
+          - "Aquatic life, marine"
+          - "Aquatic life"
+          - "Human health, organism only"
+          - "Human health"
+          - "All waters"
+    default_water_type: fresh_dw
+    # Each designated use or named water body with its own criteria
+    # (contact recreation, salmonid spawning, a river reach) becomes an
+    # extra Water Type choice the writer can add.
+    use_classes_as_choices: true
 
 jurisdictions:
   PR:
@@ -92,6 +140,10 @@ jurisdictions:
         classes: [surface waters]
     default_water_type: class SB waters
 
+    # Added to every Water Type selection on the standalone calculator page.
+    # (On the permit search page it stays a choice the writer picks.)
+    always_include_classes: [surface waters]
+
     # The receiving-water inputs (hardness, pH, temperature) are shown only
     # when one of these water types is selected.
     receiving_water_inputs_for: [SD]
@@ -100,3 +152,96 @@ jurisdictions:
       Hardness-dependent metals use the Puerto Rico freshwater (Class SD)
       equations. Total ammonia nitrogen uses the pH- and
       temperature-dependent formula in PRWQS Rule 1303.2(C)(2)(l).
+
+  # -- Region 10 states ---------------------------------------------------
+  # Crosswalks are generated from EPA's criteria database by
+  # other/build_state_crosswalks.py (see that file for the rules). They have
+  # not been checked against each state's current rule. RP settings, water
+  # types and receiving-water placeholders come from the Region 10 block.
+  AK:
+    name: Alaska
+    type: state
+    region: 10
+    enabled: true
+    permit_prefixes: [AK]
+    wqs:
+      title: Alaska Water Quality Standards (18 AAC 70), EPA-approved
+      url: https://www.epa.gov/wqs-tech/water-quality-standards-regulations-alaska
+    crosswalk: data/crosswalks/AK.csv
+    notes: >
+      Left out of this version: hardness-dependent metals (cadmium, chromium
+      III, copper, lead, nickel, silver, zinc) and ammonia, which Alaska
+      states as equations, and criteria with no ICIS parameter code. Those
+      parameters show on Needs Attention. Aquatic life metals criteria are
+      dissolved; the crosswalk compares them with total recoverable DMR
+      values, which is conservative. Bacteria statistics are inferred (see
+      the note on each bacteria result).
+
+  ID:
+    name: Idaho
+    type: state
+    region: 10
+    enabled: true
+    permit_prefixes: [ID]
+    wqs:
+      title: Idaho Water Quality Standards (IDAPA 58.01.02), EPA-approved
+      url: https://www.epa.gov/wqs-tech/water-quality-standards-regulations-idaho
+    crosswalk: data/crosswalks/ID.csv
+    # Idaho has no marine waters.
+    water_types:
+      - label: Fresh water, drinking water source
+        value: fresh_dw
+        classes:
+          - "Aquatic life, freshwater"
+          - "Human health, water + organism"
+          - "All waters"
+      - label: Fresh water, not a drinking water source
+        value: fresh
+        classes:
+          - "Aquatic life, freshwater"
+          - "Human health, organism only"
+          - "All waters"
+    notes: >
+      Freshwater aquatic life criteria for hardness-dependent metals
+      (cadmium, copper, lead, nickel, zinc and others) are the values EPA's
+      criteria database lists, which are for a hardness of 100 mg/L; they do
+      not change with the receiving water's hardness. Left out: ammonia and
+      other equation-based criteria, sediment and tissue criteria, and
+      criteria with no ICIS parameter code. Those parameters show on Needs
+      Attention.
+      Temperature criteria are compared with daily maximums; several are
+      maximum weekly or daily average temperatures. Bacteria statistics are
+      inferred (see the note on each bacteria result).
+
+  OR:
+    name: Oregon
+    type: state
+    region: 10
+    enabled: true
+    permit_prefixes: [OR]
+    wqs:
+      title: Oregon Water Quality Standards (OAR 340-041), EPA-approved
+      url: https://www.epa.gov/wqs-tech/water-quality-standards-regulations-oregon
+    crosswalk: data/crosswalks/OR.csv
+    notes: >
+      Left out of this version: hardness-dependent metals, ammonia,
+      pentachlorophenol and selenium equations, and criteria with no ICIS
+      parameter code. Those parameters show on Needs Attention. Oregon's
+      biologically based temperature criteria are 7-day average daily
+      maximums; the app compares them with daily maximums.
+
+  WA:
+    name: Washington
+    type: state
+    region: 10
+    enabled: true
+    permit_prefixes: [WA]
+    wqs:
+      title: Washington Water Quality Standards (WAC 173-201A), EPA-approved
+      url: https://www.epa.gov/wqs-tech/water-quality-standards-regulations-washington
+    crosswalk: data/crosswalks/WA.csv
+    notes: >
+      EPA's criteria database holds mainly Washington's toxics tables, so
+      use-based criteria (temperature, dissolved oxygen, bacteria by use)
+      are largely missing. Hardness-dependent metals and ammonia ("see
+      notes") are left out. Those parameters show on Needs Attention.

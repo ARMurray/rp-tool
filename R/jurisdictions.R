@@ -31,7 +31,15 @@ REQUIRED_SETTINGS <- c(
 validate_jurisdiction_config <- function(cfg) {
   problems <- character(0)
   for (id in enabled_jurisdictions(cfg)) {
-    j <- cfg$jurisdictions[[id]]
+    if (is.null(cfg$regions[[as.character(cfg$jurisdictions[[id]]$region)]])) {
+      problems <- c(problems, sprintf(
+        "%s: region %s is not listed under `regions`", id,
+        cfg$jurisdictions[[id]]$region %||% "(none)"
+      ))
+      next
+    }
+    # Checked after merging, so a value may come from the region.
+    j <- jurisdiction_settings(cfg, id)$settings
     need <- c("name", "type", "region", "permit_prefixes", "crosswalk", "wqs",
               "water_types", "default_water_type")
     miss <- setdiff(need, names(j))
@@ -39,19 +47,16 @@ validate_jurisdiction_config <- function(cfg) {
       problems <- c(problems, sprintf("%s: missing %s", id, paste(miss, collapse = ", ")))
       next
     }
-    if (is.null(cfg$regions[[as.character(j$region)]])) {
-      problems <- c(problems, sprintf("%s: region %s is not listed under `regions`", id, j$region))
-    }
     if (!file.exists(j$crosswalk)) {
       problems <- c(problems, sprintf("%s: crosswalk file not found: %s", id, j$crosswalk))
     }
     values <- vapply(j$water_types, `[[`, "", "value")
-    if (!all(j$default_water_type %in% values)) {
+    if (!all(unlist(j$default_water_type) %in% values)) {
       problems <- c(problems, sprintf("%s: default_water_type is not one of its water_types", id))
     }
     # Values with no national default must come from the region or the
     # jurisdiction.
-    have <- names(flatten_settings(jurisdiction_settings(cfg, id)$settings))
+    have <- names(flatten_settings(j))
     miss <- setdiff(REQUIRED_SETTINGS, have)
     if (length(miss)) {
       problems <- c(problems, sprintf("%s: missing %s", id, paste(miss, collapse = ", ")))
@@ -66,6 +71,21 @@ validate_jurisdiction_config <- function(cfg) {
 # A leaf is anything that is not a named list (scalars, vectors, and lists of
 # records such as water_types are replaced whole, not merged).
 is_branch <- function(x) is.list(x) && !is.null(names(x)) && all(nzchar(names(x)))
+
+# Merge `b` over `a`: named groups (rp, receiving_water, wqs) merge key by
+# key; anything else, including lists of records, is replaced whole.
+# utils::modifyList() is not used because it merges unnamed lists element
+# by element, so a jurisdiction could not replace its region's water_types.
+merge_settings <- function(a, b) {
+  for (nm in names(b)) {
+    if (is_branch(a[[nm]]) && is_branch(b[[nm]])) {
+      a[[nm]] <- merge_settings(a[[nm]], b[[nm]])
+    } else {
+      a[nm] <- list(b[[nm]])
+    }
+  }
+  a
+}
 
 flatten_settings <- function(x, prefix = NULL) {
   out <- list()
@@ -91,7 +111,7 @@ jurisdiction_settings <- function(cfg, id) {
   layers <- list(cfg$defaults, reg, j)
   names(layers) <- c("National default", reg_name, j$name)
 
-  merged <- Reduce(function(a, b) utils::modifyList(a, b), layers, list())
+  merged <- Reduce(merge_settings, layers, list())
   source <- character(0)
   for (layer in names(layers)) {
     keys <- names(flatten_settings(layers[[layer]]))
@@ -119,6 +139,38 @@ water_type_classes <- function(s, sel) {
     vapply(s$water_types, `[[`, "", "value")
   )
   unname(unique(unlist(lookup[intersect(sel, names(lookup))])))
+}
+
+# For jurisdictions with use_classes_as_choices: true, add one Water Type
+# choice per crosswalk use class that no configured choice (or
+# always_include_classes) already covers. States list many designated uses
+# and named water bodies (Oregon has more than 30), so these come from the
+# data instead of being typed into the settings file. The full list is
+# written into the jurisdiction's own entry; added choices carry auto: true.
+add_use_class_choices <- function(cfg, crosswalks) {
+  for (id in intersect(enabled_jurisdictions(cfg), names(crosswalks))) {
+    s <- jurisdiction_settings(cfg, id)$settings
+    if (!isTRUE(s$use_classes_as_choices)) next
+    covered <- c(
+      unlist(lapply(s$water_types, function(w) unlist(w$classes))),
+      unlist(s$always_include_classes)
+    )
+    cls <- crosswalks[[id]]$USE_CLASS_NAME_LOCATION_ETC
+    extra <- sort(setdiff(unique(cls[!is.na(cls) & nzchar(cls)]), covered))
+    added <- lapply(extra, function(x) {
+      list(label = x, value = x, classes = list(x), auto = TRUE)
+    })
+    cfg$jurisdictions[[id]]$water_types <- c(s$water_types, added)
+  }
+  cfg
+}
+
+# Criteria left out of each generated state crosswalk, by reason
+# (written by other/build_state_crosswalks.py). Empty if the file is absent.
+load_crosswalk_gaps <- function(path = "data/crosswalks/build_summary.csv") {
+  if (!file.exists(path)) return(NULL)
+  readr::read_csv(path, show_col_types = FALSE,
+                  col_types = readr::cols(.default = "c"))
 }
 
 # JavaScript condition for conditionalPanel(): true when any of the water
@@ -225,7 +277,7 @@ tribe_list_ui <- function(tribes, cfg) {
 
 # ── Info modal ────────────────────────────────────────────────────────────────
 
-jurisdiction_info_modal <- function(js, crosswalk = NULL) {
+jurisdiction_info_modal <- function(js, crosswalk = NULL, gaps = NULL) {
   s <- js$settings
   src <- js$source
   fmt <- function(x) if (is.numeric(x)) format(x, drop0trailing = TRUE) else as.character(x)
@@ -249,15 +301,60 @@ jurisdiction_info_modal <- function(js, crosswalk = NULL) {
     )
   }
 
-  n_crit <- if (!is.null(crosswalk)) dplyr::n_distinct(crosswalk$CRITERION_ID) else NA
-  n_codes <- if (!is.null(crosswalk)) dplyr::n_distinct(crosswalk$parameter_code) else NA
+  n_crit <- if (!is.null(crosswalk)) dplyr::n_distinct(stats::na.omit(crosswalk$CRITERION_ID)) else NA
+  n_codes <- if (!is.null(crosswalk)) {
+    codes <- crosswalk$parameter_code[!is.na(crosswalk$CRITERION_ID)]
+    dplyr::n_distinct(stats::na.omit(codes[codes != "000NA"]))
+  } else {
+    NA
+  }
 
-  wt_rows <- lapply(s$water_types, function(w) {
+  is_auto <- vapply(s$water_types, function(w) isTRUE(w$auto), logical(1))
+  wt_rows <- lapply(s$water_types[!is_auto], function(w) {
     htmltools::tags$tr(
       htmltools::tags$td(w$label),
       htmltools::tags$td(paste(unlist(w$classes), collapse = "; "))
     )
   })
+  if (length(unlist(s$always_include_classes))) {
+    wt_rows <- c(wt_rows, list(htmltools::tags$tr(
+      htmltools::tags$td(htmltools::tags$i("Always included")),
+      htmltools::tags$td(paste(unlist(s$always_include_classes), collapse = "; "))
+    )))
+  }
+  if (any(is_auto)) {
+    wt_rows <- c(wt_rows, list(htmltools::tags$tr(
+      htmltools::tags$td(htmltools::tags$i(sprintf(
+        "%d more choices", sum(is_auto)
+      ))),
+      htmltools::tags$td(paste0(
+        "Each designated use or named water body with its own criteria ",
+        "(for example, ", s$water_types[is_auto][[1]]$label, "). ",
+        "Add the ones that apply to the receiving water."
+      ))
+    )))
+  }
+
+  # Criteria from the national database that are not in this crosswalk.
+  gap_ui <- NULL
+  if (!is.null(gaps) && js$id %in% gaps$state) {
+    g <- gaps[gaps$state == js$id, ]
+    tot <- g[nzchar(g$criteria %||% "") & !is.na(g$criteria), ]
+    why <- g[!is.na(g$reason) & nzchar(g$reason), ]
+    gap_ui <- htmltools::tagList(
+      htmltools::p(sprintf(
+        "Built from EPA's criteria database: %s of %s criteria are included.",
+        tot$kept[1], tot$criteria[1]
+      )),
+      htmltools::p("Left out (their parameters show on the Needs Attention tab, where you can enter a criterion):"),
+      htmltools::tags$ul(
+        class = "small",
+        lapply(seq_len(nrow(why)), function(i) {
+          htmltools::tags$li(sprintf("%s: %s", why$reason[i], why$n[i]))
+        })
+      )
+    )
+  }
 
   shiny::modalDialog(
     title = paste(s$name, "settings"),
@@ -281,6 +378,7 @@ jurisdiction_info_modal <- function(js, crosswalk = NULL) {
         )
       }
     ),
+    gap_ui,
     htmltools::h5("Reasonable potential defaults"),
     htmltools::p(class = "text-muted small",
       "You can change these for a single analysis on the settings page."),
@@ -290,10 +388,17 @@ jurisdiction_info_modal <- function(js, crosswalk = NULL) {
       row("Target percentile", "rp.target_percentile")
     ),
     htmltools::h5("Receiving water defaults"),
-    htmltools::p(class = "text-muted small", sprintf(
-      "Shown when Water Type includes: %s.",
-      paste(unlist(s$receiving_water_inputs_for), collapse = ", ")
-    )),
+    htmltools::p(class = "text-muted small", if (length(unlist(s$receiving_water_inputs_for))) {
+      sprintf(
+        "Shown when Water Type includes: %s.",
+        paste(unlist(s$receiving_water_inputs_for), collapse = ", ")
+      )
+    } else {
+      paste(
+        "Not used yet: this jurisdiction's hardness- and pH-dependent",
+        "criteria are equations the app does not compute in this version."
+      )
+    }),
     settings_table(
       row("Hardness", "receiving_water.hardness_mg_l", " mg/L as CaCO3"),
       row("pH", "receiving_water.ph_su", " SU"),

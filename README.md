@@ -125,6 +125,28 @@ Oracle connection settings from environment variables (`ICIS_USER`, `ICIS_PW`,
 `ICIS_DSN`, …), set in `.Renviron` or the scheduler. Do not put credentials in
 the script.
 
+**Add a state or rebuild the state crosswalks.** State crosswalks in
+`data/crosswalks/` are generated from EPA's criteria database (via
+`other/national_crosswalk/national_crosswalk.csv`):
+
+```bash
+python other/build_state_crosswalks.py            # AK, ID, OR, WA
+python other/build_state_crosswalks.py NV AZ      # any other states
+```
+
+Then add the state under `jurisdictions` in `config/jurisdictions.yml` with
+`enabled: true` and `crosswalk: data/crosswalks/<ST>.csv`. Settings it does not
+list (confidence level, water types, ...) come from its EPA region's block.
+The build script's header explains which criteria are left out and how
+statistics are assigned; review the result against the state's rule before
+relying on it.
+
+**Find Region 10 crosswalk gaps.** `Rscript other/region10_dmr_gaps.R` pulls
+Region 10 DMR data from ICIS (same credentials as `refresh_db.R`) and ranks the
+reported parameters that have no criterion in the state crosswalks. Output goes
+to `data/region10_gaps/`; add `--from-cache` to re-tabulate without querying
+ICIS again. The script header explains the settings and columns.
+
 **Deploy** to Posit Connect with Posit Publisher. The files to publish are listed
 in `.posit/publish/PR_RP_Final-JRR9.toml`. When you add a file the app needs at
 run time, add it there too.

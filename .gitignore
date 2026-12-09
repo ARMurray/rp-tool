@@ -6,7 +6,12 @@
 *.sqlite
 *.rds
 rsconnect/
-data/
+# data/ holds local-only files (database, lookup tables). Crosswalks are
+# tracked: data/crosswalk_v2.csv (force-added) and data/crosswalks/.
+data/*
+!data/crosswalks/
+# Was ignored by the old unanchored "data/" pattern; keep it that way.
+docs/graphics/data/
 # Quarto build output (published copies live in www/)
 /User_Guide.html
 /User_Guide.pdf

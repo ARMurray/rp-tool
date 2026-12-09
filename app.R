@@ -26,20 +26,7 @@ source("R/jurisdictions.R")
 JUR_CONFIG <- load_jurisdiction_config("config/jurisdictions.yml")
 landing_map_df <- load_landing_map("config/landing_map.csv")
 tribes_df <- load_tribes("config/tribes_with_wqs.csv")
-
-# The app loads one crosswalk at startup, so every enabled jurisdiction must
-# share it until crosswalks are loaded per jurisdiction.
-CROSSWALK_PATH <- unique(vapply(
-  JUR_CONFIG$jurisdictions[enabled_jurisdictions(JUR_CONFIG)],
-  `[[`, "", "crosswalk"
-))
-if (length(CROSSWALK_PATH) != 1) {
-  stop(
-    "config/jurisdictions.yml: enabled jurisdictions use different crosswalk ",
-    "files, which this version of the app does not support yet.",
-    call. = FALSE
-  )
-}
+CROSSWALK_GAPS <- load_crosswalk_gaps("data/crosswalks/build_summary.csv")
 
 # Write directory for tinytex
 texmf_var <- file.path(Sys.getenv("HOME"), ".TinyTeX", "texmf-var")
@@ -187,20 +174,30 @@ prior_limit_info <- function(obs, wqs_unit) {
 #      and "Total phosphorus" (Name join). dedupe_crosswalk() collapses these
 #      to the Manual row while preserving intentional dual labels (pH
 #      min/max) that share the same join method.
-crosswalk <- read_csv(
-  CROSSWALK_PATH,
-  col_types = cols(parameter_code = col_character())
-) %>%
-  mutate(parameter_code = str_pad(parameter_code, 5, "left", pad = "0")) %>%
-  mutate(
-    NPDES_Pollutant = ifelse(
-      NPDES_Pollutant %in% c("Temperature (summer)", "Temperature (winter)"),
-      "Temperature",
-      NPDES_Pollutant
-    )
+load_crosswalk <- function(path) {
+  read_csv(
+    path,
+    col_types = cols(
+      parameter_code = col_character(),
+      # Character for every jurisdiction (Puerto Rico's has always read as
+      # character), so manual rows and joins see one type.
+      CRITERION_ID = col_character(),
+      sub_class = col_character(),
+      rp_note = col_character()
+    ),
+    show_col_types = FALSE
   ) %>%
-  distinct() %>%
-  dedupe_crosswalk()
+    mutate(parameter_code = str_pad(parameter_code, 5, "left", pad = "0")) %>%
+    mutate(
+      NPDES_Pollutant = ifelse(
+        NPDES_Pollutant %in% c("Temperature (summer)", "Temperature (winter)"),
+        "Temperature",
+        NPDES_Pollutant
+      )
+    ) %>%
+    distinct() %>%
+    dedupe_crosswalk()
+}
 
 # Semantic statistic token -> ICIS (statistical_base_type_code,
 # statistical_base_short_desc) pairs. Kept out of the crosswalk so new
@@ -211,11 +208,34 @@ statistic_lookup <- read_csv(
   show_col_types = FALSE
 )
 
+# One crosswalk per enabled jurisdiction, keyed by jurisdiction id. The
+# server picks the one for the jurisdiction chosen on the landing page.
+CROSSWALKS <- local({
+  ids <- enabled_jurisdictions(JUR_CONFIG)
+  paths <- vapply(JUR_CONFIG$jurisdictions[ids], `[[`, "", "crosswalk")
+  by_path <- lapply(stats::setNames(nm = unique(paths)), load_crosswalk)
+  stats::setNames(by_path[paths], ids)
+})
+
 # Fail loudly at startup rather than producing empty joins at runtime.
-stopifnot(all(
-  stats::na.omit(crosswalk$statistic[nzchar(crosswalk$statistic)]) %in%
-    statistic_lookup$statistic
-))
+for (.id in names(CROSSWALKS)) {
+  .stats <- CROSSWALKS[[.id]]$statistic
+  .bad <- setdiff(stats::na.omit(.stats[nzchar(.stats)]), statistic_lookup$statistic)
+  if (length(.bad)) {
+    stop(
+      sprintf(
+        "Crosswalk for %s uses statistics missing from data/statistic_lookup.csv: %s",
+        .id, paste(.bad, collapse = ", ")
+      ),
+      call. = FALSE
+    )
+  }
+}
+rm(.id, .stats, .bad)
+
+# Water Type choices can include every use class in the crosswalk that the
+# configured choices don't already cover (setting use_classes_as_choices).
+JUR_CONFIG <- add_use_class_choices(JUR_CONFIG, CROSSWALKS)
 
 # Ammonia codes that represent the same measurement as 00610 (Total Ammonia
 # Nitrogen) and must be coalesced into it so they match crosswalk criterion
@@ -454,6 +474,8 @@ server <- function(input, output, session) {
   # Settings read once when a page renders (no reactive dependency, for the
   # same reason select_ui() isolates rv$saved_*).
   jur_s <- function() isolate(jur())$settings
+  # The picked jurisdiction's crosswalk (loaded at startup into CROSSWALKS).
+  crosswalk <- reactive(CROSSWALKS[[jur()$id]])
 
   output$title_jurisdiction <- renderText({
     if (is.null(rv$jurisdiction) || current_page() == "landing") {
@@ -480,7 +502,7 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$show_jurisdiction_info, {
-    showModal(jurisdiction_info_modal(jur(), crosswalk))
+    showModal(jurisdiction_info_modal(jur(), crosswalk(), CROSSWALK_GAPS))
   })
 
   observeEvent(input$change_jurisdiction, {
@@ -1187,7 +1209,7 @@ server <- function(input, output, session) {
   # Active crosswalk filtered by selected NPDES forms
   active_crosswalk <- reactive({
     req(input$npdes_forms)
-    crosswalk %>%
+    crosswalk() %>%
       filter(Form %in% input$npdes_forms)
   })
 
@@ -1197,17 +1219,17 @@ server <- function(input, output, session) {
     sel <- input$water_type_filter
     # If "all" is chosen (alone or with others), return all classes
     if ("all" %in% sel) {
-      return(unique(crosswalk$USE_CLASS_NAME_LOCATION_ETC))
+      return(unique(crosswalk()$USE_CLASS_NAME_LOCATION_ETC))
     }
 
-    # "surface waters" carries the PRWQS Rule 1303.1 general standards, which
-    # apply to ALL waters regardless of class — temperature, asbestos,
-    # radium-226, strontium-90, gross beta. It is not a user-selectable class,
-    # so it must always be appended or those criteria silently disappear
+    # always_include_classes holds criteria that apply to every water of the
+    # jurisdiction. For Puerto Rico that is "surface waters", the PRWQS Rule
+    # 1303.1 general standards (temperature, asbestos, radium-226,
+    # strontium-90, gross beta); without it those criteria would disappear
     # whenever a specific class is chosen.
     c(
       water_type_classes(jur()$settings, sel),
-      "surface waters"
+      unlist(jur()$settings$always_include_classes)
     ) %>%
       unique()
   })
@@ -1216,7 +1238,7 @@ server <- function(input, output, session) {
     req(current_page() == "standalone")
     req(input$npdes_forms)
     # Filter crosswalk based on chosen forms and water type
-    crosswalk_filt <- crosswalk %>%
+    crosswalk_filt <- crosswalk() %>%
       dplyr::left_join(
         npdes_forms,
         by = c("NPDES_Pollutant" = "Pollutant"),
@@ -1232,6 +1254,13 @@ server <- function(input, output, session) {
       dplyr::filter(Form %in% input$npdes_forms) %>%
       dplyr::filter(USE_CLASS_NAME_LOCATION_ETC %in% target_water_types())
     rv$crosswalk <- crosswalk_filt
+    # Run RP builds crosswalk_effective from crosswalk_full, and the Data
+    # Overview needs form_lookup. Only the permit search set them before,
+    # so a standalone run failed unless a permit had been fetched earlier
+    # in the session. Same definitions as the permit search path.
+    rv$crosswalk_full <- crosswalk() %>%
+      dplyr::filter(USE_CLASS_NAME_LOCATION_ETC %in% target_water_types())
+    rv$form_lookup <- build_form_lookup(crosswalk_filt, input$npdes_forms)
   })
 
   observeEvent(input$standalone_csv, {
@@ -1278,6 +1307,16 @@ server <- function(input, output, session) {
         monitoring_period_end_date = parse_dmr_date(monitoring_period_end_date),
         perm_feature_nmbr = as.character(perm_feature_nmbr)
       )
+    # The template has no statistic column; treat each value as a daily
+    # maximum, as the append-to-DMR upload does. The Data Overview's pH
+    # sample count groups on this column and failed without it.
+    if (!"statistical_base_type_code" %in% names(df)) {
+      df$statistical_base_type_code <- "MAX"
+    }
+    # No permit limits in a template upload; the direct-comparison step
+    # selects these columns.
+    if (!"limit_value_nmbr" %in% names(df)) df$limit_value_nmbr <- NA_real_
+    if (!"limit_unit_desc" %in% names(df)) df$limit_unit_desc <- NA_character_
 
     # Join expected WQS units and convert
     df_conv <- df %>%
@@ -1452,7 +1491,7 @@ server <- function(input, output, session) {
     # Resolve selected water class strings
     wt_sel <- input$water_type_filter
     selected_water_classes <- if ("all" %in% wt_sel) {
-      unique(crosswalk$USE_CLASS_NAME_LOCATION_ETC)
+      unique(crosswalk()$USE_CLASS_NAME_LOCATION_ETC)
     } else {
       # surface waters is selectable; include it only when selected (see the
       # reactive helper above).
@@ -1467,12 +1506,12 @@ server <- function(input, output, session) {
     # against the selected class like every other parameter. If the user
     # picks a class for which pH or temperature has no WQS criterion, those
     # parameters will be surfaced on the Needs Attention tab.
-    crosswalk_full_filt <- crosswalk %>%
+    crosswalk_full_filt <- crosswalk() %>%
       dplyr::filter(USE_CLASS_NAME_LOCATION_ETC %in% selected_water_classes)
     rv$crosswalk_full <- crosswalk_full_filt
 
     # ── crosswalk (form + water class): used for RP calc and coverage table ──
-    crosswalk_filt <- crosswalk %>%
+    crosswalk_filt <- crosswalk() %>%
       dplyr::left_join(
         npdes_forms,
         by = c("NPDES_Pollutant" = "Pollutant"),
@@ -1652,7 +1691,7 @@ server <- function(input, output, session) {
             mutate(parameter_code = str_pad(parameter_code, 5, "left", "0")) %>%
             # Join with crosswalk to see what the WQS unit should be
             left_join(
-              crosswalk %>% select(parameter_code, UNIT_NAME) %>% distinct(),
+              crosswalk() %>% select(parameter_code, UNIT_NAME) %>% distinct(),
               by = "parameter_code"
             ) %>%
             rowwise() %>%
@@ -1858,7 +1897,7 @@ server <- function(input, output, session) {
           rv$flagged_params <- flag_unmatched_params(
             dmr = rv$dmr,
             crosswalk_full = rv$crosswalk_full,
-            crosswalk_all = crosswalk,
+            crosswalk_all = crosswalk(),
             dmr_parameters = dmr_parameters_lookup,
             statistic_lookup = statistic_lookup
           )
@@ -2199,7 +2238,7 @@ server <- function(input, output, session) {
       # Unfiltered crosswalk: a manual entry exists because the parameter has
       # no criterion in the selected class, so its method profile (e.g.
       # temperature = direct) is only found outside the class filter.
-      base_crosswalk = crosswalk
+      base_crosswalk = crosswalk()
     )
     if (!is.null(manual_rows_cov) && nrow(manual_rows_cov) > 0) {
       crosswalk_base <- dplyr::bind_rows(
@@ -2425,7 +2464,7 @@ server <- function(input, output, session) {
 
   # ── WQS Reference table (static, full crosswalk) ─────────────────────────
   output$wqs_reference_table <- DT::renderDT({
-    ref <- crosswalk %>%
+    ref <- crosswalk() %>%
       dplyr::left_join(
         dmr_parameters_lookup,
         by = "parameter_code"
@@ -2540,7 +2579,7 @@ server <- function(input, output, session) {
     # Selected water classes (for the manual entry selector)
     wt_sel <- isolate(input$water_type_filter) %||% "all"
     avail_classes <- if ("all" %in% wt_sel) {
-      unique(crosswalk$USE_CLASS_NAME_LOCATION_ETC)
+      unique(crosswalk()$USE_CLASS_NAME_LOCATION_ETC)
     } else {
       # surface waters is selectable; include it only when selected (see the
       # reactive helper above).
@@ -3025,7 +3064,7 @@ server <- function(input, output, session) {
       # Unfiltered crosswalk: a manual entry exists because the parameter has
       # no criterion in the selected class, so its method profile (e.g.
       # temperature = direct) is only found outside the class filter.
-      base_crosswalk = crosswalk
+      base_crosswalk = crosswalk()
     )
 
     rv$crosswalk_effective <- rv$crosswalk_full %>%
@@ -3822,6 +3861,15 @@ server <- function(input, output, session) {
       "class SD waters \u2014 reservoir/lake" = "#ffaa55"
     )
 
+    with_fallback_colors <- function(known, classes) {
+      extra <- setdiff(unique(stats::na.omit(classes)), names(known))
+      pool <- c(
+        "#1f78b4", "#33a02c", "#e31a1c", "#ff7f00", "#6a3d9a", "#b15928",
+        "#a6cee3", "#fb9a99", "#cab2d6", "#fdbf6f"
+      )
+      c(known, stats::setNames(rep_len(pool, length(extra)), extra))
+    }
+
     # Subset findings to pollutant + outfall (ALL classes — the plot keeps
     # showing every criterion line, as before; the selected row's line is
     # emphasized below).
@@ -4166,7 +4214,9 @@ server <- function(input, output, session) {
       scale_color_manual(
         name = "Legend",
         values = c(
-          class_colors,
+          # Classes not in the Puerto Rico palette (other jurisdictions)
+          # take colors in a fixed order so their lines are not dropped.
+          with_fallback_colors(class_colors, wqs_lines$USE_CLASS_NAME_LOCATION_ETC),
           "Calculated RWC" = "#37493b",
           unit_colors,
           # [NEW] prior-limit legend entry keyed on its dynamic label
@@ -4591,6 +4641,8 @@ server <- function(input, output, session) {
             hardness_mode = if (isTRUE(input$hardness_show_range)) "range" else "set",
             hardness_value = input$hardness_value %||% NA_real_,
             app_version = APP_VERSION,
+            region_name = sub("^EPA ", "", jur_s()$region_name),
+            wqs_title = jur_s()$wqs$title %||% "",
             rp_path = "rp_concentration.csv",
             coverage_path = if (
               file.exists(file.path(tmp_dir, "coverage.csv"))
