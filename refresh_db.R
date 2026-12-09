@@ -1,9 +1,11 @@
 # =============================================================================
 # refresh_db.R
 #
-# Purpose: Pull PR/VI NPDES facility and DMR data from ICIS-NPDES Oracle
-#          database and write to a local SQLite file for use by the
-#          PR RP Calculator Shiny app on Posit Connect.
+# Purpose: Pull NPDES facility and DMR data from ICIS-NPDES Oracle for every
+#          jurisdiction enabled in config/jurisdictions.yml (plus VI) and
+#          write it to a local SQLite file for the RP Calculator Shiny app
+#          on Posit Connect. Run from the repository root so the settings
+#          file is found.
 #
 # Schedule: Run weekly via Windows Task Scheduler or Posit Connect scheduler.
 #           Output SQLite file should be placed in the app's data/ directory
@@ -58,8 +60,34 @@ SQLITE_PATH <- Sys.getenv("PR_RP_SQLITE", unset = "data/pr_rp.sqlite")
 # Rolling DMR window — how many years back to pull
 DMR_YEARS_BACK <- as.numeric(Sys.getenv("DMR_YEARS_BACK", unset = "10"))
 
-# States to pull (PR = Puerto Rico, VI = US Virgin Islands)
-TARGET_STATES <- c("PR", "VI")
+# Permit prefixes to pull. By default: every jurisdiction enabled in
+# config/jurisdictions.yml (its permit_prefixes), plus VI, which has been
+# pulled since the start so its permits are ready when it is enabled.
+# Override with REFRESH_STATES, e.g. REFRESH_STATES="PR,VI,WA".
+config_prefixes <- function(path = "config/jurisdictions.yml") {
+  if (!file.exists(path) || !requireNamespace("yaml", quietly = TRUE)) {
+    return(NULL)
+  }
+  jur <- yaml::read_yaml(path)$jurisdictions
+  on <- Filter(function(j) isTRUE(j$enabled), jur)
+  toupper(unique(unlist(lapply(on, `[[`, "permit_prefixes"))))
+}
+TARGET_STATES <- local({
+  env <- trimws(strsplit(Sys.getenv("REFRESH_STATES"), ",")[[1]])
+  env <- toupper(env[nzchar(env)])
+  if (length(env)) {
+    env
+  } else {
+    from_config <- config_prefixes()
+    if (is.null(from_config)) {
+      message(
+        "config/jurisdictions.yml not found (run from the repository root) ",
+        "or the yaml package is missing; pulling PR and VI only."
+      )
+    }
+    unique(c(from_config, "PR", "VI"))
+  }
+})
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 
@@ -119,7 +147,7 @@ run_query <- function(con, sql, label = "") {
 }
 
 # ── 1. Facilities ─────────────────────────────────────────────────────────────
-# One row per active NPDES permit in PR/VI.
+# One row per active NPDES permit in TARGET_STATES.
 # Joins ICIS_PERMIT -> ICIS_PERM_FEATURE -> ICIS_PERM_FEATURE_COORD for coords,
 # and XREF_ACTIVITY_FACILITY_INT -> ICIS_FACILITY_INTEREST for facility name.
 
@@ -231,7 +259,7 @@ features_df <- features_df %>%
   )
 
 # ── 3. DMR Data ───────────────────────────────────────────────────────────────
-# Full DMR value chain for PR/VI permits within the rolling window.
+# Full DMR value chain for TARGET_STATES permits within the rolling window.
 # Join chain:
 #   ICIS_PERMIT -> ICIS_PERM_FEATURE -> ICIS_LIMIT_SET -> ICIS_DMR_EVENT
 #   -> ICIS_DMR_FORM -> ICIS_DMR_FORM_PARAMETER -> ICIS_DMR_PARAMETER
@@ -466,23 +494,3 @@ log_msg(sprintf("  facilities:         %d rows", nrow(facilities_df)))
 log_msg(sprintf("  permitted_features: %d rows", nrow(features_df)))
 log_msg(sprintf("  dmr_data:           %d rows", nrow(dmr_df)))
 log_msg("=== Refresh Complete ===")
-
-
-dmr <- dbReadTable(sqlite, "dmr_data")
-
-ino <- dmr %>%
-  filter(perm_feature_type_code == "INO") %>%
-  select(permit_id, perm_feature_nmbr, perm_feature_type_code) %>%
-  distinct()
-
-exo <- dmr %>%
-  filter(perm_feature_type_code == "EXO") %>%
-  select(permit_id, perm_feature_nmbr, perm_feature_type_code) %>%
-  distinct()
-
-ino_only <- anti_join(ino, exo, by = "permit_id")
-
-both <- dmr %>%
-  select(permit_id) %>%
-  filter(permit_id %in% ino$permit_id & permit_id %in% exo$permit_id) %>%
-  distinct()

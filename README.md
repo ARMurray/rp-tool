@@ -123,7 +123,10 @@ Rscript testing/render_example.R path/to/RP_Report_<permit>_<date>.zip out.pdf
 **Refresh the ICIS-NPDES snapshot.** `refresh_db.R` runs weekly. It reads its
 Oracle connection settings from environment variables (`ICIS_USER`, `ICIS_PW`,
 `ICIS_DSN`, …), set in `.Renviron` or the scheduler. Do not put credentials in
-the script.
+the script. It pulls permits for every jurisdiction enabled in
+`config/jurisdictions.yml` (by `permit_prefixes`) plus VI, so run it from the
+repository root. Set `REFRESH_STATES` (e.g. `PR,VI,WA`) to pull a different
+list.
 
 **Add a state or rebuild the state crosswalks.** State crosswalks in
 `data/crosswalks/` are generated from EPA's criteria database (via

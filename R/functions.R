@@ -465,7 +465,9 @@ rp_label <- function(value, criterion, op, tol = 1e-9, no_exceed = "NO") {
     "NO",
     no_exceed
   )
-  ifelse(is.na(res), NA_character_, ifelse(res, "YES", fallback))
+  # as.character: ifelse() on zero rows returns logical(0), and the
+  # findings tables then can't be combined with bind_rows().
+  as.character(ifelse(is.na(res), NA_character_, ifelse(res, "YES", fallback)))
 }
 
 

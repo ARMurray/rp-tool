@@ -2315,15 +2315,12 @@ server <- function(input, output, session) {
         dplyr::summarise(n = dplyr::n(), .groups = "drop")
       dplyr::tibble(
         Pollutant = c("pH (maximum)", "pH (minimum)"),
+        # sum() gives 0 when the permit reports no MAX (or MIN) pH rows;
+        # coalesce() on the empty subset returned a zero-length value and
+        # the table failed.
         `# Samples` = c(
-          dplyr::coalesce(
-            ph_raw_n$n[ph_raw_n$statistical_base_type_code == "MAX"],
-            0L
-          ),
-          dplyr::coalesce(
-            ph_raw_n$n[ph_raw_n$statistical_base_type_code == "MIN"],
-            0L
-          )
+          sum(ph_raw_n$n[ph_raw_n$statistical_base_type_code %in% "MAX"]),
+          sum(ph_raw_n$n[ph_raw_n$statistical_base_type_code %in% "MIN"])
         )
       )
     }
