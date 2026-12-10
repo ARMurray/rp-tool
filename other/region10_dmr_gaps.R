@@ -69,7 +69,7 @@ suppressPackageStartupMessages({
 
 args <- commandArgs(trailingOnly = TRUE)
 FROM_CACHE <- "--from-cache" %in% args
-
+# FROM_CACHE <- TRUE
 split_env <- function(name, default) {
   x <- trimws(strsplit(Sys.getenv(name, unset = default), ",")[[1]])
   x[nzchar(x)]
