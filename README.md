@@ -143,18 +143,28 @@ with no location in ICIS use the facility location. Results go to the
 `outfall_waters` table in the SQLite file; outfalls missing from it are matched
 when the permit is picked.
 
+Each unit's water type, use class and designated uses come from the ATTAINS
+assessments, downloaded per state from EPA's Expert Query service (about 30
+seconds for all of Region 10 and Puerto Rico) and kept in the `attains_units`
+table, refreshed every 90 days. Most states record their use classes as use
+names ("Aquatic Life - Core summer salmonid habitat", "Cold Water Aquatic
+Life"); only a few fill in ATTAINS's use class field (Puerto Rico's SB and SD,
+on 22 of 358 units).
+
 ```bash
 Rscript update_attains.R          # after refresh_db.R; reuses matches for unmoved outfalls
-ATTAINS_FORCE=1 Rscript update_attains.R   # re-match everything
+ATTAINS_FORCE=1 Rscript update_attains.R   # re-download and re-match everything
 ```
 
-Set `ATTAINS_API_KEY` to a free key from https://api.data.gov/signup, in
-`.Renviron` for the refresh job and as an environment variable on Connect.
-Without one the public `DEMO_KEY` is used, which runs out after a few dozen
-calls; water types are then guessed from the unit names, and the table says so.
-How a matched unit becomes a Water Type is set per jurisdiction under
-`attains.water_type_rules` in `config/jurisdictions.yml` (Region 10: marine,
-fresh with a drinking water use, fresh). Writers can drag an outfall on the map
+Set `ATTAINS_API_KEY` (or `attains_api_key`) to a free key from
+https://api.data.gov/signup, in `.Renviron` for the refresh job. The app reads
+the stored tables and needs no key, except as a fallback for a unit missing
+from `attains_units`. Without a key the public `DEMO_KEY` is used, which runs
+out after a few dozen calls; water types are then guessed from the unit names,
+and the table says so. How a matched unit becomes a Water Type is set per
+jurisdiction under `attains.water_type_rules` in `config/jurisdictions.yml`
+(Region 10: marine, fresh with a drinking water use, fresh; Puerto Rico: the
+ATTAINS use class where there is one). Writers can drag an outfall on the map
 to its discharge point to re-match it; moves last for the session only.
 
 **Update the water quality criteria.** EPA regenerates its state criteria

@@ -93,7 +93,12 @@ regions:
     #   use_group     designated use group: drinking_water, ecological,
     #                 fish_consumption, recreation, cultural, other
     #   no_use_group  use group that is not designated
-    #   use           pattern matched against ATTAINS use names
+    #   use           pattern matched against ATTAINS use names (most
+    #                 states' use classes, e.g. "Core summer salmonid
+    #                 habitat")
+    #   use_class     pattern matched against the unit's ATTAINS use class
+    #                 (filled in by few states)
+    #   has_use_class true or false: whether ATTAINS has a use class
     #   unit_name     pattern matched against the assessment unit name
     attains:
       water_type_rules:
@@ -155,13 +160,17 @@ jurisdictions:
     default_water_type: class SB waters
 
     # Water Type from each outfall's receiving water in ATTAINS (see the
-    # Region 10 block for the rule format). ATTAINS does not record Puerto
-    # Rico's water classes, so coastal and estuarine waters are taken as
-    # Class SB and fresh surface waters as Class SD.
+    # Region 10 block for the rule format). ATTAINS records Puerto Rico's
+    # water class for only a few units, so coastal and estuarine waters
+    # without one are taken as Class SB and fresh surface waters as
+    # Class SD.
     attains:
       water_type_rules:
-        - { water: marine, select: class SB waters }
-        - { water: fresh, select: SD }
+        - { use_class: "^SB$", select: class SB waters }
+        - { use_class: "^SD$", select: SD }
+        - { use_class: "^SG$", select: SG }
+        - { water: marine, has_use_class: false, select: class SB waters }
+        - { water: fresh, has_use_class: false, select: SD }
 
     # Added to every Water Type selection on the standalone calculator page.
     # (On the permit search page it stays a choice the writer picks.)

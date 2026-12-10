@@ -1282,6 +1282,20 @@ server <- function(input, output, session) {
   # they are not saved anywhere yet.
   permit_state <- function() toupper(substr(rv$outfalls_permit %||% "", 1, 2))
 
+  # The state's assessment units (water type, use class, uses) stored by
+  # update_attains.R, read once per state per session.
+  units_cache <- new.env()
+  permit_units <- function() {
+    st <- permit_state()
+    if (is.null(units_cache[[st]])) {
+      units_cache[[st]] <- tryCatch(
+        load_attains_units(SQLITE_PATH, st),
+        error = function(e) NULL
+      ) %||% data.frame()
+    }
+    units_cache[[st]]
+  }
+
   load_receiving_waters <- function(permit_id) {
     rv$outfalls_permit <- permit_id
     o <- tryCatch(
@@ -1294,7 +1308,7 @@ server <- function(input, output, session) {
         message = "Finding receiving waters in ATTAINS...",
         value = 0.5,
         tryCatch(
-          rematch_outfalls(o, permit_state(), todo),
+          rematch_outfalls(o, permit_state(), todo, permit_units()),
           error = function(e) {
             showNotification(
               paste("Could not reach ATTAINS:", conditionMessage(e)),
@@ -1382,7 +1396,7 @@ server <- function(input, output, session) {
       message = sprintf("Finding the receiving water for outfall %s...", nmbr),
       value = 0.5,
       tryCatch(
-        rematch_outfalls(o, permit_state(), i),
+        rematch_outfalls(o, permit_state(), i, permit_units()),
         error = function(e) {
           showNotification(
             paste("Could not reach ATTAINS:", conditionMessage(e)),

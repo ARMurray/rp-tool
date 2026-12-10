@@ -7,18 +7,26 @@
 # nearest assessment unit line, area or point within a search radius.
 # The ICIS water body name is kept as a cross-check.
 #
-# Two EPA services are used:
-#   ATTAINS geospatial service (no key): unit geometry, name, state and
-#     which use groups are designated (drinking water, ecological, ...).
-#   ATTAINS web services (api.data.gov key in ATTAINS_API_KEY): each
-#     unit's water types (river, lake, sound, estuary, ...) and the names
-#     of its designated uses. Without a key the public DEMO_KEY is used,
-#     which allows only a few dozen calls an hour.
+# Three EPA services are used:
+#   ATTAINS geospatial service (no key): unit geometry, name and state,
+#     for the location match.
+#   Expert Query (api.data.gov key): every assessment of a state in one
+#     CSV, summarized to one row per unit: water type (river, lake, sound,
+#     estuary, ...), use class (filled in by few states; Puerto Rico's SB
+#     and SD) and designated uses. The use names are what most states use
+#     as use classes ("Aquatic Life - Core summer salmonid habitat",
+#     "Cold Water Aquatic Life"). update_attains.R stores this in the
+#     attains_units table, so the app needs no key.
+#   ATTAINS web services (same key): per-unit fallback for units missing
+#     from that table.
+# The key is read from ATTAINS_API_KEY or attains_api_key. Without one the
+# public DEMO_KEY is used, which allows only a few dozen calls an hour.
 #
 # Used by update_attains.R (all outfalls, written to the SQLite file) and by
 # the app (re-matching an outfall the user moves on the map).
 
 ATTAINS_API <- "https://api.epa.gov/attains/"
+EXPERT_QUERY_API <- "https://api.epa.gov/expertquery/api/attains/"
 ATTAINS_GIS <- paste0(
   "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/",
   "MapServer/"
@@ -35,9 +43,98 @@ ATTAINS_USE_GROUPS <- c(
 ATTAINS_RADIUS_M <- 1000
 ATTAINS_UA <- "rp-tool receiving water lookup"
 
+# Environment variable names are case-sensitive on Linux (Posit Connect),
+# so both spellings are accepted.
 attains_key <- function() {
-  key <- Sys.getenv("ATTAINS_API_KEY")
-  if (nzchar(key)) key else "DEMO_KEY"
+  for (n in c("ATTAINS_API_KEY", "attains_api_key")) {
+    key <- Sys.getenv(n)
+    if (nzchar(key)) return(key)
+  }
+  "DEMO_KEY"
+}
+attains_has_key <- function() attains_key() != "DEMO_KEY"
+
+# ── Expert Query: designated uses for a whole state ──────────────────────────
+
+EQ_USE_GROUPS <- c(
+  DRINKINGWATER_USE = "drinking_water", ECOLOGICAL_USE = "ecological",
+  FISHCONSUMPTION_USE = "fish_consumption", RECREATION_USE = "recreation",
+  CULTURAL_USE = "cultural", OTHER_USE = "other"
+)
+
+# Every assessment of one state (one row per unit x use x parameter).
+expert_query_assessments <- function(state, timeout = 600) {
+  body <- list(
+    filters = list(state = list(state)),
+    columns = list("assessmentUnitId", "assessmentUnitName", "waterType",
+                   "useClassName", "useName", "useGroup"),
+    options = list(format = "csv")
+  )
+  resp <- httr::POST(
+    paste0(EXPERT_QUERY_API, "assessments"),
+    body = jsonlite::toJSON(body, auto_unbox = TRUE),
+    httr::content_type_json(),
+    httr::add_headers(`X-Api-Key` = attains_key()),
+    httr::timeout(timeout),
+    httr::user_agent(ATTAINS_UA)
+  )
+  code <- httr::status_code(resp)
+  if (code != 200) {
+    stop("Expert Query request for ", state, " failed: HTTP ", code, " ",
+         substr(httr::content(resp, as = "text", encoding = "UTF-8"), 1, 200),
+         call. = FALSE)
+  }
+  readr::read_csv(
+    I(httr::content(resp, as = "text", encoding = "UTF-8")),
+    col_types = readr::cols(.default = "c"),
+    progress = FALSE
+  )
+}
+
+# One row per assessment unit: water types, fresh or marine, use class,
+# designated use names and use groups.
+summarize_units <- function(a, state) {
+  join <- function(x) {
+    x <- sort(unique(x[!is.na(x) & nzchar(x)]))
+    if (length(x)) paste(x, collapse = "; ") else NA_character_
+  }
+  a |>
+    dplyr::group_by(assessmentunitidentifier = .data$assessmentUnitId) |>
+    dplyr::summarise(
+      assessmentunitname = dplyr::first(.data$assessmentUnitName),
+      water_types = join(.data$waterType),
+      use_class = join(.data$useClassName),
+      uses = join(.data$useName),
+      use_groups = join(unname(EQ_USE_GROUPS[.data$useGroup])),
+      .groups = "drop"
+    ) |>
+    dplyr::mutate(
+      state = state,
+      water = vapply(strsplit(dplyr::coalesce(.data$water_types, ""), "; "),
+                     attains_water_category, ""),
+      # Alaska names its uses "FRESH WATER / ..." and "MARINE WATER / ...".
+      water = dplyr::case_when(
+        grepl("^MARINE WATER /", .data$uses) ~ "marine",
+        grepl("^FRESH WATER /", .data$uses) & is.na(.data$water) ~ "fresh",
+        TRUE ~ .data$water
+      ),
+      water_source = ifelse(is.na(.data$water), NA_character_, "ATTAINS water type"),
+      downloaded_on = format(Sys.Date())
+    )
+}
+
+# Units of the given states from the attains_units table (NULL if absent).
+load_attains_units <- function(path, states) {
+  if (!file.exists(path) || !length(states)) return(NULL)
+  con <- DBI::dbConnect(RSQLite::SQLite(), path, flags = RSQLite::SQLITE_RO)
+  on.exit(DBI::dbDisconnect(con))
+  if (!"attains_units" %in% DBI::dbListTables(con)) return(NULL)
+  DBI::dbGetQuery(
+    con,
+    sprintf("SELECT * FROM attains_units WHERE state IN (%s)",
+            paste(rep("?", length(states)), collapse = ",")),
+    params = as.list(states)
+  )
 }
 
 # GET returning parsed JSON; retries rate limits and server errors.
@@ -366,15 +463,30 @@ match_receiving_water <- function(lon, lat, state = NULL, icis_name = NA,
   )
 }
 
-# Adds water_types, water, use_class, uses and cycle to matched rows.
-add_unit_details <- function(m) {
-  m <- m[, setdiff(names(m), c("water_types", "water", "use_class", "uses",
-                               "cycle", "water_source")),
-         drop = FALSE]
+DETAIL_COLS <- c("water_types", "water", "use_class", "uses", "cycle",
+                 "water_source")
+
+# Adds water_types, water, use_class, uses (and use_groups) to matched rows,
+# from `units` (the attains_units table) where the unit is in it, otherwise
+# from the ATTAINS web services.
+add_unit_details <- function(m, units = NULL) {
+  m <- m[, setdiff(names(m), DETAIL_COLS), drop = FALSE]
+  for (k in DETAIL_COLS) m[[k]] <- NA_character_
   has <- !is.na(m$assessmentunitidentifier)
-  det <- if (any(has)) {
+  if (!is.null(units) && nrow(units)) {
+    i <- match(m$assessmentunitidentifier, units$assessmentunitidentifier)
+    hit <- has & !is.na(i)
+    for (k in c("water_types", "water", "use_class", "uses", "water_source")) {
+      m[[k]][hit] <- units[[k]][i[hit]]
+    }
+    # Use groups from the assessments beat the map service's summary.
+    m$use_groups[hit & !is.na(units$use_groups[i])] <-
+      units$use_groups[i[hit & !is.na(units$use_groups[i])]]
+  }
+  missing <- has & is.na(m$uses) & is.na(m$water)
+  det <- if (any(missing)) {
     tryCatch(
-      attains_unit_details(m[has, , drop = FALSE]),
+      attains_unit_details(m[missing, , drop = FALSE]),
       error = function(e) {
         warning("ATTAINS unit details unavailable: ", conditionMessage(e),
                 call. = FALSE)
@@ -382,19 +494,19 @@ add_unit_details <- function(m) {
       }
     )
   }
-  if (is.null(det)) {
-    det <- data.frame(
-      assessmentunitidentifier = character(0), water_types = character(0),
-      water = character(0), use_class = character(0), uses = character(0),
-      cycle = character(0)
-    )
+  if (!is.null(det) && nrow(det)) {
+    i <- match(m$assessmentunitidentifier, det$assessmentunitidentifier)
+    hit <- missing & !is.na(i)
+    for (k in c("water_types", "water", "use_class", "uses", "cycle")) {
+      m[[k]][hit] <- det[[k]][i[hit]]
+    }
+    m$water_source[hit & !is.na(m$water)] <- "ATTAINS water type"
   }
-  m <- dplyr::left_join(m, det, by = "assessmentunitidentifier")
-  # Without the water types (no API key, or the web service is down), guess
-  # fresh or marine from the unit name, and say so.
+  # Without the water types (no key, or the services are down), guess fresh
+  # or marine from the unit name, and say so.
   guess <- has & is.na(m$water)
-  m$water_source <- ifelse(has & !guess, "ATTAINS water type", NA_character_)
   nm <- m$assessmentunitname[guess]
+  if (!any(guess)) return(m)
   m$water[guess] <- ifelse(
     grepl(MARINE_NAME_PATTERN, nm, ignore.case = TRUE) &
       !grepl(FRESH_NAME_PATTERN, nm, ignore.case = TRUE),
@@ -422,6 +534,8 @@ MARINE_NAME_PATTERN <- paste0(
 #   use_group     a designated use group (drinking_water, recreation, ...)
 #   no_use_group  a use group that is not designated
 #   use           regular expression matched against the use names
+#   use_class     regular expression matched against the unit's use class
+#   has_use_class true or false: whether the unit has a use class
 #   unit_name     regular expression matched against the unit name
 # and adds its `select` value. Every applying rule adds its value.
 
@@ -446,6 +560,14 @@ rule_applies <- function(rule, w) {
   }
   if (!is.null(rule[["use"]])) {
     ok <- ok && any(grepl(rule[["use"]], uses, ignore.case = TRUE, perl = TRUE))
+  }
+  if (!is.null(rule[["use_class"]])) {
+    ok <- ok && any(grepl(rule[["use_class"]], split_list(w[["use_class"]]),
+                          ignore.case = TRUE, perl = TRUE))
+  }
+  if (!is.null(rule[["has_use_class"]])) {
+    ok <- ok && (length(split_list(w[["use_class"]])) > 0) ==
+      isTRUE(rule[["has_use_class"]])
   }
   if (!is.null(rule[["unit_name"]])) {
     ok <- ok && isTRUE(grepl(rule[["unit_name"]], w[["assessmentunitname"]],
@@ -561,7 +683,8 @@ load_permit_outfalls <- function(path, permit_id) {
 
 # Match the outfalls in rows `i` (all by default) at their current
 # locations. state: two-letter code of the permit.
-rematch_outfalls <- function(outfalls, state, i = seq_len(nrow(outfalls))) {
+rematch_outfalls <- function(outfalls, state, i = seq_len(nrow(outfalls)),
+                             units = NULL) {
   i <- i[!is.na(outfalls$lat[i]) & !is.na(outfalls$lon[i])]
   if (!length(i)) return(outfalls)
   # Outfalls placed at the facility share a location: look each up once.
@@ -571,7 +694,7 @@ rematch_outfalls <- function(outfalls, state, i = seq_len(nrow(outfalls))) {
     match_receiving_water(outfalls$lon[k], outfalls$lat[k], state,
                           outfalls$icis_water_body[k])
   }))
-  m <- add_unit_details(m)[match(key, uk), , drop = FALSE]
+  m <- add_unit_details(m, units)[match(key, uk), , drop = FALSE]
   m$matched_on <- format(Sys.Date())
   for (k in MATCH_COLS) {
     outfalls[[k]][i] <- if (k %in% names(m)) m[[k]] else NA
@@ -664,8 +787,11 @@ receiving_waters_ui <- function(s, outfalls) {
       )
     }
     uses <- if (found) {
+      cls <- if (!is.na(o$use_class) && nzchar(o$use_class)) {
+        shiny::tagList(shiny::tags$b("Use class ", o$use_class), shiny::br())
+      }
       if (!is.na(o$uses) && nzchar(o$uses)) {
-        gsub("; ", ", ", o$uses)
+        shiny::tagList(cls, gsub("; ", ", ", o$uses))
       } else if (!is.na(o$use_groups) && nzchar(o$use_groups)) {
         shiny::tagList(
           paste(USE_GROUP_LABELS[split_list(o$use_groups)], collapse = ", "),

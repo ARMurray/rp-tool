@@ -15,11 +15,15 @@
 # location has not changed keep their match for ATTAINS_MAX_AGE_DAYS (90 by
 # default); ATTAINS_FORCE=1 re-matches everything.
 #
+# Each state's assessment units (water type, use class, designated uses)
+# are downloaded from Expert Query in one call per state and kept in the
+# attains_units table, which the app also reads.
+#
 # Environment:
-#   ATTAINS_API_KEY   free key from https://api.data.gov/signup. Without one
-#                     the public DEMO_KEY is used, which runs out after a
-#                     few dozen calls; water types are then guessed from
-#                     the unit names.
+#   ATTAINS_API_KEY   free key from https://api.data.gov/signup (also read
+#   or attains_api_key  as attains_api_key). Without one the public DEMO_KEY
+#                     is used, which runs out after a few dozen calls;
+#                     water types are then guessed from the unit names.
 #   PR_RP_SQLITE      SQLite file (default data/pr_rp.sqlite)
 #
 # Dependencies: DBI, RSQLite, dplyr, httr, jsonlite, yaml
@@ -44,10 +48,10 @@ update_attains <- function(
   max_age_days = as.numeric(Sys.getenv("ATTAINS_MAX_AGE_DAYS", unset = "90"))
 ) {
   attains_log("=== Receiving waters from ATTAINS ===")
-  if (!nzchar(Sys.getenv("ATTAINS_API_KEY"))) {
+  if (!attains_has_key()) {
     attains_log(
-      "ATTAINS_API_KEY is not set; using DEMO_KEY. Water types and use",
-      "names may be missing (get a free key at https://api.data.gov/signup)."
+      "No ATTAINS_API_KEY (or attains_api_key) set; using DEMO_KEY. Water types",
+      "and use names may be missing (free key: https://api.data.gov/signup)."
     )
   }
   cfg <- load_jurisdiction_config(config)
@@ -89,6 +93,11 @@ update_attains <- function(
     nrow(feat), paste(ids, collapse = ", "), sum(feat$has_own)
   ))
 
+  # Water types, use classes and designated uses of every assessment unit
+  # in these states (Expert Query, one download per state), kept in
+  # attains_units and refreshed after max_age_days.
+  units <- refresh_attains_units(con, unique(feat$state), force, max_age_days)
+
   # Reuse earlier matches for outfalls that have not moved.
   old <- if ("outfall_waters" %in% dbListTables(con) && !force) {
     dbGetQuery(con, "SELECT * FROM outfall_waters")
@@ -104,6 +113,15 @@ update_attains <- function(
       inner_join(fresh, by = c("permit_id", "perm_feature_nmbr", "lat", "lon"))
     todo <- anti_join(feat, keep, by = c("permit_id", "perm_feature_nmbr"))
     attains_log(sprintf("%d unchanged matches kept; %d to match", nrow(keep), nrow(todo)))
+    # Kept matches take the latest uses from attains_units.
+    if (nrow(keep) && !is.null(units)) {
+      i <- match(keep$assessmentunitidentifier, units$assessmentunitidentifier)
+      hit <- !is.na(i)
+      for (k in c("water_types", "water", "use_class", "uses", "use_groups",
+                  "water_source")) {
+        keep[[k]][hit] <- units[[k]][i[hit]]
+      }
+    }
   }
 
   matched <- NULL
@@ -127,8 +145,7 @@ update_attains <- function(
     }
     ok <- !vapply(res, is.null, logical(1))
     locs <- cbind(locs[ok, , drop = FALSE], do.call(rbind, res[ok]))
-    attains_log("Looking up water types and designated uses...")
-    locs <- add_unit_details(locs)
+    locs <- add_unit_details(locs, units)
     matched <- todo %>%
       select(permit_id, perm_feature_nmbr, perm_feature_type_code, lat, lon,
              location_source, state, icis_water_body) %>%
@@ -154,6 +171,48 @@ update_attains <- function(
     sum(out$water_source == "guessed from the unit name", na.rm = TRUE)
   ))
   invisible(out)
+}
+
+# Download each state's assessment units from Expert Query when they are
+# missing or older than max_age_days, and return the units of `states`.
+# A failed download keeps the state's previous rows.
+refresh_attains_units <- function(con, states, force, max_age_days) {
+  have <- if ("attains_units" %in% dbListTables(con)) {
+    dbGetQuery(con, "SELECT state, MIN(downloaded_on) AS d FROM attains_units GROUP BY state")
+  } else {
+    data.frame(state = character(0), d = character(0))
+  }
+  stale <- states[!(states %in% have$state[as.Date(have$d) >= Sys.Date() - max_age_days])]
+  if (force) stale <- states
+  for (st in stale) {
+    attains_log(sprintf("Downloading %s assessments from Expert Query...", st))
+    u <- tryCatch(
+      summarize_units(expert_query_assessments(st), st),
+      error = function(e) {
+        attains_log("  ", conditionMessage(e))
+        NULL
+      }
+    )
+    if (is.null(u) || !nrow(u)) next
+    if ("attains_units" %in% dbListTables(con)) {
+      dbExecute(con, "DELETE FROM attains_units WHERE state = ?", params = list(st))
+      dbWriteTable(con, "attains_units", u, append = TRUE)
+    } else {
+      dbWriteTable(con, "attains_units", u)
+    }
+    attains_log(sprintf(
+      "  %s: %d units, %d with a use class, %d marine, %d with a drinking water use",
+      st, nrow(u), sum(!is.na(u$use_class)), sum(u$water %in% "marine"),
+      sum(grepl("drinking_water", u$use_groups))
+    ))
+  }
+  if (!"attains_units" %in% dbListTables(con)) return(NULL)
+  dbGetQuery(
+    con,
+    sprintf("SELECT * FROM attains_units WHERE state IN (%s)",
+            paste(rep("?", length(states)), collapse = ",")),
+    params = as.list(states)
+  )
 }
 
 if (sys.nframe() == 0L) update_attains()
