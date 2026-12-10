@@ -18,6 +18,7 @@ library(plotly)
 # Load helper functions
 source("R/functions.R")
 source("R/jurisdictions.R")
+source("R/attains.R")
 
 # ── Jurisdiction settings (config/jurisdictions.yml) ─────────────────────────
 # Defaults, water types, permit prefixes and WQS links per state, territory
@@ -27,6 +28,11 @@ JUR_CONFIG <- load_jurisdiction_config("config/jurisdictions.yml")
 landing_map_df <- load_landing_map("config/landing_map.csv")
 tribes_df <- load_tribes("config/tribes_with_wqs.csv")
 CROSSWALK_GAPS <- load_crosswalk_gaps("data/crosswalks/build_summary.csv")
+# Changes to EPA's criteria spreadsheet, logged by update_wqs.R. A
+# jurisdiction's page strip flags changes picked up in the last
+# WQS_NOTICE_DAYS days.
+WQS_CHANGES <- load_wqs_changes("data/wqs_changes.csv")
+WQS_NOTICE_DAYS <- 90
 
 # Write directory for tinytex
 texmf_var <- file.path(Sys.getenv("HOME"), ".TinyTeX", "texmf-var")
@@ -462,7 +468,16 @@ server <- function(input, output, session) {
     saved_npdes_forms = NULL,
     saved_water_type = NULL,
     # Jurisdiction picked on the landing map (key in config/jurisdictions.yml)
-    jurisdiction = NULL
+    jurisdiction = NULL,
+    # Receiving waters of the picked permit's outfalls (R/attains.R).
+    # outfalls_original is the state before any map moves (for undo);
+    # unit_shapes caches ATTAINS geometry by assessment unit id; map_redraw
+    # is bumped to redraw the outfalls on the existing map.
+    outfalls = NULL,
+    outfalls_original = NULL,
+    outfalls_permit = NULL,
+    unit_shapes = list(),
+    map_redraw = 0
   )
 
   # ── Jurisdiction ────────────────────────────────────────────────────────────
@@ -496,13 +511,48 @@ server <- function(input, output, session) {
       rv$saved_permit_id <- NULL
       rv$saved_water_type <- NULL
       rv$saved_npdes_forms <- NULL
+      # The last jurisdiction's permit (map, details, receiving waters).
+      rv$selected_facility <- NULL
+      rv$outfalls <- NULL
+      rv$outfalls_original <- NULL
+      rv$outfalls_permit <- NULL
     }
     rv$jurisdiction <- id
     current_page("select")
+    # Recent criteria changes: tell the user once per jurisdiction per session.
+    recent <- recent_wqs_updates(WQS_CHANGES, id, WQS_NOTICE_DAYS)
+    if (!is.null(recent) && !id %in% wqs_notified) {
+      wqs_notified <<- c(wqs_notified, id)
+      showNotification(
+        paste(
+          wqs_update_sentence(recent[1, ]),
+          "Select \"Criteria updated\" for details."
+        ),
+        type = "warning",
+        duration = 15
+      )
+    }
   })
+  wqs_notified <- character(0)
 
   observeEvent(input$show_jurisdiction_info, {
-    showModal(jurisdiction_info_modal(jur(), crosswalk(), CROSSWALK_GAPS))
+    showModal(jurisdiction_info_modal(jur(), crosswalk(), CROSSWALK_GAPS, WQS_CHANGES))
+  })
+
+  # Criteria updates: recent ones from the strip button, all of them from the
+  # settings modal.
+  show_wqs_changes <- function(update_ids) {
+    s <- jur()$settings
+    showModal(wqs_changes_modal(
+      WQS_CHANGES, jur()$id, s$name, update_ids,
+      hand_maintained = !identical(s$crosswalk, sprintf("data/crosswalks/%s.csv", jur()$id))
+    ))
+  }
+  observeEvent(input$show_wqs_changes, {
+    show_wqs_changes(recent_wqs_updates(WQS_CHANGES, jur()$id, WQS_NOTICE_DAYS)$update_id)
+  })
+  observeEvent(input$show_wqs_changes_all, {
+    show_wqs_changes(wqs_update_summary(WQS_CHANGES, jur()$id)$update_id)
   })
 
   observeEvent(input$change_jurisdiction, {
@@ -513,6 +563,7 @@ server <- function(input, output, session) {
   # settings info button, link back to the map.
   jurisdiction_strip <- function() {
     s <- jur_s()
+    recent <- recent_wqs_updates(WQS_CHANGES, isolate(jur())$id, WQS_NOTICE_DAYS)
     div(
       class = "jur-strip",
       span(class = "jur-name", s$name),
@@ -523,6 +574,15 @@ server <- function(input, output, session) {
         icon = icon("circle-info"),
         class = "btn-sm btn-outline-primary"
       ),
+      if (!is.null(recent)) {
+        actionButton(
+          "show_wqs_changes",
+          sprintf("Criteria updated %s", fmt_day(recent$detected_date[1])),
+          icon = icon("bell"),
+          class = "btn-sm btn-warning",
+          title = wqs_update_sentence(recent[1, ])
+        )
+      },
       actionLink("change_jurisdiction", "Change jurisdiction")
     )
   }
@@ -925,6 +985,7 @@ server <- function(input, output, session) {
           column(6, leafletOutput("map", height = "400px")),
           column(6, uiOutput("facility_details"))
         ),
+        uiOutput("receiving_waters_panel"),
         hr(),
         shinyjs::hidden(
           div(
@@ -1201,9 +1262,160 @@ server <- function(input, output, session) {
       shinyjs::hide("fetch_dmr")
       return()
     }
+    # A newly picked permit (not the same one restored on returning to this
+    # page): load its outfalls and set the Water Type from their receiving
+    # waters. Set before selected_facility so the map draws them.
+    if (!identical(rv$outfalls_permit, input$permit_id)) {
+      load_receiving_waters(input$permit_id)
+    }
     rv$selected_facility <- facility_match
     shinyjs::show("filters_block")
     shinyjs::show("fetch_dmr")
+  })
+
+  # ── Receiving waters (ATTAINS) ──────────────────────────────────────────────
+  # Each outfall is matched to an ATTAINS assessment unit by location
+  # (stored by update_attains.R; matched here if missing), and the Water
+  # Type is set from those units by the jurisdiction's
+  # attains.water_type_rules. The writer can drag an outfall on the map to
+  # its discharge point to re-match it. Moves last for the session only;
+  # they are not saved anywhere yet.
+  permit_state <- function() toupper(substr(rv$outfalls_permit %||% "", 1, 2))
+
+  load_receiving_waters <- function(permit_id) {
+    rv$outfalls_permit <- permit_id
+    o <- tryCatch(
+      load_permit_outfalls(SQLITE_PATH, permit_id),
+      error = function(e) NULL
+    )
+    todo <- if (!is.null(o)) which(is.na(o$match_method) & !is.na(o$lat))
+    if (length(todo)) {
+      o <- withProgress(
+        message = "Finding receiving waters in ATTAINS...",
+        value = 0.5,
+        tryCatch(
+          rematch_outfalls(o, permit_state(), todo),
+          error = function(e) {
+            showNotification(
+              paste("Could not reach ATTAINS:", conditionMessage(e)),
+              type = "warning"
+            )
+            o
+          }
+        )
+      )
+    }
+    rv$outfalls <- o
+    rv$outfalls_original <- o
+    fetch_unit_shapes()
+    apply_receiving_water_types()
+  }
+
+  # ATTAINS geometry for matched units not drawn yet. Units with no
+  # geometry are cached as empty so they are not asked for again.
+  fetch_unit_shapes <- function() {
+    ids <- unique(stats::na.omit(rv$outfalls$assessmentunitidentifier))
+    need <- setdiff(ids, names(rv$unit_shapes))
+    if (!length(need)) return(invisible())
+    shapes <- tryCatch(attains_unit_shapes(need), error = function(e) list())
+    cache <- rv$unit_shapes
+    cache[need] <- list(list())
+    for (sh in shapes) cache[[sh$id]] <- c(cache[[sh$id]], list(sh))
+    rv$unit_shapes <- cache
+  }
+
+  # Set the Water Type picker from the outfalls' receiving waters. Leaves it
+  # alone when no rule applies (no unit found, or no rules for this
+  # jurisdiction).
+  apply_receiving_water_types <- function(prefix = "") {
+    s <- jur()$settings
+    vals <- outfall_water_types(s, rv$outfalls)
+    if (!length(vals)) {
+      if (nzchar(prefix)) {
+        showNotification(paste0(prefix, "Water Type not changed."), type = "message")
+      }
+      return(invisible())
+    }
+    rv$saved_water_type <- vals
+    updateSelectInput(session, "water_type_filter", selected = vals)
+    showNotification(
+      paste0(
+        prefix, "Water Type set from the receiving waters: ",
+        paste(water_type_labels(s, vals), collapse = "; "), "."
+      ),
+      type = "message",
+      duration = 8
+    )
+  }
+
+  output$receiving_waters_panel <- renderUI({
+    req(rv$selected_facility)
+    o <- rv$outfalls
+    div(
+      class = "receiving-waters-panel",
+      h5("Receiving waters"),
+      p(
+        class = "text-muted small",
+        "Each outfall is matched to the nearest ATTAINS assessment unit. ",
+        "The Water Type under Settings is set from these. If an outfall is ",
+        "in the wrong place, drag its marker to the discharge point and it ",
+        "is matched again. Moves are kept for this session only. ",
+        if (!is.null(o) && any(o$moved)) {
+          actionLink("reset_outfalls", "Undo map moves")
+        }
+      ),
+      receiving_waters_ui(jur_s(), o)
+    )
+  })
+
+  observeEvent(input$map_marker_dragend, {
+    ev <- input$map_marker_dragend
+    req(startsWith(ev$id %||% "", "outfall_"), !is.null(rv$outfalls))
+    nmbr <- sub("^outfall_", "", ev$id)
+    o <- rv$outfalls
+    i <- which(o$perm_feature_nmbr == nmbr)
+    req(length(i) == 1)
+    o$lat[i] <- round(ev$lat, 6)
+    o$lon[i] <- round(ev$lng, 6)
+    o$moved[i] <- TRUE
+    o <- withProgress(
+      message = sprintf("Finding the receiving water for outfall %s...", nmbr),
+      value = 0.5,
+      tryCatch(
+        rematch_outfalls(o, permit_state(), i),
+        error = function(e) {
+          showNotification(
+            paste("Could not reach ATTAINS:", conditionMessage(e)),
+            type = "error"
+          )
+          for (k in MATCH_COLS) o[[k]][i] <- NA
+          o$match_method[i] <- "ATTAINS could not be reached"
+          o
+        }
+      )
+    )
+    rv$outfalls <- o
+    fetch_unit_shapes()
+    rv$map_redraw <- rv$map_redraw + 1
+    apply_receiving_water_types(sprintf(
+      "Outfall %s: %s. ",
+      nmbr,
+      if (is.na(o$assessmentunitname[i])) "no assessment unit nearby" else o$assessmentunitname[i]
+    ))
+  })
+
+  observeEvent(input$reset_outfalls, {
+    rv$outfalls <- rv$outfalls_original
+    rv$map_redraw <- rv$map_redraw + 1
+    apply_receiving_water_types("Outfall locations restored. ")
+  })
+
+  # Redraw outfalls and units on the existing map (keeps the zoom).
+  observeEvent(rv$map_redraw, ignoreInit = TRUE, {
+    leafletProxy("map") %>%
+      clearGroup("Outfalls") %>%
+      clearGroup("Receiving water") %>%
+      draw_receiving_waters(rv$outfalls, rv$unit_shapes)
   })
 
   # Active crosswalk filtered by selected NPDES forms
@@ -2092,20 +2304,95 @@ server <- function(input, output, session) {
   })
 
   # --- OUTPUTS: Summary page
+  # Matched assessment units (blue) and draggable outfall markers. Works on
+  # a new map or a leafletProxy. Outfalls that share a location (several
+  # placed at the facility) are spread in a small circle so each marker can
+  # be picked up; the offset is only for display.
+  draw_receiving_waters <- function(m, o, shapes) {
+    if (is.null(o) || !nrow(o)) {
+      return(m)
+    }
+    unit_col <- "#0b6fa4"
+    for (id in unique(stats::na.omit(o$assessmentunitidentifier))) {
+      for (sh in shapes[[id]]) {
+        lab <- sprintf("%s (%s)", sh$name, sh$id)
+        lng <- unlist(lapply(sh$parts, function(p) c(p[, 1], NA)))
+        lat <- unlist(lapply(sh$parts, function(p) c(p[, 2], NA)))
+        m <- switch(
+          sh$type,
+          line = addPolylines(m, lng = lng, lat = lat, color = unit_col,
+                              weight = 5, opacity = 0.8, label = lab,
+                              group = "Receiving water"),
+          area = addPolygons(m, lng = lng, lat = lat, color = unit_col,
+                             weight = 2, fillOpacity = 0.15, label = lab,
+                             group = "Receiving water"),
+          addCircleMarkers(m, lng = lng[1], lat = lat[1], radius = 9,
+                           color = unit_col, weight = 3, fillOpacity = 0.2,
+                           label = lab, group = "Receiving water")
+        )
+      }
+    }
+    ok <- !is.na(o$lat) & !is.na(o$lon)
+    if (!any(ok)) {
+      return(m)
+    }
+    o <- o[ok, , drop = FALSE]
+    key <- paste(o$lat, o$lon)
+    n <- ave(seq_along(key), key, FUN = length)
+    k <- ave(seq_along(key), key, FUN = seq_along)
+    spread <- ifelse(n > 1, 0.00025, 0)
+    lat <- o$lat + spread * sin(2 * pi * k / n)
+    lon <- o$lon + spread * cos(2 * pi * k / n) / cos(o$lat * pi / 180)
+    addMarkers(
+      m,
+      lng = lon,
+      lat = lat,
+      layerId = paste0("outfall_", o$perm_feature_nmbr),
+      label = paste("Outfall", o$perm_feature_nmbr),
+      labelOptions = labelOptions(permanent = TRUE, direction = "right"),
+      options = markerOptions(draggable = TRUE, title = "Drag to the discharge point"),
+      group = "Outfalls"
+    )
+  }
+
   output$map <- renderLeaflet({
     req(rv$selected_facility)
-    leaflet() %>%
+    f <- rv$selected_facility
+    o <- isolate(rv$outfalls)
+    m <- leaflet() %>%
       addTiles(group = "OSM (default)") %>%
       addProviderTiles(providers$Esri.WorldImagery, group = "Satellite") %>%
-      addMarkers(
-        lng = rv$selected_facility$FacLong,
-        lat = rv$selected_facility$FacLat
+      addCircleMarkers(
+        lng = f$FacLong,
+        lat = f$FacLat,
+        radius = 6,
+        color = "#444444",
+        weight = 2,
+        fillColor = "#ffffff",
+        fillOpacity = 1,
+        label = "Facility location (ICIS)",
+        group = "Facility"
       ) %>%
-      # 2. Add the control to toggle between them
+      draw_receiving_waters(o, isolate(rv$unit_shapes)) %>%
       addLayersControl(
         baseGroups = c("OSM (default)", "Satellite"),
-        options = layersControlOptions(collapsed = FALSE) # Keeps the menu open by default
+        overlayGroups = c("Outfalls", "Receiving water", "Facility"),
+        options = layersControlOptions(collapsed = FALSE)
       )
+    # Frame the facility and outfalls.
+    lat <- c(f$FacLat, o$lat)
+    lon <- c(f$FacLong, o$lon)
+    keep <- !is.na(lat) & !is.na(lon)
+    if (!any(keep)) {
+      return(m)
+    }
+    lat <- lat[keep]
+    lon <- lon[keep]
+    if (diff(range(lat)) < 0.004 && diff(range(lon)) < 0.004) {
+      setView(m, mean(lon), mean(lat), zoom = 14)
+    } else {
+      fitBounds(m, min(lon), min(lat), max(lon), max(lat))
+    }
   })
 
   # Add more robust facility details

@@ -1,0 +1,1096 @@
+update_id,detected,epa_report_date,entity,change,criterion_id,old_criterion_id,pollutant,criterion_type,use_class,old_value,new_value,details,effective_date,in_app,parameter_codes
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,36980,,"1,3-dichlorobenzene","human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,"pollutant: 1,3-dichlorobenzene (m-dichlorobenzene) -> 1,3-dichlorobenzene",2015-01-23,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,36981,,"1,3-dichlorobenzene","human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,"pollutant: 1,3-dichlorobenzene (m-dichlorobenzene) -> 1,3-dichlorobenzene",2015-01-23,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37089,,"4,4'-ddt","human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2015-01-23,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37090,,"4,4'-ddt","human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2015-01-23,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37091,,"4,4'-ddt","aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,0.001 µg/l,0.001 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2015-01-23,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37092,,"4,4'-ddt","aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,0.001 µg/l,0.001 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2015-01-23,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37093,,"4,4'-ddt","aquatic life, saltwater, acute",toxic pollutant criteria - state waters,0.13 µg/l,0.13 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2015-01-23,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37094,,"4,4'-ddt","aquatic life, freshwater, acute",toxic pollutant criteria - state waters,1.1 µg/l,1.1 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2015-01-23,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88125,,acrolein,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,,3 µg/l,,2026-01-22,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88126,,acrolein,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,3 µg/l,,2026-01-22,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37443,,cadmium,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,8.8 µg/l,7.9 µg/l,,2015-01-23,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37444,,cadmium,"aquatic life, saltwater, acute",toxic pollutant criteria - state waters,40 µg/l,33 µg/l,,2015-01-23,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37445,,cadmium,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,effective date: 2015-01-23 -> 2026-01-22,2026-01-22,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37446,,cadmium,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,effective date: 2015-01-23 -> 2026-01-22,2026-01-22,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88127,,carbaryl,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,,2.1 µg/l,,2026-01-22,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88128,,carbaryl,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,2.1 µg/l,,2026-01-22,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88129,,carbaryl,"aquatic life, saltwater, acute",toxic pollutant criteria - state waters,,1.6 µg/l,,2026-01-22,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88130,,chlorine,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,,19 µg/l,,2026-01-22,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88131,,chlorine,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,11 µg/l,,2026-01-22,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88132,,chlorine,"aquatic life, saltwater, acute",toxic pollutant criteria - state waters,,13 µg/l,,2026-01-22,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88133,,chlorine,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,,7.5 µg/l,,2026-01-22,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37455,,chlorobenzene,"human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: chlorobenzene (monochlorobenzene) -> chlorobenzene,2015-01-23,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37456,,chlorobenzene,"human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: chlorobenzene (monochlorobenzene) -> chlorobenzene,2015-01-23,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88111,,chlorophyll a,,woodruff lake (alabama river basin),,16 µg/l,,2026-01-22,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88112,,chlorophyll a,,point a lake (perdido/escambia river basin),,9 µg/l,,2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37127,,chlorophyll a,,bankhead lake (black warrior river basin),16 µg/l,16 µg/l,use class: bankhead lake (warrior river basin) -> bankhead lake (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37128,,chlorophyll a,,holt lake (black warrior river basin),16 µg/l,16 µg/l,use class: holt lake (warrior river basin) -> holt lake (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37129,,chlorophyll a,,inland lake (black warrior river basin),6 µg/l,6 µg/l,use class: inland lake (warrior river basin) -> inland lake (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37130,,chlorophyll a,,lake tuscaloosa (black warrior river basin),8 µg/l,8 µg/l,use class: lake tuscaloosa (warrior river basin) -> lake tuscaloosa (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37131,,chlorophyll a,,oliver lake (black warrior river basin),12 µg/l,12 µg/l,use class: oliver lake (warrior river basin) -> oliver lake (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37132,,chlorophyll a,,smith lake (black warrior river basin),5 µg/l,5 µg/l,use class: smith lake (warrior river basin) -> smith lake (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37135,,chlorophyll a,,warrior lake (black warrior river basin),12 µg/l,12 µg/l,use class: warrior lake (warrior river basin) -> warrior lake (black warrior river basin),2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,removed,36778,,chlorophyll a,,neely henry lake (coosa river basin),18 µg/l,,,2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,removed,37569,,chlorophyll a,,lay lake (coosa river basin),17 µg/l,,,2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,removed,37570,,chlorophyll a,,logan martin lake (coosa river basin),17 µg/l,,,2015-01-23,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88113,,chlorpyrifos,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,,0.083 µg/l,,2026-01-22,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88114,,chlorpyrifos,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,0.041 µg/l,,2026-01-22,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88115,,chlorpyrifos,"aquatic life, saltwater, acute",toxic pollutant criteria - state waters,,0.011 µg/l,,2026-01-22,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88116,,chlorpyrifos,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,,0.0056 µg/l,,2026-01-22,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,35787,,di-n-butyl phthalate,"human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2015-01-23,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,35788,,di-n-butyl phthalate,"human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2015-01-23,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88117,,diazinon,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,,0.17 µg/l,,2026-01-22,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88118,,diazinon,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,0.17 µg/l,,2026-01-22,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88119,,diazinon,"aquatic life, saltwater, acute",toxic pollutant criteria - state waters,,0.82 µg/l,,2026-01-22,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88120,,diazinon,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,,0.82 µg/l,,2026-01-22,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,removed,37474,,e. coli,"aquatic life, freshwater",incidental water contact and recreation,487 count/100ml,,,2015-01-23,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37113,,hexachlorocyclohexane (alpha),"human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: alpha-hch (alpha-bhc) -> hexachlorocyclohexane (alpha),2015-01-23,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37114,,hexachlorocyclohexane (alpha),"human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: alpha-hch (alpha-bhc) -> hexachlorocyclohexane (alpha),2015-01-23,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37228,,hexachlorocyclohexane beta,"human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: beta-hch (beta-bhc) -> hexachlorocyclohexane beta,2015-01-23,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37229,,hexachlorocyclohexane beta,"human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: beta-hch (beta-bhc) -> hexachlorocyclohexane beta,2015-01-23,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37021,,"Lindane (Hexachlorocyclohexane, gamma-)","human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> Lindane (Hexachlorocyclohexane, gamma-)",2015-01-23,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37022,,"Lindane (Hexachlorocyclohexane, gamma-)","human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> Lindane (Hexachlorocyclohexane, gamma-)",2015-01-23,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37023,,"Lindane (Hexachlorocyclohexane, gamma-)","aquatic life, saltwater, acute",toxic pollutant criteria - state waters,0.16 µg/l,0.16 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> Lindane (Hexachlorocyclohexane, gamma-)",2015-01-23,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37024,,"Lindane (Hexachlorocyclohexane, gamma-)","aquatic life, freshwater, acute",toxic pollutant criteria - state waters,0.95 µg/l,0.95 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> Lindane (Hexachlorocyclohexane, gamma-)",2015-01-23,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88121,,malathion,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,0.1 µg/l,,2026-01-22,,39530
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88122,,malathion,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,,0.1 µg/l,,2026-01-22,,39530
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88123,,methoxychlor,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,0.03 µg/l,,2026-01-22,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88124,,methoxychlor,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,,0.03 µg/l,,2026-01-22,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37440,,methyl bromide,"human health, water + organism",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2015-01-23,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,changed,37347,,methyl bromide,"human health, organism only",toxic pollutant criteria - state waters,See equation µg/l,See equation µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2015-01-23,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88134,,mirex,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,0.001 µg/l,,2026-01-22,,39755
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88135,,mirex,"aquatic life, saltwater, chronic",toxic pollutant criteria - state waters,,0.001 µg/l,,2026-01-22,,39755
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88136,,parathion,"aquatic life, freshwater, acute",toxic pollutant criteria - state waters,,0.065 µg/l,,2026-01-22,,39540
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AL,added,88137,,parathion,"aquatic life, freshwater, chronic",toxic pollutant criteria - state waters,,0.013 µg/l,,2026-01-22,,39540
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44803,,alpha-hch (alpha-bhc),"human health, water + organism",All Waterbodies - Human Health Criteria,37.3 ng/l,37.3 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,84390,,ammonia,chronic,All waterbodies,See Table mg/l,,,2022-11-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87975,,benzene,"human health, water + organism",All Waterbodies - Human Health Criteria,,0.58 µg/kg,,2025-10-03,,34030
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44908,,beryllium,"human health, water + organism",All Waterbodies - Human Health Criteria,4000 ng/l,4000 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44913,,chlordane,"human health, water + organism",All Waterbodies - Human Health Criteria,5.0 ng/l,5.0 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87983,,chloride,,ozark highlands,,20-223 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87989,,chloride,,boston mountains,,20-44 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87995,,chloride,,arkansas river valley,,20-250 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88001,,chloride,,ouachita mountains,,20-135 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88008,,chloride,,South Central Plains,,20-250 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88014,,chloride,,Mississippi Alluvial Plain,,20-250 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,43210,,chloride,,range of site specific values,10-631 mg/l,,,2016-07-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44925,,dieldrin,"human health, water + organism",All Waterbodies - Human Health Criteria,1.2 ng/l,1.2 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44927,,"dioxin (2,3,7,8-tcdd)","human health, water + organism",All Waterbodies - Human Health Criteria,0.001 ng/l,0.001 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87982,,dissolved oxygen,,ozark highlands,,2-6 mg/l,,2025-10-03,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87988,,dissolved oxygen,,boston mountains,,2-6 mg/l,,2025-10-03,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87994,,dissolved oxygen,,arkansas river valley,,2-6 mg/l,,2025-10-03,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88000,,dissolved oxygen,,ouachita mountains,,2-6 mg/l,,2025-10-03,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88007,,dissolved oxygen,,South Central Plains,,2-6 mg/l,,2025-10-03,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88013,,dissolved oxygen,,Mississippi Alluvial Plain,,2-5 mg/l,,2025-10-03,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,43211,,dissolved oxygen,,ozark highlands (streams),2-6 mg/l,2-6 mg/l,use class: ozark highlands -> ozark highlands (streams),2016-07-20,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,43215,,dissolved oxygen,,South Central Plains (streams),2-5 mg/l,2-5 mg/l,use class: typical gulf coastal -> South Central Plains (streams),2016-07-20,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87976,,ethylbenzene,"human health, water + organism",All Waterbodies - Human Health Criteria,,68 µg/kg,,2025-10-03,,34371 37371 78113
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44452,,fecal coliform,human health,primary contact waters,200-400 count/100ml,,,2016-07-20,,74055
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44457,,fecal coliform,human health,secondary contact waters,1000-2000 count/100ml,,,2016-07-20,,74055
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,42101,,mercury,"aquatic life, chronic",All Waterbodies - Aquatic Life Criteria,0.012 µg/l,see equation µg/l,,2016-07-20,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,42102,,mercury,"aquatic life, acute",All Waterbodies - Aquatic Life Criteria,2.4 µg/l,see equation µg/l,,2016-07-20,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88004,,pH (acidity/alkalinity),,ouachita mountains,,5.5-8.5 standard units,,2025-10-03,,00400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87977,,phenol,"human health, water + organism",All Waterbodies - Human Health Criteria,,4000 µg/kg,,2025-10-03,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44462,,polychlorinated biphenyls (pcbs),"human health, water + organism",All Waterbodies - Human Health Criteria,0.4 ng/l,0.4 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87984,,sulfate,,ozark highlands,,20-260 mg/l,,2025-10-03,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87990,,sulfate,,boston mountains,,20-79 mg/l,,2025-10-03,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87996,,sulfate,,arkansas river valley,,20-200 mg/l,,2025-10-03,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88002,,sulfate,,ouachita mountains,,20-250 mg/l,,2025-10-03,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88009,,sulfate,,South Central Plains,,20-631 mg/l,,2025-10-03,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88015,,sulfate,,Mississippi Alluvial Plain,,20-210 mg/l,,2025-10-03,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44295,,sulfate,,range of site specific values,10-860 mg/l,,,2016-07-20,,81020
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87972,,temperature,,arkansas river valley (streams),,31 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87973,,temperature,,South Central Plains (streams),,30 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87980,,temperature,,ozark highlands,,20-32 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87986,,temperature,,boston mountains,,20-32 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87992,,temperature,,arkansas river valley,,20-32 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87998,,temperature,,ouachita mountains,,20-32 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88005,,temperature,,South Central Plains,,20-32 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88011,,temperature,,Mississippi Alluvial Plain,,30-32 °C,,2025-10-03,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44179,,temperature,,arkansas river (streams),31 °C,,,2016-07-20,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44181,,temperature,,springwater-influenced gulf coastal (streams),30 °C,,,2016-07-20,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44182,,temperature,,typical gulf coastal (streams),30 °C,,,2016-07-20,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44292,,temperature,,little river from millwood lake to its confluence with the red river,32 °C,,,2016-05-16,,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87978,,toluene,"human health, water + organism",All Waterbodies - Human Health Criteria,,57 µg/kg,,2025-10-03,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87985,,total dissolved solids,,ozark highlands,,150-725 mg/l,,2025-10-03,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87991,,total dissolved solids,,boston mountains,,150-362 mg/l,,2025-10-03,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87997,,total dissolved solids,,arkansas river valley,,100-870 mg/l,,2025-10-03,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88003,,total dissolved solids,,ouachita mountains,,70-700 mg/l,,2025-10-03,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88010,,total dissolved solids,,South Central Plains,,70-1600 mg/l,,2025-10-03,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88016,,total dissolved solids,,Mississippi Alluvial Plain,,100-460 mg/l,,2025-10-03,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44561,,total dissolved solids,,range of site specific values,70-1600 mg/l,,,2016-07-20,,70295
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44564,,toxaphene,"human health, water + organism",All Waterbodies - Human Health Criteria,6.3 ng/l,6.3 ng/l,water + organism / organism only: (blank) -> W,2016-07-20,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87974,,turbidity,,South Central Plains (streams),,21 ntu,,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88006,,turbidity,,South Central Plains,,10-150 ntu,,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,88012,,turbidity,,Mississippi Alluvial Plain,,45-250 ntu,,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44195,,turbidity,,lakes and reservoirs,25 ntu,25-45 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44196,,turbidity,,arkansas river valley (streams),21 ntu,21-40 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44197,,turbidity,,arkansas river (streams),50 ntu,50-52 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44449,,turbidity,,channel-altered delta (streams),75 ntu,75-250 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44450,,turbidity,,least-altered delta (streams),45 ntu,45-84 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,44451,,turbidity,,ozark highlands (streams),10 ntu,10-17 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,60904,,turbidity,,boston mountains (streams),10 ntu,10-19 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,60905,,turbidity,,ouachita mountains (streams),10 ntu,10-18 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,60906,,turbidity,,trout waters,10 ntu,10-15 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,60907,,turbidity,,mississippi river (streams),50 ntu,50-75 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,60908,,turbidity,,red river (streams),50 ntu,50-150 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,changed,60909,,turbidity,,st. francis river (streams),75 ntu,75-100 ntu,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44191,,turbidity,,red river,150 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44192,,turbidity,,springwater-influenced gulf coastal,32 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44193,,turbidity,,st. francis river,100 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,44194,,turbidity,,trout waters,15 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,42105,,turbidity,,arkansas river,52 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,42108,,turbidity,,channel-altered delta,250 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,42109,,turbidity,,lakes and reservoirs,45 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,42110,,turbidity,,least-altered delta,84 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,42111,,turbidity,,mississippi river,75 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,60902,,turbidity,,springwater-influenced gulf coastal (streams),21 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,60903,,turbidity,,typical gulf coastal,21 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,removed,60910,,turbidity,,typical gulf coastal,32 ntu,,,2016-07-20,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,revised,87993,42106,turbidity,,arkansas river valley,40 ntu,10-45 ntu,effective date: 2016-07-20 -> 2025-10-03,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,revised,87987,42107,turbidity,,boston mountains,19 ntu,10-45 ntu,effective date: 2016-07-20 -> 2025-10-03,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,revised,87999,44109,turbidity,,ouachita mountains,18 ntu,10-45 ntu,effective date: 2016-07-20 -> 2025-10-03,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,revised,87981,44190,turbidity,,ozark highlands,17 ntu,10-45 ntu,effective date: 2016-07-20 -> 2025-10-03,2025-10-03,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,AR,added,87979,,xylene,"human health, water + organism",All Waterbodies - Human Health Criteria,,10000 mg/l,,2025-10-03,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,changed,49139,,e. coli,human health,water contact recreation- designated beach,235 count/100ml,235 count/100ml,fresh / salt water: F -> (blank),1995-11-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,changed,49143,,e. coli,human health,water contact recreation- designated beach,126 count/100ml,126 count/100ml,fresh / salt water: F -> (blank); use class: water contact recreation- steady state (all areas) -> water contact recreation- designated beach,1995-11-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49140,,e. coli,"human health, freshwater",water contact recreation- infrequently used area,576 count/100ml,,,1995-11-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49141,,e. coli,"human health, freshwater",water contact recreation- lightly used area,406 count/100ml,,,1995-11-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49142,,e. coli,"human health, freshwater",water contact recreation- moderately used area,298 count/100ml,,,1995-11-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,changed,49145,,enterococci,human health,water contact recreation- designated beach,104 count/100ml,104 count/100ml,fresh / salt water: S -> (blank),1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,changed,49153,,enterococci,human health,water contact recreation- designated beach,35 count/100ml,35 count/100ml,fresh / salt water: S -> (blank); use class: water contact recreation- steady state (all areas) -> water contact recreation- designated beach,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49144,,enterococci,"human health, freshwater",water contact recreation- designated beach,61 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49146,,enterococci,"human health, freshwater",water contact recreation- infrequently used area,151 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49147,,enterococci,"human health, saltwater",water contact recreation- infrequently used area,500 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49148,,enterococci,"human health, freshwater",water contact recreation- lightly used area,108 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49149,,enterococci,"human health, saltwater",water contact recreation- lightly used area,276 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49150,,enterococci,"human health, freshwater",water contact recreation- moderately used area,89 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49151,,enterococci,"human health, saltwater",water contact recreation- moderately used area,124 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA2,removed,49152,,enterococci,"human health, freshwater",water contact recreation- steady state (all areas),33 count/100ml,,,1995-11-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA3,removed,50563,,mercury,"aquatic life, freshwater","freshwater habitat (cold, warm) (inland surface waters, enclosed bays, and estuaries)",2.0E-4 µg/l,,,1994-09-08,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA3,removed,50564,,mercury,"aquatic life, freshwater","freshwater habitat (cold, warm) (inland surface waters, enclosed bays, and estuaries)",2.0E-4 µg/l,,,1994-09-08,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,CA3,removed,50565,,mercury,"aquatic life, saltwater",marine habitat,1.0E-4 µg/l,,,1994-09-08,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35541,,"1,2,4,5-tetrachlorobenzene",human health,class d waters,0.03 µg/l,0.03 µg/l,"pollutant: tetrachlorobenzene,1,2,4,5- -> 1,2,4,5-tetrachlorobenzene",2020-08-05,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34310,,"2-methyl-4,6-dinitrophenol",human health,class d waters,30 µg/l,30 µg/l,"pollutant: 4,6-dinitro-o-cresol (2-methyl-4,6-dinitrophenol) -> 2-methyl-4,6-dinitrophenol",2020-08-05,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34307,,"4,4'-ddt","aquatic life, chronic",class c waters,0.0010 µg/l,0.0010 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-04,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34308,,"4,4'-ddt","aquatic life, acute",class c waters,1.1 µg/l,1.1 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-04,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34309,,"4,4'-ddt",human health,class d waters,0.00003 µg/l,0.00003 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2020-08-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34323,,alpha-hexachlorocyclohexane (hch),human health,class d waters,0.00039 µg/l,0.00039 µg/l,pollutant: alpha-hch (alpha-bhc) -> alpha-hexachlorocyclohexane (hch),2020-08-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34512,,beta-hexachlorocyclohexane (hch),human health,class d waters,0.014 µg/l,0.014 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2020-08-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34810,,bis(chloromethyl) ether,human health,class d waters,0.017 µg/l,0.017 µg/l,"pollutant: ether, bis(chloromethyl) -> bis(chloromethyl) ether",2020-08-05,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34790,,chlorodibromomethane,human health,class d waters,21 µg/l,21 µg/l,pollutant: dibromochloromethane (chlorodibromomethane) -> chlorodibromomethane,2020-08-05,,34306
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34791,,di-n-butyl phthalate,human health,class d waters,30 µg/l,30 µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2020-08-05,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,added,88094,,diazinon,"aquatic life, chronic",class c waters,,0.17 µg/l,,2025-05-21,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,added,88095,,diazinon,"aquatic life, acute",class c waters,,0.17 µg/l,,2025-05-21,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,33960,,gamma-hexachlorocyclohexane (hch) (lindane),"aquatic life, chronic",class c waters,0.08 µg/l,0.08 µg/l,pollutant: gamma-bhc (lindane) -> gamma-hexachlorocyclohexane (hch) (lindane),2014-02-04,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,33961,,gamma-hexachlorocyclohexane (hch) (lindane),"aquatic life, acute",class c waters,0.95 µg/l,0.95 µg/l,pollutant: gamma-bhc (lindane) -> gamma-hexachlorocyclohexane (hch) (lindane),2014-02-04,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34871,,gamma-hexachlorocyclohexane (hch) (lindane),human health,class d waters,4.4 µg/l,4.4 µg/l,pollutant: gamma-bhc (lindane) -> gamma-hexachlorocyclohexane (hch) (lindane),2020-08-05,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,34517,,methyl bromide,human health,class d waters,10000 µg/l,10000 µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2020-08-05,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35209,,n-nitrosodibutylamine,human health,class d waters,0.22 µg/l,0.22 µg/l,"pollutant: nitrosodibutylamine, n -> n-nitrosodibutylamine",2014-02-04,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35210,,n-nitrosodiethylamine,human health,class d waters,1.24 µg/l,1.24 µg/l,"pollutant: nitrosodiethylamine, n -> n-nitrosodiethylamine",2014-02-04,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35211,,n-nitrosopyrrolidine,human health,class d waters,34 µg/l,34 µg/l,"pollutant: nitrosopyrrolidine, n -> n-nitrosopyrrolidine",2014-02-04,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35219,,turbidity,,class a waters,20 ntu,20 ntu,effective date: 2014-02-04 -> 2025-05-21,2025-05-21,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35220,,turbidity,,class b waters,20 ntu,20 ntu,effective date: 2014-02-04 -> 2025-05-21,2025-05-21,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,DC,changed,35221,,turbidity,,class c waters,20 ntu,20 ntu,effective date: 2014-02-04 -> 2025-05-21,2025-05-21,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,61270,,ammonia,,"class i, class iii predominantly fresh waters, and class iii-limited predominantly freshwaters",See equation [no units],See equation mg TAN/L,,2017-07-24,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,37744,,benzene hexachloride-gamma (lindane),,class i: potable water supply,0.95 µg/l,0.95 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> benzene hexachloride-gamma (lindane)",2016-05-19,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,37746,,benzene hexachloride-gamma (lindane),,class ii: shellfish propagation/harvesting,0.16 µg/l,0.16 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> benzene hexachloride-gamma (lindane)",2016-05-19,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,37748,,benzene hexachloride-gamma (lindane),freshwater,Surface Waters: Minimum Criteria,0.95 µg/l,0.95 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> benzene hexachloride-gamma (lindane)",2016-05-19,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,37750,,benzene hexachloride-gamma (lindane),saltwater,Surface Waters: Minimum Criteria,0.16 µg/l,0.16 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> benzene hexachloride-gamma (lindane)",2016-05-19,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38318,,benzene hexachloride-gamma (lindane),freshwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",0.95 µg/l,0.95 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> benzene hexachloride-gamma (lindane)",2016-05-19,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38319,,benzene hexachloride-gamma (lindane),saltwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",0.16 µg/l,0.16 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> benzene hexachloride-gamma (lindane)",2016-05-19,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38529,,beta-hexachlorocyclohexane (hch),,class i: potable water supply,0.014 µg/l,0.014 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38530,,beta-hexachlorocyclohexane (hch),,class ii: shellfish propagation/harvesting,0.046 µg/l,0.046 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38531,,beta-hexachlorocyclohexane (hch),freshwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",0.046 µg/l,0.046 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38532,,beta-hexachlorocyclohexane (hch),saltwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",0.046 µg/l,0.046 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,added,89240,,chlorophyll a,,Lake Tarpon,,28 µg/l,,2026-10-06,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,38637,,chlorophyll a,saltwater,Clearwater Harbor/St. Joseph Sound,3.1 - 7.6 µg/l,3.1 - 7.6 µg/l,use class: Clearwater Harbor/St. Joeseph Sound -> Clearwater Harbor/St. Joseph Sound,2016-05-19,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,35815,,ddt,,class i: potable water supplies,0.001 µg/l,0.001 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,35816,,ddt,,class ii: shellfish propagation or harvesting,5.9E-4 µg/l,5.9E-4 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,35817,,ddt,,class ii: shellfish propagation or harvesting,0.001 µg/l,0.001 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,35814,,ddt,,class i: potable water supplies,5.9E-4 µg/l,5.9E-4 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39086,,ddt,freshwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",5.9E-4 µg/l,5.9E-4 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39087,,ddt,freshwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",0.001 µg/l,0.001 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39088,,ddt,saltwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",5.9E-4 µg/l,5.9E-4 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39089,,ddt,saltwater,"class iii and class iii-limited, fish consumption, recreation, propagation and maintenance of a healthy, well-balanced population of fish and wildlife",0.001 µg/l,0.001 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2016-05-19,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39090,,ddt,,class iv: agricultural water supplies,5.9E-4 µg/l,5.9E-4 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2013-06-27,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39091,,ddt,,class iv: agricultural water supplies,0.0010 µg/l,0.0010 µg/l,"pollutant: 4,4'-ddt and derivatives -> ddt",2013-06-27,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,62385,,dissolved oxygen,,Amelia River,3.2-4.0 mg/l,3.2-4.0 mg/l,"use class: Suwannee, Waccasassa, and Withlacoochee River Estuaries -> Amelia River",2004-08-05,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,62386,,dissolved oxygen,,Amelia River,5.0 mg/l,5.0 mg/l,"use class: Suwannee, Waccasassa, and Withlacoochee River Estuaries -> Amelia River",2004-08-05,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,62387,,dissolved oxygen,,Everglades Protection Area,See equation [no units],See equation [no units],use class: Tidal Cocohatchee River/Ten Thousand Islands -> Everglades Protection Area,2004-06-16,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,removed,38224,,fecal coliform,,class ii: shellfish propagation or harvesting,800 mpn,,,2016-05-19,,74055
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,added,89239,,total ammonia nitrogen,,Northwest Mitigation Area wetlands and Barley Barber Swamp,,see equation mg TAN/L,,2026-10-06,,00610
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,added,89241,,total nitrogen,,Lake Tarpon,,1.15 mg/l,,2026-10-06,,00600
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39274,,total nitrogen,freshwater,"streams, peninsula",1.54 mg/l,1.54 mg/l,"use class: streams, peninsular -> streams, peninsula",2016-05-19,,00600
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39015,,total nitrogen,saltwater,Clam Bay,See equation no unit name,See equation mg/l,,2016-05-19,,00600
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,39107,,total nitrogen,saltwater,Clearwater Harbor/St. Joseph Sound,0.58 - 0.66 mg/l,0.58 - 0.66 mg/l,use class: Clearwater Harbor/St. Joeseph Sound -> Clearwater Harbor/St. Joseph Sound,2016-05-19,,00600
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,61314,,total nitrogen,,Sarasota Bay,See equation [no units],See equation mg/l,,2016-05-19,,00600
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,added,89242,,total phosphorus,,Lake Tarpon,,0.04 mg/l,,2026-10-06,,00665
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,36188,,total phosphorus,freshwater,"streams, peninsula",0.12 mg/l,0.12 mg/l,"use class: streams, peninsular -> streams, peninsula",2016-05-19,,00665
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,37775,,total phosphorus,saltwater,Clam Bay,See equation no unit name,See equation mg/l,,2016-05-19,,00665
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,FL,changed,37776,,total phosphorus,saltwater,Clearwater Harbor/St. Joseph Sound,0.05 - 0.06 mg/l,0.05 - 0.06 mg/l,use class: Clearwater Harbor/St. Joeseph Sound -> Clearwater Harbor/St. Joseph Sound,2016-05-19,,00665
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89113,,acrolein,"aquatic life, acute","waters designated for aquatic life, recreation, or domestic water supply",,3 µg/l,,2026-06-10,TRUE,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89114,,acrolein,"aquatic life, chronic","waters designated for aquatic life, recreation, or domestic water supply",,3 µg/l,,2026-06-10,TRUE,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89115,,carbaryl,"aquatic life, acute","waters designated for aquatic life, recreation, or domestic water supply",,2.1 µg/l,,2026-06-10,TRUE,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89116,,carbaryl,"aquatic life, chronic","waters designated for aquatic life, recreation, or domestic water supply",,2.1 µg/l,,2026-06-10,TRUE,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89117,,diazinon,"aquatic life, acute","waters designated for aquatic life, recreation, or domestic water supply",,0.17 µg/l,,2026-06-10,TRUE,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89118,,diazinon,"aquatic life, chronic","waters designated for aquatic life, recreation, or domestic water supply",,0.17 µg/l,,2026-06-10,TRUE,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,added,89119,,temperature,aquatic life,Seasonal cold water aquatic life use,,24 °C,,2011-03-03,TRUE,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,ID,changed,82510,,temperature,aquatic life,Seasonal cold water aquatic life use,23 °C,27 °C,,2011-03-03,TRUE,00010
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88895,,"1,1-dichloroethylene","human health, water + organism",surface waters,,300 µg/l,,2026-01-20,,34501
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88901,,"1,1-dichloroethylene","human health, organism only",surface waters,,"20,000 µg/l",,2026-01-20,,34501
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88892,,"1,1,1-trichloroethane","human health, water + organism",surface waters,,"10,000 µg/l",,2026-01-20,,34506
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88898,,"1,1,1-trichloroethane","human health, organism only",surface waters,,"200,000 µg/l",,2026-01-20,,34506
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88894,,"1,1,2-trichloroethane","human health, water + organism",surface waters,,0.55 µg/l,,2026-01-20,,34511
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88900,,"1,1,2-trichloroethane","human health, organism only",surface waters,,8.6 µg/l,,2026-01-20,,34511
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88893,,"1,1,2,2-tetrachloroethane","human health, water + organism",surface waters,,0.2 µg/l,,2026-01-20,,34516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88899,,"1,1,2,2-tetrachloroethane","human health, organism only",surface waters,,3 µg/l,,2026-01-20,,34516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88904,,"1,2-dichlorobenzene","human health, water + organism",surface waters,,1000 µg/l,,2026-01-20,,34536
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88927,,"1,2-dichlorobenzene","human health, organism only",surface waters,,3000 µg/l,,2026-01-20,,34536
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88905,,"1,2-dichloroethane","human health, water + organism",surface waters,,9.9 µg/l,,2026-01-20,,32103
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88928,,"1,2-dichloroethane","human health, organism only",surface waters,,630 µg/l,,2026-01-20,,32103
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88906,,"1,2-dichloropropane","human health, water + organism",surface waters,,0.9 µg/l,,2026-01-20,,34541
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88929,,"1,2-dichloropropane","human health, organism only",surface waters,,30 µg/l,,2026-01-20,,34541
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88907,,"1,2-diphenylhydrazine","human health, water + organism",surface waters,,0.03 µg/l,,2026-01-20,,34346
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88930,,"1,2-diphenylhydrazine","human health, organism only",surface waters,,0.2 µg/l,,2026-01-20,,34346
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88908,,"1,2-trans-dichloroethene","human health, water + organism",surface waters,,100 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88931,,"1,2-trans-dichloroethene","human health, organism only",surface waters,,4000 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88897,,"1,2,4-trichlorobenzene","human health, water + organism",surface waters,,0.069 µg/l,,2026-01-20,,34551
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88903,,"1,2,4-trichlorobenzene","human health, organism only",surface waters,,0.073 µg/l,,2026-01-20,,34551
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88896,,"1,2,4,5-tetrachlorobenzene","human health, water + organism",surface waters,,0.03 µg/l,,2026-01-20,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88902,,"1,2,4,5-tetrachlorobenzene","human health, organism only",surface waters,,0.03 µg/l,,2026-01-20,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88909,,"1,3-dichlorobenzene","human health, water + organism",surface waters,,7 µg/l,,2026-01-20,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88932,,"1,3-dichlorobenzene","human health, organism only",surface waters,,10 µg/l,,2026-01-20,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88910,,"1,3-dichloropropene","human health, water + organism",surface waters,,0.27 µg/l,,2026-01-20,,77163
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88933,,"1,3-dichloropropene","human health, organism only",surface waters,,11 µg/l,,2026-01-20,,77163
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88911,,"1,4-dichlorobenzene","human health, water + organism",surface waters,,300 µg/l,,2026-01-20,,34571
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88934,,"1,4-dichlorobenzene","human health, organism only",surface waters,,900 µg/l,,2026-01-20,,34571
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88918,,2-chloronaphthalene,"human health, water + organism",surface waters,,800 µg/l,,2026-01-20,,34581
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88941,,2-chloronaphthalene,"human health, organism only",surface waters,,1000 µg/l,,2026-01-20,,34581
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88919,,2-chlorophenol,"human health, water + organism",surface waters,,30 µg/l,,2026-01-20,,34586
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88942,,2-chlorophenol,"human health, organism only",surface waters,,800 µg/l,,2026-01-20,,34586
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88920,,2-methyl-4-6-dinitrophenol,"human health, water + organism",surface waters,,2 µg/l,,2026-01-20,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88943,,2-methyl-4-6-dinitrophenol,"human health, organism only",surface waters,,30 µg/l,,2026-01-20,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88914,,"2,4-dichlorophenol","human health, water + organism",surface waters,,10 µg/l,,2026-01-20,,34601
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88937,,"2,4-dichlorophenol","human health, organism only",surface waters,,60 µg/l,,2026-01-20,,34601
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88915,,"2,4-dimethylphenol","human health, water + organism",surface waters,,100 µg/l,,2026-01-20,,34606
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88938,,"2,4-dimethylphenol","human health, organism only",surface waters,,2000 µg/l,,2026-01-20,,34606
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88916,,"2,4-dinitrophenol","human health, water + organism",surface waters,,10 µg/l,,2026-01-20,,34616
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88939,,"2,4-dinitrophenol","human health, organism only",surface waters,,300 µg/l,,2026-01-20,,34616
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88917,,"2,4-dinitrotoluene","human health, water + organism",surface waters,,0.048 µg/l,,2026-01-20,,34611
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88940,,"2,4-dinitrotoluene","human health, organism only",surface waters,,1.6 µg/l,,2026-01-20,,34611
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88912,,"2,4,5-trichlorophenol","human health, water + organism",surface waters,,300 µg/l,,2026-01-20,,61023 77687
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88935,,"2,4,5-trichlorophenol","human health, organism only",surface waters,,600 µg/l,,2026-01-20,,61023 77687
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88913,,"2,4,6-trichlorophenol","human health, water + organism",surface waters,,1.4 µg/l,,2026-01-20,,34621
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88936,,"2,4,6-trichlorophenol","human health, organism only",surface waters,,2.7 µg/l,,2026-01-20,,34621
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88922,,3-methyl-4-chlorophenol,"human health, water + organism",surface waters,,500 µg/l,,2026-01-20,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88945,,3-methyl-4-chlorophenol,"human health, organism only",surface waters,,2000 µg/l,,2026-01-20,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88921,,"3,3'-dichlorobenzidine","human health, water + organism",surface waters,,0.049 µg/l,,2026-01-20,,34631
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88944,,"3,3'-dichlorobenzidine","human health, organism only",surface waters,,0.14 µg/l,,2026-01-20,,34631
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88923,,"4,4'-ddd","human health, water + organism",surface waters,,0.00012 µg/l,,2026-01-20,,39310
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88946,,"4,4'-ddd","human health, organism only",surface waters,,0.00012 µg/l,,2026-01-20,,39310
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88924,,"4,4'-dde","human health, water + organism",surface waters,,0.000017 µg/l,,2026-01-20,,39320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88947,,"4,4'-dde","human health, organism only",surface waters,,0.000017 µg/l,,2026-01-20,,39320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88873,,"4,4'-ddt","aquatic life, acute",surface waters,,1.1 µg/l,,2026-01-20,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88874,,"4,4'-ddt","aquatic life, chronic",surface waters,,0.001 µg/l,,2026-01-20,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88925,,"4,4'-ddt","human health, water + organism",surface waters,,0.00003 µg/l,,2026-01-20,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88948,,"4,4'-ddt","human health, organism only",surface waters,,0.00003 µg/l,,2026-01-20,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88926,,acenaphthene,"human health, water + organism",surface waters,,70 µg/l,,2026-01-20,,34205
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88949,,acenaphthene,"human health, organism only",surface waters,,90 µg/l,,2026-01-20,,34205
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88835,,acrolein,"aquatic life, chronic",surface waters,,3 µg/l,,2026-01-20,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88950,,acrolein,"human health, water + organism",surface waters,,3 µg/l,,2026-01-20,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88973,,acrolein,"human health, organism only",surface waters,,400 µg/l,,2026-01-20,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88821,,acrolein,"aquatic life, acute",surface waters,,3 µg/l,,2026-01-20,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88951,,acrylonitrile,"human health, water + organism",surface waters,,0.061 µg/l,,2026-01-20,,34215
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88974,,acrylonitrile,"human health, organism only",surface waters,,6.7 µg/l,,2026-01-20,,34215
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88952,,aldrin,"human health, water + organism",surface waters,,7.4e-7 µg/l,,2026-01-20,,39330
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88975,,aldrin,"human health, organism only",surface waters,,7.4e-7 µg/l,,2026-01-20,,39330
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88822,,aldrin,"aquatic life, acute",surface waters,,3 µg/l,,2026-01-20,,39330
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88836,,alkalinity,"aquatic life, chronic",surface waters,,"20,000 µg/l",,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88953,,alpha-bhc,"human health, water + organism",surface waters,,0.00035 µg/l,,2026-01-20,,39336 39337
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88976,,alpha-bhc,"human health, organism only",surface waters,,0.00038 µg/l,,2026-01-20,,39336 39337
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88837,,alpha-endosulfan,"aquatic life, chronic",surface waters,,0.056 µg/l,,2026-01-20,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88954,,alpha-endosulfan,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88977,,alpha-endosulfan,"human health, organism only",surface waters,,30 µg/l,,2026-01-20,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88823,,alpha-endosulfan,"aquatic life, acute",surface waters,,0.22 µg/l,,2026-01-20,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88955,,anthracene,"human health, water + organism",surface waters,,300 µg/l,,2026-01-20,,34220
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88978,,anthracene,"human health, organism only",surface waters,,400 µg/l,,2026-01-20,,34220
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88956,,antimony,"human health, water + organism",surface waters,,5.3 µg/l,,2026-01-20,,01095 01097 01268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88979,,antimony,"human health, organism only",surface waters,,580 µg/l,,2026-01-20,,01095 01097 01268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88838,,arsenic,"aquatic life, chronic",surface waters,,150 µg/l,,2026-01-20,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88957,,arsenic,"human health, water + organism",surface waters,,0.014 µg/l,,2026-01-20,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88980,,arsenic,"human health, organism only",surface waters,,0.047 µg/l,,2026-01-20,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88824,,arsenic,"aquatic life, acute",surface waters,,340 µg/l,,2026-01-20,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88958,,asbestos,"human health, water + organism",surface waters,,7 million fibers/l,,2026-01-20,,00948
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88959,,barium,"human health, water + organism",surface waters,,1000 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88960,,benzene,"human health, water + organism",surface waters,,0.58 µg/l,,2026-01-20,,34030
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88981,,benzene,"human health, organism only",surface waters,,15 µg/l,,2026-01-20,,34030
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88961,,benzidine,"human health, water + organism",surface waters,,0.00014 µg/l,,2026-01-20,,39120
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88982,,benzidine,"human health, organism only",surface waters,,0.01 µg/l,,2026-01-20,,39120
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88962,,benzo(a) anthracene,"human health, water + organism",surface waters,,0.0012 µg/l,,2026-01-20,,34526
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88983,,benzo(a) anthracene,"human health, organism only",surface waters,,0.0013 µg/l,,2026-01-20,,34526
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88963,,benzo(a) pyrene,"human health, water + organism",surface waters,,0.00012 µg/l,,2026-01-20,,34247
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88984,,benzo(a) pyrene,"human health, organism only",surface waters,,0.00013 µg/l,,2026-01-20,,34247
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88964,,benzo(b) fluoranthene,"human health, water + organism",surface waters,,0.0012 µg/l,,2026-01-20,,34230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88985,,benzo(b) fluoranthene,"human health, organism only",surface waters,,0.0013 µg/l,,2026-01-20,,34230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88965,,benzo(k) fluoranthene,"human health, water + organism",surface waters,,0.012 µg/l,,2026-01-20,,34242
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88986,,benzo(k) fluoranthene,"human health, organism only",surface waters,,0.013 µg/l,,2026-01-20,,34242
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88839,,beta-endosulfan,"aquatic life, chronic",surface waters,,0.056 µg/l,,2026-01-20,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88967,,beta-endosulfan,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88988,,beta-endosulfan,"human health, organism only",surface waters,,40 µg/l,,2026-01-20,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88825,,beta-endosulfan,"aquatic life, acute",surface waters,,0.22 µg/l,,2026-01-20,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88966,,beta-hch (beta-bhc),"human health, water + organism",surface waters,,0.0079 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88987,,beta-hch (beta-bhc),"human health, organism only",surface waters,,0.014 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88819,,beta/photon emitters,human health,domestic or municipal supply,,4 mrem/yr,,2026-01-20,,51874
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88968,,bis(2-chloro-1-methylethyl) ether,"human health, water + organism",surface waters,,200 µg/l,,2026-01-20,,34275
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88989,,bis(2-chloro-1-methylethyl) ether,"human health, organism only",surface waters,,3000 µg/l,,2026-01-20,,34275
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88969,,bis(2-chloroethyl) ether,"human health, water + organism",surface waters,,0.03 µg/l,,2026-01-20,,34273
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88990,,bis(2-chloroethyl) ether,"human health, organism only",surface waters,,2.1 µg/l,,2026-01-20,,34273
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88970,,bis(2-ethylhexyl) phthalate,"human health, water + organism",surface waters,,0.32 µg/l,,2026-01-20,,39100
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88991,,bis(2-ethylhexyl) phthalate,"human health, organism only",surface waters,,0.37 µg/l,,2026-01-20,,39100
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88971,,bis(chloromethyl) ether,"human health, water + organism",surface waters,,0.00015 µg/l,,2026-01-20,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88992,,bis(chloromethyl) ether,"human health, organism only",surface waters,,0.017 µg/l,,2026-01-20,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88972,,bromoform,"human health, water + organism",surface waters,,7 µg/l,,2026-01-20,,32104
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88993,,bromoform,"human health, organism only",surface waters,,110 µg/l,,2026-01-20,,32104
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88994,,butylbenzyl phthalate,"human health, water + organism",surface waters,,0.1 µg/l,,2026-01-20,,34292
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89017,,butylbenzyl phthalate,"human health, organism only",surface waters,,0.1 µg/l,,2026-01-20,,34292
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88875,,cadmium,"aquatic life, freshwater, acute",surface waters,,See Equation µg/l,,2026-01-20,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88840,,carbaryl,"aquatic life, chronic",surface waters,,2.1 µg/l,,2026-01-20,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88826,,carbaryl,"aquatic life, acute",surface waters,,2.1 µg/l,,2026-01-20,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88995,,carbon tetrachloride,"human health, water + organism",surface waters,,0.4 µg/l,,2026-01-20,,32102
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89018,,carbon tetrachloride,"human health, organism only",surface waters,,5 µg/l,,2026-01-20,,32102
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88841,,chlordane,"aquatic life, chronic",surface waters,,0.0043 µg/l,,2026-01-20,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88996,,chlordane,"human health, water + organism",surface waters,,0.0003 µg/l,,2026-01-20,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89019,,chlordane,"human health, organism only",surface waters,,0.00031 µg/l,,2026-01-20,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88827,,chlordane,"aquatic life, acute",surface waters,,2.4 µg/l,,2026-01-20,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88842,,chloride,"aquatic life, chronic",surface waters,,"230,000 µg/l",,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88828,,chloride,"aquatic life, acute",surface waters,,"860,000 µg/l",,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88829,,chlorine,"aquatic life, acute",surface waters,,19 µg/l,,2026-01-20,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88843,,chlorine,"aquatic life, chronic",surface waters,,11 µg/l,,2026-01-20,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88997,,chlorobenzene,"human health, water + organism",surface waters,,100 µg/l,,2026-01-20,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89020,,chlorobenzene,"human health, organism only",surface waters,,800 µg/l,,2026-01-20,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88998,,chlorodibromomethane,"human health, water + organism",surface waters,,0.8 µg/l,,2026-01-20,,34306
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89021,,chlorodibromomethane,"human health, organism only",surface waters,,20 µg/l,,2026-01-20,,34306
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88999,,chloroform,"human health, water + organism",surface waters,,60 µg/l,,2026-01-20,,32106
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89022,,chloroform,"human health, organism only",surface waters,,2000 µg/l,,2026-01-20,,32106
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89001,,"chlorophenoxy herbicide (2,4,5-tp)","human health, water + organism",surface waters,,1300 µg/l,,2026-01-20,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89024,,"chlorophenoxy herbicide (2,4,5-tp)","human health, organism only",surface waters,,12000 µg/l,,2026-01-20,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89000,,"chlorophenoxy herbicide (2,4,5-tp) [silvex]","human health, water + organism",surface waters,,100 µg/l,,2026-01-20,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89023,,"chlorophenoxy herbicide (2,4,5-tp) [silvex]","human health, organism only",surface waters,,400 µg/l,,2026-01-20,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88830,,chlorpyrifos,"aquatic life, acute",surface waters,,0.083 µg/l,,2026-01-20,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88844,,chlorpyrifos,"aquatic life, chronic",surface waters,,0.041 µg/l,,2026-01-20,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88876,,chromium (iii),"aquatic life, acute",surface waters,,See Equation µg/l,,2026-01-20,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88882,,chromium (iii),"aquatic life, chronic",surface waters,,See Equation µg/l,,2026-01-20,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88831,,chromium (vi),"aquatic life, acute",surface waters,,16 µg/l,,2026-01-20,,01032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88845,,chromium (vi),"aquatic life, chronic",surface waters,,11 µg/l,,2026-01-20,,01032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89002,,chrysene,"human health, water + organism",surface waters,,0.12 µg/l,,2026-01-20,,34320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89025,,chrysene,"human health, organism only",surface waters,,0.13 µg/l,,2026-01-20,,34320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89003,,copper,"human health, water + organism",surface waters,,1300 µg/l,,2026-01-20,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88832,,cyanide,"aquatic life, acute",surface waters,,22 µg/l,,2026-01-20,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88846,,cyanide,"aquatic life, chronic",surface waters,,5.2 µg/l,,2026-01-20,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89004,,cyanide,"human health, water + organism",surface waters,,4 µg/l,,2026-01-20,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89026,,cyanide,"human health, organism only",surface waters,,400 µg/l,,2026-01-20,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88847,,demeton,"aquatic life, chronic",surface waters,,0.1 µg/l,,2026-01-20,,39560
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89005,,di-n-butyl phthalate,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89027,,di-n-butyl phthalate,"human health, organism only",surface waters,,30 µg/l,,2026-01-20,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88833,,diazinon,"aquatic life, acute",surface waters,,0.17 µg/l,,2026-01-20,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88848,,diazinon,"aquatic life, chronic",surface waters,,0.17 µg/l,,2026-01-20,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89006,,"dibenz(a,h)anthracene","human health, water + organism",surface waters,,0.00012 µg/l,,2026-01-20,,34556
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89028,,"dibenz(a,h)anthracene","human health, organism only",surface waters,,0.00013 µg/l,,2026-01-20,,34556
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89007,,dichlorobromomethane,"human health, water + organism",surface waters,,0.94 µg/l,,2026-01-20,,32101
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89029,,dichlorobromomethane,"human health, organism only",surface waters,,26 µg/l,,2026-01-20,,32101
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89008,,dieldrin,"human health, water + organism",surface waters,,0.0000012 µg/l,,2026-01-20,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89030,,dieldrin,"human health, organism only",surface waters,,0.0000012 µg/l,,2026-01-20,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89009,,diethyl phthalate,"human health, water + organism",surface waters,,600 µg/l,,2026-01-20,,34336
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89031,,diethyl phthalate,"human health, organism only",surface waters,,600 µg/l,,2026-01-20,,34336
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89010,,dimethyl phthalate,"human health, water + organism",surface waters,,2000 µg/l,,2026-01-20,,34341 34342
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89032,,dimethyl phthalate,"human health, organism only",surface waters,,2000 µg/l,,2026-01-20,,34341 34342
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89011,,dinitrophenols,"human health, water + organism",surface waters,,10 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89033,,dinitrophenols,"human health, organism only",surface waters,,1000 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89012,,dioxin,"human health, water + organism",surface waters,,4.6e-9 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89034,,dioxin,"human health, organism only",surface waters,,4.7e-9 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88813,,dissolved oxygen,,surface waters,,5.0 mg/l,,2026-01-20,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88811,,e. coli,human health,primary contact recreation,,126 MPN/100 ml,,2026-01-20,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88812,,e. coli,human health,primary contact recreation,,410 MPN/100 ml,,2026-01-20,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89013,,endosulfan sulfate,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,34351
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89035,,endosulfan sulfate,"human health, organism only",surface waters,,40 µg/l,,2026-01-20,,34351
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88834,,endrin,"aquatic life, acute",surface waters,,0.086 µg/l,,2026-01-20,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88849,,endrin,"aquatic life, chronic",surface waters,,0.036 µg/l,,2026-01-20,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89014,,endrin,"human health, water + organism",surface waters,,0.03 µg/l,,2026-01-20,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89036,,endrin,"human health, organism only",surface waters,,0.03 µg/l,,2026-01-20,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89015,,endrin aldehyde,"human health, water + organism",surface waters,,1 µg/l,,2026-01-20,,34366
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89037,,endrin aldehyde,"human health, organism only",surface waters,,1 µg/l,,2026-01-20,,34366
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89016,,ethylbenzene,"human health, water + organism",surface waters,,67 µg/l,,2026-01-20,,34371 37371 78113
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89038,,ethylbenzene,"human health, organism only",surface waters,,120 µg/l,,2026-01-20,,34371 37371 78113
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89039,,fluoranthene,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,34376
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89060,,fluoranthene,"human health, organism only",surface waters,,20 µg/l,,2026-01-20,,34376
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89040,,fluorene,"human health, water + organism",surface waters,,50 µg/l,,2026-01-20,,34381
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89061,,fluorene,"human health, organism only",surface waters,,70 µg/l,,2026-01-20,,34381
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88850,,gamma-bhc (lindane),"aquatic life, acute",surface waters,,0.95 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89041,,gamma-bhc (lindane),"human health, water + organism",surface waters,,4.1 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89062,,gamma-bhc (lindane),"human health, organism only",surface waters,,4.3 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88816,,gross alpha particle activity,human health,domestic or municipal supply,,15 pci/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88858,,guthion,"aquatic life, chronic",surface waters,,0.01 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88851,,heptachlor,"aquatic life, acute",surface waters,,0.52 µg/l,,2026-01-20,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88859,,heptachlor,"aquatic life, chronic",surface waters,,0.0038 µg/l,,2026-01-20,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89042,,heptachlor,"human health, water + organism",surface waters,,0.0000057 µg/l,,2026-01-20,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89063,,heptachlor,"human health, organism only",surface waters,,0.0000057 µg/l,,2026-01-20,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88852,,heptachlor epoxide,"aquatic life, acute",surface waters,,0.52 µg/l,,2026-01-20,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88860,,heptachlor epoxide,"aquatic life, chronic",surface waters,,0.0038 µg/l,,2026-01-20,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89043,,heptachlor epoxide,"human health, water + organism",surface waters,,0.000031 µg/l,,2026-01-20,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89064,,heptachlor epoxide,"human health, organism only",surface waters,,0.000031 µg/l,,2026-01-20,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89044,,hexachlorobenzene,"human health, water + organism",surface waters,,0.000076 µg/l,,2026-01-20,,39700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89065,,hexachlorobenzene,"human health, organism only",surface waters,,0.000077 µg/l,,2026-01-20,,39700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89045,,hexachlorobutadiene,"human health, water + organism",surface waters,,0.009 µg/l,,2026-01-20,,34391 39702
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89066,,hexachlorobutadiene,"human health, organism only",surface waters,,0.009 µg/l,,2026-01-20,,34391 39702
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89046,,hexachlorocyclohexane (hch)-technical,"human health, water + organism",surface waters,,0.0064 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89067,,hexachlorocyclohexane (hch)-technical,"human health, organism only",surface waters,,0.0098 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89047,,hexachlorocyclopentadiene,"human health, water + organism",surface waters,,3 µg/l,,2026-01-20,,34386
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89068,,hexachlorocyclopentadiene,"human health, organism only",surface waters,,4 µg/l,,2026-01-20,,34386
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89048,,hexachloroethane,"human health, water + organism",surface waters,,0.1 µg/l,,2026-01-20,,34396
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89069,,hexachloroethane,"human health, organism only",surface waters,,0.1 µg/l,,2026-01-20,,34396
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89049,,"indeno (1,2,3-cd) pyrene","human health, water + organism",surface waters,,0.0012 µg/l,,2026-01-20,,34403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89070,,"indeno (1,2,3-cd) pyrene","human health, organism only",surface waters,,0.0013 µg/l,,2026-01-20,,34403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88861,,iron,"aquatic life, chronic",surface waters,,"1,000 µg/l",,2026-01-20,,01258
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89050,,isophorone,"human health, water + organism",surface waters,,34 µg/l,,2026-01-20,,34408
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89071,,isophorone,"human health, organism only",surface waters,,1800 µg/l,,2026-01-20,,34408
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88877,,lead,"aquatic life, freshwater, acute",surface waters,,See Equation µg/l,,2026-01-20,,01051
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88878,,lead,"aquatic life, freshwater, chronic",surface waters,,See Equation µg/l,,2026-01-20,,01051
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88862,,malathion,"aquatic life, chronic",surface waters,,0.1 µg/l,,2026-01-20,,39530
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89051,,manganese,"human health, water + organism",surface waters,,50 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89072,,manganese,"human health, organism only",surface waters,,100 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88863,,methoxychlor,"aquatic life, chronic",surface waters,,0.03 µg/l,,2026-01-20,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89052,,methoxychlor,"human health, water + organism",surface waters,,0.02 µg/l,,2026-01-20,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89073,,methoxychlor,"human health, organism only",surface waters,,0.02 µg/l,,2026-01-20,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89053,,methyl bromide,"human health, water + organism",surface waters,,100 µg/l,,2026-01-20,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89074,,methyl bromide,"human health, organism only",surface waters,,10000 µg/l,,2026-01-20,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89054,,methylene chloride,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,34423
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89075,,methylene chloride,"human health, organism only",surface waters,,1000 µg/l,,2026-01-20,,34423
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89076,,methylmercury,"human health, organism only",surface waters,,0.3 mg/kg,,2026-01-20,,80361
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88864,,mirex,"aquatic life, chronic",surface waters,,0.001 µg/l,,2026-01-20,,39755
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89057,,n-nitrosodi-n-phenylamine,"human health, water + organism",surface waters,,3 µg/l,,2026-01-20,,34433
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89079,,n-nitrosodi-n-phenylamine,"human health, organism only",surface waters,,5.5 µg/l,,2026-01-20,,34433
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89055,,n-nitrosodi-n-propylamine,"human health, water + organism",surface waters,,0.0047 µg/l,,2026-01-20,,34428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89077,,n-nitrosodi-n-propylamine,"human health, organism only",surface waters,,0.46 µg/l,,2026-01-20,,34428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89056,,n-nitrosodimethylamine,"human health, water + organism",surface waters,,0.00065 µg/l,,2026-01-20,,34438
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89078,,n-nitrosodimethylamine,"human health, organism only",surface waters,,2.7 µg/l,,2026-01-20,,34438
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88879,,nickel,"aquatic life, acute",surface waters,,See Equation µg/l,,2026-01-20,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88883,,nickel,"aquatic life, chronic",surface waters,,See Equation µg/l,,2026-01-20,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89058,,nitrates,"human health, water + organism",surface waters,,10000 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89059,,nitrobenzene,"human health, water + organism",surface waters,,10 µg/l,,2026-01-20,,34447
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89080,,nitrobenzene,"human health, organism only",surface waters,,500 µg/l,,2026-01-20,,34447
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89098,,nitrosamines,"human health, organism only",surface waters,,0.418 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89081,,nitrosamines,"human health, water + organism",surface waters,,0.000766 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89099,,nitrosodibutylamine,"human health, organism only",surface waters,,0.2 µg/l,,2026-01-20,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89082,,nitrosodibutylamine,"human health, water + organism",surface waters,,0.006 µg/l,,2026-01-20,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89100,,nitrosodiethylamine,"human health, organism only",surface waters,,0.418 µg/l,,2026-01-20,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89083,,nitrosodiethylamine,"human health, water + organism",surface waters,,0.000766 µg/l,,2026-01-20,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89101,,nitrosopyrrolidine,"human health, organism only",surface waters,,31 µg/l,,2026-01-20,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89084,,nitrosopyrrolidine,"human health, water + organism",surface waters,,0.016 µg/l,,2026-01-20,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88853,,nonylphenol,"aquatic life, acute",surface waters,,28 µg/l,,2026-01-20,,51568
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88865,,nonylphenol,"aquatic life, chronic",surface waters,,6.6 µg/l,,2026-01-20,,51568
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88854,,parathion,"aquatic life, acute",surface waters,,0.065 µg/l,,2026-01-20,,39540
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88866,,parathion,"aquatic life, chronic",surface waters,,0.013 µg/l,,2026-01-20,,39540
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89102,,pentachlorobenzene,"human health, organism only",surface waters,,0.1 µg/l,,2026-01-20,,77793
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89085,,pentachlorobenzene,"human health, water + organism",surface waters,,0.1 µg/l,,2026-01-20,,77793
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88855,,pentachlorophenol,"aquatic life, acute",surface waters,,19 µg/l,,2026-01-20,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88867,,pentachlorophenol,"aquatic life, chronic",surface waters,,15 µg/l,,2026-01-20,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89103,,pentachlorophenol,"human health, organism only",surface waters,,0.04 µg/l,,2026-01-20,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89086,,pentachlorophenol,"human health, water + organism",surface waters,,0.02 µg/l,,2026-01-20,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88868,,pH (acidity/alkalinity),"aquatic life, chronic",surface waters,,6.5-9 standard units,,2026-01-20,,00400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89087,,pH (acidity/alkalinity),"human health, water + organism",surface waters,,5-9 standard units,,2026-01-20,,00400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88814,,pH (acidity/alkalinity),,surface waters,,6.5-9.0 standard units,,2026-01-20,,00400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89104,,phenol,"human health, organism only",surface waters,,"300,000 µg/l",,2026-01-20,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89088,,phenol,"human health, water + organism",surface waters,,4000 µg/l,,2026-01-20,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88869,,polychlorinated biphenyls (pcbs),"aquatic life, chronic",surface waters,,0.014 µg/l,,2026-01-20,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89089,,polychlorinated biphenyls (pcbs),"human health, water + organism",surface waters,,0.000058 µg/l,,2026-01-20,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89105,,polychlorinated biphenyls (pcbs),"human health, organism only",surface waters,,0.000058 µg/l,,2026-01-20,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89090,,pyrene,"human health, water + organism",surface waters,,20 µg/l,,2026-01-20,,34469
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89106,,pyrene,"human health, organism only",surface waters,,30 µg/l,,2026-01-20,,34469
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88815,,radium 226 + radium 228,human health,domestic or municipal supply,,5 pci/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88885,,selenium,"aquatic life, freshwater",surface waters,,15.1 mg/kg dry wt,,2026-01-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88886,,selenium,"aquatic life, freshwater",surface waters,,8.5 mg/kg dry wt,,2026-01-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88887,,selenium,"aquatic life, freshwater",surface waters,,11.3 mg/kg dry wt,,2026-01-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88888,,selenium,"aquatic life, freshwater",surface waters,,1.5 µg/l,,2026-01-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88889,,selenium,"aquatic life, freshwater",surface waters,,3.1 µg/l,,2026-01-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88880,,silver,"aquatic life, acute",surface waters,,See Equation µg/l,,2026-01-20,,01077
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89091,,solids dissolved and salinity,"human health, water + organism",surface waters,,250000 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88818,,strontium-90,human health,domestic or municipal supply,,8 pci/l,,2026-01-20,,13501
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88870,,sulfide-hydrogen sulfide,"aquatic life, chronic",surface waters,,2 µg/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89092,,tetrachloroethylene,"human health, water + organism",surface waters,,10 µg/l,,2026-01-20,,34475 85814
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89107,,tetrachloroethylene,"human health, organism only",surface waters,,28 µg/l,,2026-01-20,,34475 85814
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89093,,thallium,"human health, water + organism",surface waters,,0.22 µg/l,,2026-01-20,,01059
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89108,,thallium,"human health, organism only",surface waters,,0.43 µg/l,,2026-01-20,,01059
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89094,,toluene,"human health, water + organism",surface waters,,57 µg/l,,2026-01-20,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89109,,toluene,"human health, organism only",surface waters,,500 µg/l,,2026-01-20,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88890,,total ammonia nitrogen,"aquatic life, freshwater, acute",surface waters,,See Equation mg/l,,2026-01-20,,00610
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88891,,total ammonia nitrogen,"aquatic life, freshwater, chronic",surface waters,,See Equation mg/l,,2026-01-20,,00610
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88856,,toxaphene,"aquatic life, acute",surface waters,,0.73 µg/l,,2026-01-20,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88871,,toxaphene,"aquatic life, chronic",surface waters,,0.0002 µg/l,,2026-01-20,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89095,,toxaphene,"human health, water + organism",surface waters,,0.00068 µg/l,,2026-01-20,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89110,,toxaphene,"human health, organism only",surface waters,,0.00069 µg/l,,2026-01-20,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88857,,tributyltin (tbt),"aquatic life, acute",surface waters,,0.46 µg/l,,2026-01-20,,03824
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88872,,tributyltin (tbt),"aquatic life, chronic",surface waters,,0.072 µg/l,,2026-01-20,,03824
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89096,,trichloroethylene,"human health, water + organism",surface waters,,0.6 µg/l,,2026-01-20,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89111,,trichloroethylene,"human health, organism only",surface waters,,7 µg/l,,2026-01-20,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88817,,tritium,human health,domestic or municipal supply,,"20,000 pci/l",,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88820,,uranium,human health,domestic or municipal supply,,20 pci/l,,2026-01-20,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89097,,vinyl chloride,"human health, water + organism",surface waters,,0.022 µg/l,,2026-01-20,,39175
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,89112,,vinyl chloride,"human health, organism only",surface waters,,1.6 µg/l,,2026-01-20,,39175
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88881,,zinc,"aquatic life, acute",surface waters,,See Equation µg/l,,2026-01-20,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,MBMI,added,88884,,zinc,"aquatic life, chronic",surface waters,,See Equation µg/l,,2026-01-20,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,NC,added,89259,,e. coli,"aquatic life, freshwater",class b waters,,126 CFU/100 mL or MPN/100 mL,,2026-05-09,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,NC,added,89260,,e. coli,"aquatic life, freshwater",class b waters,,274 CFU/100 mL or MPN/100 mL,,2026-05-09,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,NC,removed,38244,,fecal coliform,"aquatic life, freshwater",class b waters,200-400 organisms/100 ml,,,2007-11-26,,74055
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,OH,changed,40171,,n-nitrosodibutylamine,"human health, organism only",ohio river basin - outside mixing zone average (non-drinking),2.2 µg/l,2.2 µg/l,"pollutant: nitrosodibutylamine, n -> n-nitrosodibutylamine",2021-04-27,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88477,,"1,1-dichloroethylene","human health, water + organism",cultural,,300 µg/l,,2026-05-13,,34501
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88511,,"1,1-dichloroethylene","human health, organism only",fish consumption,,20000 µg/l,,2026-05-13,,34501
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88548,,"1,1-dichloroethylene",human health,groundwater recharge use,,0.007 mg/l,,2026-05-13,,34501
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88474,,"1,1,1-trichloroethane","human health, water + organism",cultural,,10000 µg/l,,2026-05-13,,34506
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88508,,"1,1,1-trichloroethane","human health, organism only",fish consumption,,200000 µg/l,,2026-05-13,,34506
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88546,,"1,1,1-trichloroethane",human health,groundwater recharge use,,0.2 mg/l,,2026-05-13,,34506
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88475,,"1,1,1,2-tetrachloroethane","human health, water + organism",cultural,,0.2 µg/l,,2026-05-13,,77562
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88509,,"1,1,1,2-tetrachloroethane","human health, organism only",fish consumption,,3 µg/l,,2026-05-13,,77562
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88476,,"1,1,2-trichloroethane","human health, water + organism",cultural,,0.55 µg/l,,2026-05-13,,34511
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88510,,"1,1,2-trichloroethane","human health, organism only",fish consumption,,8.9 µg/l,,2026-05-13,,34511
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88547,,"1,1,2-trichloroethane",human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,34511
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88550,,"1,2-dibromo-3-chloropropane",human health,groundwater recharge use,,0.0002 mg/l,,2026-05-13,,49146
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88480,,"1,2-dichlorobenzene","human health, water + organism",cultural,,1000 µg/l,,2026-05-13,,34536
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88514,,"1,2-dichlorobenzene","human health, organism only",fish consumption,,3000 µg/l,,2026-05-13,,34536
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88481,,"1,2-dichloroethane","human health, water + organism",cultural,,9.9 µg/l,,2026-05-13,,32103
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88515,,"1,2-dichloroethane","human health, organism only",fish consumption,,650 µg/l,,2026-05-13,,32103
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88551,,"1,2-dichloroethane",human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,32103
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88482,,"1,2-dichloropropane","human health, water + organism",cultural,,0.9 µg/l,,2026-05-13,,34541
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88516,,"1,2-dichloropropane","human health, organism only",fish consumption,,31 µg/l,,2026-05-13,,34541
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88552,,"1,2-dichloropropane",human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,34541
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88483,,"1,2-diphenylhydrazine","human health, water + organism",cultural,,0.03 µg/l,,2026-05-13,,34346
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88517,,"1,2-diphenylhydrazine","human health, organism only",fish consumption,,0.2 µg/l,,2026-05-13,,34346
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88479,,"1,2,4-trichlorobenzene","human health, water + organism",cultural,,0.071 µg/l,,2026-05-13,,34551
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88513,,"1,2,4-trichlorobenzene","human health, organism only",fish consumption,,0.076 µg/l,,2026-05-13,,34551
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88549,,"1,2,4-trichlorobenzene",human health,groundwater recharge use,,0.07 mg/l,,2026-05-13,,34551
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88478,,"1,2,4,5-tetrachlorobenzene","human health, water + organism",cultural,,0.03 µg/l,,2026-05-13,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88512,,"1,2,4,5-tetrachlorobenzene","human health, organism only",fish consumption,,0.03 µg/l,,2026-05-13,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88485,,"1,3-dichlorobenzene","human health, water + organism",cultural,,7 µg/l,,2026-05-13,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88519,,"1,3-dichlorobenzene","human health, organism only",fish consumption,,10 µg/l,,2026-05-13,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88486,,"1,3-dichloropropene","human health, water + organism",cultural,,0.27 µg/l,,2026-05-13,,77163
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88520,,"1,3-dichloropropene","human health, organism only",fish consumption,,12 µg/l,,2026-05-13,,77163
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88487,,"1,4-dichlorobenzene","human health, water + organism",cultural,,300 µg/l,,2026-05-13,,34571
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88521,,"1,4-dichlorobenzene","human health, organism only",fish consumption,,900 µg/l,,2026-05-13,,34571
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88495,,2-chloronaphthalene,"human health, water + organism",cultural,,800 µg/l,,2026-05-13,,34581
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88529,,2-chloronaphthalene,"human health, organism only",fish consumption,,1000 µg/l,,2026-05-13,,34581
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88530,,2-chlorophenol,"human health, water + organism",cultural,,30 µg/l,,2026-05-13,,34586
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88538,,2-chlorophenol,"human health, organism only",fish consumption,,800 µg/l,,2026-05-13,,34586
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88531,,"2-methyl-4,6-dinitrophenol","human health, water + organism",cultural,,2 µg/l,,2026-05-13,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88539,,"2-methyl-4,6-dinitrophenol","human health, organism only",fish consumption,,30 µg/l,,2026-05-13,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88554,,"2,4-d",human health,groundwater recharge use,,0.07 mg/l,,2026-05-13,,39730
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88491,,"2,4-dichlorophenol","human health, water + organism",cultural,,10 µg/l,,2026-05-13,,34601
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88525,,"2,4-dichlorophenol","human health, organism only",fish consumption,,60 µg/l,,2026-05-13,,34601
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88492,,"2,4-dimethylphenol","human health, water + organism",cultural,,100 µg/l,,2026-05-13,,34606
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88526,,"2,4-dimethylphenol","human health, organism only",fish consumption,,3000 µg/l,,2026-05-13,,34606
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88493,,"2,4-dinitrophenol","human health, water + organism",cultural,,10 µg/l,,2026-05-13,,34616
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88527,,"2,4-dinitrophenol","human health, organism only",fish consumption,,300 µg/l,,2026-05-13,,34616
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88494,,"2,4-dinitrotoluene","human health, water + organism",cultural,,0.049 µg/l,,2026-05-13,,34611
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88528,,"2,4-dinitrotoluene","human health, organism only",fish consumption,,1.7 µg/l,,2026-05-13,,34611
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88553,,"2,4,5-tp (silvex)",human health,groundwater recharge use,,0.05 mg/l,,2026-05-13,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88489,,"2,4,5-trichlorophenol","human health, water + organism",cultural,,300 µg/l,,2026-05-13,,61023 77687
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88523,,"2,4,5-trichlorophenol","human health, organism only",fish consumption,,600 µg/l,,2026-05-13,,61023 77687
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88490,,"2,4,6-trichlorophenol","human health, water + organism",cultural,,1.5 µg/l,,2026-05-13,,34621
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88524,,"2,4,6-trichlorophenol","human health, organism only",fish consumption,,2.8 µg/l,,2026-05-13,,34621
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88533,,3-methyl-4-chlorophenol,"human health, water + organism",cultural,,500 µg/l,,2026-05-13,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88541,,3-methyl-4-chlorophenol,"human health, organism only",fish consumption,,2000 µg/l,,2026-05-13,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88532,,"3,3'-dichlorobenzidine","human health, water + organism",cultural,,0.049 µg/l,,2026-05-13,,34631
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88540,,"3,3'-dichlorobenzidine","human health, organism only",fish consumption,,0.15 µg/l,,2026-05-13,,34631
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88206,,"4,4'-ddt","aquatic life, acute",fish and aquatic life,,0.0011 mg/l,,2026-05-13,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88230,,"4,4'-ddt","aquatic life, acute",fish and aquatic life,,0.000001 mg/l,,2026-05-13,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88534,,"4,4'-ddt","human health, water + organism",cultural,,0.00003 µg/l,,2026-05-13,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88542,,"4,4'-ddt","human health, organism only",fish consumption,,0.00003 µg/l,,2026-05-13,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88306,,acenaphthene,"human health, water + organism",cultural,,70 µg/l,,2026-05-13,,34205
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88324,,acenaphthene,"human health, organism only",fish consumption,,90 µg/l,,2026-05-13,,34205
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88289,,acetochlor,aquatic life,vegetative and wildlife habitat,,0.00143 mg/l,,2026-05-13,,04240
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88207,,acrolein,"aquatic life, acute",fish and aquatic life,,0.003 mg/l,,2026-05-13,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88231,,acrolein,"aquatic life, chronic",fish and aquatic life,,0.003 mg/l,,2026-05-13,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88307,,acrolein,"human health, water + organism",cultural,,3 µg/l,,2026-05-13,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88325,,acrolein,"human health, organism only",fish consumption,,400 µg/l,,2026-05-13,,34210
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88308,,acrylonitrile,"human health, water + organism",cultural,,0.061 µg/l,,2026-05-13,,34215
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88326,,acrylonitrile,"human health, organism only",fish consumption,,7 µg/l,,2026-05-13,,34215
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88290,,alachlor,aquatic life,vegetative and wildlife habitat,,0.00164 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88555,,alachlor,human health,groundwater recharge use,,0.002 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88208,,aldrin,"aquatic life, acute",fish and aquatic life,,0.003 mg/l,,2026-05-13,,39330
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88309,,aldrin,"human health, water + organism",cultural,,0.00000077 µg/l,,2026-05-13,,39330
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88327,,aldrin,"human health, organism only",fish consumption,,0.00000077 µg/l,,2026-05-13,,39330
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88209,,alpha-endosulfan,"aquatic life, acute",fish and aquatic life,,0.00022 mg/l,,2026-05-13,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88224,,alpha-endosulfan,"aquatic life, acute",fish and aquatic life,,0.00022 mg/l,,2026-05-13,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88232,,alpha-endosulfan,"aquatic life, chronic",fish and aquatic life,,0.000056 mg/l,,2026-05-13,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88247,,alpha-endosulfan,"aquatic life, chronic",fish and aquatic life,,0.000056 mg/l,,2026-05-13,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88311,,alpha-endosulfan,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88329,,alpha-endosulfan,"human health, organism only",fish consumption,,30 µg/l,,2026-05-13,,34361 78428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88310,,alpha-hexachlorocyclohexane,"human health, water + organism",cultural,,0.0036 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88328,,alpha-hexachlorocyclohexane,"human health, organism only",fish consumption,,0.00039 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88210,,aluminum,"aquatic life, acute",fish and aquatic life,,2.5 mg/l,,2026-05-13,,01251 1105A
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88233,,aluminum,"aquatic life, chronic",fish and aquatic life,,0.89 mg/l,,2026-05-13,,01251 1105A
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88196,,ammonia,"aquatic life, freshwater, acute",all surface waters,,see equation mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88197,,ammonia,"aquatic life, freshwater, chronic",all surface waters,,see equation mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88312,,anthracene,"human health, water + organism",cultural,,300 µg/l,,2026-05-13,,34220
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88330,,anthracene,"human health, organism only",fish consumption,,400 µg/l,,2026-05-13,,34220
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88313,,antimony,"human health, water + organism",cultural,,5.6 µg/l,,2026-05-13,,01095 01097 01268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88331,,antimony,"human health, organism only",fish consumption,,640 µg/l,,2026-05-13,,01095 01097 01268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88557,,antimony,human health,groundwater recharge use,,0.006 mg/l,,2026-05-13,,01095 01097 01268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88211,,arsenic,"aquatic life, acute",fish and aquatic life,,0.34 mg/l,,2026-05-13,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88234,,arsenic,"aquatic life, chronic",fish and aquatic life,,0.15 mg/l,,2026-05-13,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88314,,arsenic,"human health, water + organism",cultural,,0.014 µg/l,,2026-05-13,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88332,,arsenic,"human health, organism only",fish consumption,,0.047 µg/l,,2026-05-13,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88558,,arsenic,human health,groundwater recharge use,,0.01 mg/l,,2026-05-13,,01002
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88315,,asbestos,"human health, water + organism",cultural,,7 million fibers/l,,2026-05-13,,00948
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88559,,asbestos,human health,groundwater recharge use,,7 million fibers/l,,2026-05-13,,00948
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88212,,atrazine,"aquatic life, acute",fish and aquatic life,,0.003 mg/l,,2026-05-13,,39033
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88291,,atrazine,aquatic life,vegetative and wildlife habitat,,0.001 mg/l,,2026-05-13,,39033
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88316,,atrazine,"human health, water + organism",cultural,,3 µg/l,,2026-05-13,,39033
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88560,,atrazine,human health,groundwater recharge use,,0.003 mg/l,,2026-05-13,,39033
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88317,,barium,"human health, water + organism",cultural,,1000 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88561,,barium,human health,groundwater recharge use,,2 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88318,,benzene,"human health, water + organism",cultural,,0.58 µg/l,,2026-05-13,,34030
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88333,,benzene,"human health, organism only",fish consumption,,16 µg/l,,2026-05-13,,34030
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88562,,benzene,human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,34030
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88319,,benzidine,"human health, water + organism",cultural,,0.00014 µg/l,,2026-05-13,,39120
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88334,,benzidine,"human health, organism only",fish consumption,,0.011 µg/l,,2026-05-13,,39120
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88320,,benzo(a) anthracene,"human health, water + organism",cultural,,0.0012 µg/l,,2026-05-13,,34526
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88335,,benzo(a) anthracene,"human health, organism only",fish consumption,,0.0013 µg/l,,2026-05-13,,34526
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88563,,benzo(a) anthracene,human health,groundwater recharge use,,0.0002 mg/l,,2026-05-13,,34526
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88321,,benzo(a) pyrene,"human health, water + organism",cultural,,0.00012 µg/l,,2026-05-13,,34247
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88336,,benzo(a) pyrene,"human health, organism only",fish consumption,,0.00013 µg/l,,2026-05-13,,34247
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88322,,benzo(b) fluoranthene,"human health, water + organism",cultural,,0.0012 µg/l,,2026-05-13,,34230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88337,,benzo(b) fluoranthene,"human health, organism only",fish consumption,,0.0013 µg/l,,2026-05-13,,34230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88323,,benzo(k) fluoranthene,"human health, water + organism",cultural,,0.012 µg/l,,2026-05-13,,34242
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88338,,benzo(k) fluoranthene,"human health, organism only",fish consumption,,0.013 µg/l,,2026-05-13,,34242
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88339,,beryllium,"human health, water + organism",cultural,,4 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88564,,beryllium,human health,groundwater recharge use,,0.004 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88213,,beta-endosulfan,"aquatic life, acute",fish and aquatic life,,0.00022 mg/l,,2026-05-13,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88225,,beta-endosulfan,"aquatic life, acute",fish and aquatic life,,0.00022 mg/l,,2026-05-13,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88235,,beta-endosulfan,"aquatic life, chronic",fish and aquatic life,,0.000056 mg/l,,2026-05-13,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88248,,beta-endosulfan,"aquatic life, chronic",fish and aquatic life,,0.000056 mg/l,,2026-05-13,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88341,,beta-endosulfan,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88371,,beta-endosulfan,"human health, organism only",fish consumption,,40 µg/l,,2026-05-13,,34356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88340,,beta-hexachlorocyclohexane (hch),"human health, water + organism",cultural,,0.008 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88370,,beta-hexachlorocyclohexane (hch),"human health, organism only",fish consumption,,0.014 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88200,,beta particle and photon activity,,"cultural, water supply, and groundwater recharge use waters",,4 mrem/yr,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88565,,beta particles and photon activity,human health,groundwater recharge use,,4 mrem/yr,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88342,,bis(2-chloro-1-methylethyl) ether,"human health, water + organism",cultural,,200 µg/l,,2026-05-13,,34275
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88372,,bis(2-chloro-1-methylethyl) ether,"human health, organism only",fish consumption,,4000 µg/l,,2026-05-13,,34275
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88343,,bis(2-chloroethyl) ether,"human health, water + organism",cultural,,0.03 µg/l,,2026-05-13,,34273
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88373,,bis(2-chloroethyl) ether,"human health, organism only",fish consumption,,2.2 µg/l,,2026-05-13,,34273
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88344,,bis(2-ethylhexyl) phthalate,"human health, water + organism",cultural,,0.32 µg/l,,2026-05-13,,39100
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88374,,bis(2-ethylhexyl) phthalate,"human health, organism only",fish consumption,,0.37 µg/l,,2026-05-13,,39100
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88345,,bis(chloromethyl) ether,"human health, water + organism",cultural,,0.00015 µg/l,,2026-05-13,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88375,,bis(chloromethyl) ether,"human health, organism only",fish consumption,,0.017 µg/l,,2026-05-13,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88566,,bromate,human health,groundwater recharge use,,0.01 mg/l,,2026-05-13,,51492
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88346,,bromoform,"human health, water + organism",cultural,,7 µg/l,,2026-05-13,,32104
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88376,,bromoform,"human health, organism only",fish consumption,,120 µg/l,,2026-05-13,,32104
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88347,,butyl benzyl phthalate,"human health, water + organism",cultural,,0.1 µg/l,,2026-05-13,,34292
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88377,,butyl benzyl phthalate,"human health, organism only",fish consumption,,0.1 µg/l,,2026-05-13,,34292
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88278,,cadmium,"aquatic life, acute",fish and aquatic life,,5.35 µg/l,,2026-05-13,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88284,,cadmium,"aquatic life, chronic",fish and aquatic life,,1.2 µg/l,,2026-05-13,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88348,,cadmium,"human health, water + organism",cultural,,5 µg/l,,2026-05-13,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88378,,cadmium,"human health, organism only",fish consumption,,168 µg/l,,2026-05-13,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88567,,cadmium,human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88214,,carbaryl,"aquatic life, acute",fish and aquatic life,,0.0021 mg/l,,2026-05-13,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88236,,carbaryl,"aquatic life, chronic",fish and aquatic life,,0.0021 mg/l,,2026-05-13,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88292,,carbaryl,aquatic life,vegetative and wildlife habitat,,0.00085 mg/l,,2026-05-13,,77700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88349,,carbofuran,"human health, water + organism",cultural,,40 µg/l,,2026-05-13,,81405
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88568,,carbofuran,human health,groundwater recharge use,,0.04 mg/l,,2026-05-13,,81405
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88350,,carbon tetrachloride,"human health, water + organism",cultural,,0.4 µg/l,,2026-05-13,,32102
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88379,,carbon tetrachloride,"human health, organism only",fish consumption,,5 µg/l,,2026-05-13,,32102
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88569,,carbon tetrachloride,human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,32102
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88203,,change of natural temperature,,all surface waters,,1 °C,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88204,,change of natural temperature,,all surface waters,,3 °C,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88205,,change of natural temperature,,Iowa River,,2 °C,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88215,,chlordane,"aquatic life, acute",fish and aquatic life,,0.0024 mg/l,,2026-05-13,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88237,,chlordane,"aquatic life, chronic",fish and aquatic life,,0.0000043 mg/l,,2026-05-13,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88351,,chlordane,"human health, water + organism",cultural,,0.00031 µg/l,,2026-05-13,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88380,,chlordane,"human health, organism only",fish consumption,,0.00032 µg/l,,2026-05-13,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88570,,chlordane,human health,groundwater recharge use,,0.002 mg/l,,2026-05-13,,51032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88216,,chloride,"aquatic life, acute",fish and aquatic life,,860 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88238,,chloride,"aquatic life, chronic",fish and aquatic life,,230 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88217,,chlorine,"aquatic life, acute",fish and aquatic life,,0.019 mg/l,,2026-05-13,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88239,,chlorine,"aquatic life, chronic",fish and aquatic life,,0.011 mg/l,,2026-05-13,,50060
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88571,,chlorite,human health,groundwater recharge use,,1 mg/l,,2026-05-13,,50074
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88352,,chlorobenzene,"human health, water + organism",cultural,,100 µg/l,,2026-05-13,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88381,,chlorobenzene,"human health, organism only",fish consumption,,800 µg/l,,2026-05-13,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88572,,chlorobenzene,human health,groundwater recharge use,,0.1 mg/l,,2026-05-13,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88353,,chlorodibromomethane,"human health, water + organism",cultural,,0.8 µg/l,,2026-05-13,,34306
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88382,,chlorodibromomethane,"human health, organism only",fish consumption,,21 µg/l,,2026-05-13,,34306
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88354,,chloroform,"human health, water + organism",cultural,,60 µg/l,,2026-05-13,,32106
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88383,,chloroform,"human health, organism only",fish consumption,,2000 µg/l,,2026-05-13,,32106
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88355,,"chlorophenoxy herbicide (2,4-d)","human health, water + organism",cultural,,1300 µg/l,,2026-05-13,,39730
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88384,,"chlorophenoxy herbicide (2,4-d)","human health, organism only",fish consumption,,12000 µg/l,,2026-05-13,,39730
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88356,,"chlorophenoxy herbicide (2,4,5-tp) [silvex]","human health, water + organism",cultural,,100 µg/l,,2026-05-13,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88385,,"chlorophenoxy herbicide (2,4,5-tp) [silvex]","human health, organism only",fish consumption,,400 µg/l,,2026-05-13,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88195,,chlorophyll a,aquatic life,fish and aquatic life use for Iowa River tributaries,,0.0044 mg/l,,2026-05-13,,32230
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88218,,chlorpyrifos,"aquatic life, acute",fish and aquatic life,,0.000083 mg/l,,2026-05-13,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88240,,chlorpyrifos,"aquatic life, chronic",fish and aquatic life,,0.000041 mg/l,,2026-05-13,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88293,,chlorpyrifos,aquatic life,vegetative and wildlife habitat,,0.00005 mg/l,,2026-05-13,,38933 77969 81403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88219,,chromium (iii),"aquatic life, acute",fish and aquatic life,,0.57 mg/l,,2026-05-13,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88241,,chromium (iii),"aquatic life, chronic",fish and aquatic life,,0.074 mg/l,,2026-05-13,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88357,,chromium (iii),"human health, water + organism",cultural,,100 µg/l,,2026-05-13,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88573,,chromium (total),human health,groundwater recharge use,,0.1 mg/l,,2026-05-13,,01034
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88220,,chromium (vi),"aquatic life, acute",fish and aquatic life,,0.016 mg/l,,2026-05-13,,01032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88242,,chromium (vi),"aquatic life, chronic",fish and aquatic life,,0.011 mg/l,,2026-05-13,,01032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88358,,chromium (vi),"human health, water + organism",cultural,,100 µg/l,,2026-05-13,,01032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88386,,chromium (vi),"human health, organism only",fish consumption,,3365 µg/l,,2026-05-13,,01032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88359,,chrysene,"human health, water + organism",cultural,,0.12 µg/l,,2026-05-13,,34320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88387,,chrysene,"human health, organism only",fish consumption,,0.13 µg/l,,2026-05-13,,34320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88574,,"cis 1,2-dichloroethylene",human health,groundwater recharge use,,0.07 mg/l,,2026-05-13,,77093
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88294,,copper,aquatic life,vegetative and wildlife habitat,,0.00205 mg/l,,2026-05-13,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88360,,copper,"human health, water + organism",cultural,,1300 µg/l,,2026-05-13,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88221,,cyanide,"aquatic life, acute",fish and aquatic life,,0.022 mg/l,,2026-05-13,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88243,,cyanide,"aquatic life, chronic",fish and aquatic life,,0.0052 mg/l,,2026-05-13,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88361,,cyanide,"human health, water + organism",cultural,,4 µg/l,,2026-05-13,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88388,,cyanide,"human health, organism only",fish consumption,,400 µg/l,,2026-05-13,,00720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88575,,cyanide (free),human health,groundwater recharge use,,0.2 mg/l,,2026-05-13,,51173
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88362,,dalapon,"human health, water + organism",cultural,,200 µg/l,,2026-05-13,,38432
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88576,,dalapon,human health,groundwater recharge use,,0.2 mg/l,,2026-05-13,,38432
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88244,,demeton,"aquatic life, chronic",fish and aquatic life,,0.0001 mg/l,,2026-05-13,,39560
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88368,,di-n-butyl phthalate,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88394,,di-n-butyl phthalate,"human health, organism only",fish consumption,,30 µg/l,,2026-05-13,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88578,,di (2-ethylhexyl) phthalate,human health,groundwater recharge use,,0.006 mg/l,,2026-05-13,,39100
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88577,,di(2-ethylhexyl) adipate,human health,groundwater recharge use,,0.4 mg/l,,2026-05-13,,51174
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88222,,diazinon,"aquatic life, acute",fish and aquatic life,,0.00017 mg/l,,2026-05-13,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88245,,diazinon,"aquatic life, chronic",fish and aquatic life,,0.00017 mg/l,,2026-05-13,,39570
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88363,,"dibenz(a,h)anthracene","human health, water + organism",cultural,,0.00012 µg/l,,2026-05-13,,34556
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88389,,"dibenz(a,h)anthracene","human health, organism only",fish consumption,,0.00013 µg/l,,2026-05-13,,34556
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88364,,dichlorobromomethane,"human health, water + organism",cultural,,0.95 µg/l,,2026-05-13,,32101
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88390,,dichlorobromomethane,"human health, organism only",fish consumption,,27 µg/l,,2026-05-13,,32101
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88579,,dichloromethane,human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88223,,dieldrin,"aquatic life, acute",fish and aquatic life,,0.00024 mg/l,,2026-05-13,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88246,,dieldrin,"aquatic life, chronic",fish and aquatic life,,0.000056 mg/l,,2026-05-13,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88365,,dieldrin,"human health, water + organism",cultural,,0.0000012 µg/l,,2026-05-13,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88391,,dieldrin,"human health, organism only",fish consumption,,0.0000012 µg/l,,2026-05-13,,39380
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88366,,diethyl phthalate,"human health, water + organism",cultural,,600 µg/l,,2026-05-13,,34336
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88392,,diethyl phthalate,"human health, organism only",fish consumption,,600 µg/l,,2026-05-13,,34336
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88367,,dimethyl phthalate,"human health, water + organism",cultural,,2000 µg/l,,2026-05-13,,34341 34342
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88393,,dimethyl phthalate,"human health, organism only",fish consumption,,2000 µg/l,,2026-05-13,,34341 34342
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88369,,dinitrophenols,"human health, water + organism",cultural,,10 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88395,,dinitrophenols,"human health, organism only",fish consumption,,1000 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88580,,dinoseb,human health,groundwater recharge use,,0.007 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88488,,"dioxin (2,3,7,8-tcdd)","human health, water + organism",cultural,,5.0E-09 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88522,,"dioxin (2,3,7,8-tcdd)","human health, organism only",fish consumption,,5.10E-09 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88581,,"dioxin (2,3,7,8-tcdd)",human health,groundwater recharge use,,0.00000003 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88582,,diquat,human health,groundwater recharge use,,0.02 mg/l,,2026-05-13,,04443
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88193,,dissolved oxygen,aquatic life,fish and aquatic life use for Iowa River tributaries,,5.0 mg/l,,2026-05-13,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88256,,dissolved oxygen,"aquatic life, acute",fish and aquatic life,,5.0 mg/l,,2026-05-13,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88269,,dissolved oxygen,"aquatic life, chronic",fish and aquatic life,,5.0 mg/l,,2026-05-13,,00300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88304,,e. coli,"human health, freshwater",recreation,,100-126 CFU/100 mL or MPN/100 mL,,2026-05-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88305,,e. coli,"human health, freshwater",recreation,,320-410 CFU/100 mL or MPN/100 mL,,2026-05-13,,51040
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88396,,endosulfan sulfate,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,34351
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88429,,endosulfan sulfate,"human health, organism only",fish consumption,,40 µg/l,,2026-05-13,,34351
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88583,,endothall,human health,groundwater recharge use,,0.1 mg/l,,2026-05-13,,51200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88226,,endrin,"aquatic life, acute",fish and aquatic life,,0.000086 mg/l,,2026-05-13,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88249,,endrin,"aquatic life, chronic",fish and aquatic life,,0.000036 mg/l,,2026-05-13,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88397,,endrin,"human health, water + organism",cultural,,0.03 µg/l,,2026-05-13,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88430,,endrin,"human health, organism only",fish consumption,,0.03 µg/l,,2026-05-13,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88584,,endrin,human health,groundwater recharge use,,0.002 mg/l,,2026-05-13,,39390
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88398,,endrin aldehyde,"human health, water + organism",cultural,,1 µg/l,,2026-05-13,,34366
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88431,,endrin aldehyde,"human health, organism only",fish consumption,,1 µg/l,,2026-05-13,,34366
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88300,,enterococci,"human health, freshwater",recreation,,30-35 CFU/100 mL or MPN/100 mL,,2026-05-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88301,,enterococci,"human health, freshwater",recreation,,110-130 CFU/100 mL or MPN/100 mL,,2026-05-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88302,,enterococci,"human health, saltwater",recreation,,30-35 CFU/100 mL or MPN/100 mL,,2026-05-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88303,,enterococci,"human health, saltwater",recreation,,110-130 CFU/100 mL or MPN/100 mL,,2026-05-13,,61211
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88399,,ethylbenzene,"human health, water + organism",cultural,,68 µg/l,,2026-05-13,,34371 37371 78113
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88432,,ethylbenzene,"human health, organism only",fish consumption,,130 µg/l,,2026-05-13,,34371 37371 78113
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88585,,ethylbenzene,human health,groundwater recharge use,,0.7 mg/l,,2026-05-13,,34371 37371 78113
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88586,,ethylene dibromide,human health,groundwater recharge use,,0.00005 mg/l,,2026-05-13,,77651
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88400,,fluoranthene,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,34376
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88433,,fluoranthene,"human health, organism only",fish consumption,,20 µg/l,,2026-05-13,,34376
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88401,,fluorene,"human health, water + organism",cultural,,50 µg/l,,2026-05-13,,34381
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88434,,fluorene,"human health, organism only",fish consumption,,70 µg/l,,2026-05-13,,34381
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88587,,fluoride,human health,groundwater recharge use,,4 mg/l,,2026-05-13,,00949
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88227,,gamma-bhc (lindane),"aquatic life, acute",fish and aquatic life,,0.00095 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88402,,gamma-hexachlorocyclohexane (hch) (lindane),"human health, water + organism",cultural,,4.2 µg/l,,2026-05-13,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88435,,gamma-hexachlorocyclohexane (hch) (lindane),"human health, organism only",fish consumption,,4.4 µg/l,,2026-05-13,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88588,,glyphosate,human health,groundwater recharge use,,0.7 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88199,,gross alpha particle activity,,"cultural, water supply, and groundwater recharge use waters",,15 pci/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88556,,gross alpha particles,human health,groundwater recharge use,,15 picocuries/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88250,,guthion,"aquatic life, chronic",fish and aquatic life,,0.00001 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88589,,haloacetic acids (five),human health,groundwater recharge use,,0.06 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88229,,heptachlor,"aquatic life, acute",fish and aquatic life,,0.00052 mg/l,,2026-05-13,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88252,,heptachlor,"aquatic life, chronic",fish and aquatic life,,0.0000038 mg/l,,2026-05-13,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88403,,heptachlor,"human health, water + organism",cultural,,0.0000059 µg/l,,2026-05-13,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88436,,heptachlor,"human health, organism only",fish consumption,,0.0000059 µg/l,,2026-05-13,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88590,,heptachlor,human health,groundwater recharge use,,0.0004 mg/l,,2026-05-13,,39410
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88228,,heptachlor epoxide,"aquatic life, acute",fish and aquatic life,,0.00052 mg/l,,2026-05-13,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88251,,heptachlor epoxide,"aquatic life, chronic",fish and aquatic life,,0.0000038 mg/l,,2026-05-13,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88404,,heptachlor epoxide,"human health, water + organism",cultural,,0.000032 µg/l,,2026-05-13,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88437,,heptachlor epoxide,"human health, organism only",fish consumption,,0.000032 µg/l,,2026-05-13,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88591,,heptachlor epoxide,human health,groundwater recharge use,,0.0002 mg/l,,2026-05-13,,39420
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88405,,hexachlorobenzene,"human health, water + organism",cultural,,0.000079 µg/l,,2026-05-13,,39700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88438,,hexachlorobenzene,"human health, organism only",fish consumption,,0.000079 µg/l,,2026-05-13,,39700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88592,,hexachlorobenzene,human health,groundwater recharge use,,0.001 mg/l,,2026-05-13,,39700
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88406,,hexachlorobutadiene,"human health, water + organism",cultural,,0.01 µg/l,,2026-05-13,,34391 39702
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88439,,hexachlorobutadiene,"human health, organism only",fish consumption,,0.01 µg/l,,2026-05-13,,34391 39702
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88407,,hexachlorocyclohexane (hch)-technical,"human health, water + organism",cultural,,0.0066 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88440,,hexachlorocyclohexane (hch)-technical,"human health, organism only",fish consumption,,0.01 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88408,,hexachlorocyclopentadiene,"human health, water + organism",cultural,,4 µg/l,,2026-05-13,,34386
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88441,,hexachlorocyclopentadiene,"human health, organism only",fish consumption,,4 µg/l,,2026-05-13,,34386
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88593,,hexachlorocyclopentadiene,human health,groundwater recharge use,,0.05 mg/l,,2026-05-13,,34386
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88409,,hexachloroethane,"human health, water + organism",cultural,,0.1 µg/l,,2026-05-13,,34396
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88442,,hexachloroethane,"human health, organism only",fish consumption,,0.1 µg/l,,2026-05-13,,34396
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88410,,"indeno (1,2,3-cd) pyrene","human health, water + organism",cultural,,0.0012 µg/l,,2026-05-13,,34403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88443,,"indeno (1,2,3-cd) pyrene","human health, organism only",fish consumption,,0.0013 µg/l,,2026-05-13,,34403
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88253,,iron,"aquatic life, chronic",fish and aquatic life,,1 mg/l,,2026-05-13,,01258
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88411,,isophorone,"human health, water + organism",cultural,,34 µg/l,,2026-05-13,,34408
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88444,,isophorone,"human health, organism only",fish consumption,,1800 µg/l,,2026-05-13,,34408
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88279,,lead,"aquatic life, acute",fish and aquatic life,,136 µg/l,,2026-05-13,,01051
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88285,,lead,"aquatic life, chronic",fish and aquatic life,,5.3 µg/l,,2026-05-13,,01051
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88594,,lindane,human health,groundwater recharge use,,0.0002 mg/l,,2026-05-13,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88265,,malathion,"aquatic life, chronic",fish and aquatic life,,0.0001 mg/l,,2026-05-13,,39530
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88296,,malathion,aquatic life,vegetative and wildlife habitat,,0.000049 mg/l,,2026-05-13,,39530
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88412,,manganese,"human health, water + organism",cultural,,50 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88445,,manganese,"human health, organism only",fish consumption,,100 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88254,,mercury,"aquatic life, acute",fish and aquatic life,,0.0014 mg/l,,2026-05-13,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88595,,mercury,human health,groundwater recharge use,,0.002 mg/l,,2026-05-13,,71900
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88266,,methoxychlor,"aquatic life, chronic",fish and aquatic life,,0.00003 mg/l,,2026-05-13,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88413,,methoxychlor,"human health, water + organism",cultural,,0.02 µg/l,,2026-05-13,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88447,,methoxychlor,"human health, organism only",fish consumption,,0.02 µg/l,,2026-05-13,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88596,,methoxychlor,human health,groundwater recharge use,,0.04 mg/l,,2026-05-13,,39480
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88414,,methyl bromide,"human health, water + organism",cultural,,100 µg/l,,2026-05-13,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88448,,methyl bromide,"human health, organism only",fish consumption,,"10,000 µg/l",,2026-05-13,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88415,,methylene chloride,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,34423
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88449,,methylene chloride,"human health, organism only",fish consumption,,1000 µg/l,,2026-05-13,,34423
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88446,,methylmercury,"human health, organism only",fish consumption,,0.3 mg/kg,,2026-05-13,,80361
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88297,,metolachlor,aquatic life,vegetative and wildlife habitat,,0.008 mg/l,,2026-05-13,,39356
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88267,,mirex,"aquatic life, chronic",fish and aquatic life,,0.000001 mg/l,,2026-05-13,,39755
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88295,,"n,n-diethyl-m-toluamide",aquatic life,vegetative and wildlife habitat,,37.5 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88280,,nickel,"aquatic life, acute",fish and aquatic life,,840 µg/l,,2026-05-13,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88286,,nickel,"aquatic life, chronic",fish and aquatic life,,93 µg/l,,2026-05-13,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88416,,nickel,"human health, water + organism",cultural,,610 µg/l,,2026-05-13,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88450,,nickel,"human health, organism only",fish consumption,,4600 µg/l,,2026-05-13,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88597,,nitrate,human health,groundwater recharge use,,10 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88417,,nitrates,"human health, water + organism",cultural,,"10,000 µg/l",,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88598,,nitrite,human health,groundwater recharge use,,1 mg/l,,2026-05-13,,00613
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88418,,nitrobenzene,"human health, water + organism",cultural,,10 µg/l,,2026-05-13,,34447
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88451,,nitrobenzene,"human health, organism only",fish consumption,,600 µg/l,,2026-05-13,,34447
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88419,,nitrosamines,"human health, water + organism",cultural,,0.0008 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88452,,nitrosamines,"human health, organism only",fish consumption,,1.24 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88424,,nitrosodi-n-propylamine n,"human health, water + organism",cultural,,0.005 µg/l,,2026-05-13,,34428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88457,,nitrosodi-n-propylamine n,"human health, organism only",fish consumption,,0.51 µg/l,,2026-05-13,,34428
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88420,,nitrosodibutylamine,"human health, water + organism",cultural,,0.0063 µg/l,,2026-05-13,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88453,,nitrosodibutylamine,"human health, organism only",fish consumption,,0.22 µg/l,,2026-05-13,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88421,,nitrosodiethylamine,"human health, water + organism",cultural,,0.0008 µg/l,,2026-05-13,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88454,,nitrosodiethylamine,"human health, organism only",fish consumption,,1.24 µg/l,,2026-05-13,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88423,,nitrosodimethylamine-n,"human health, water + organism",cultural,,0.00069 µg/l,,2026-05-13,,34438
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88456,,nitrosodimethylamine-n,"human health, organism only",fish consumption,,3 µg/l,,2026-05-13,,34438
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88425,,nitrosodiphenylamine-n,"human health, water + organism",cultural,,3.3 µg/l,,2026-05-13,,34433
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88458,,nitrosodiphenylamine-n,"human health, organism only",fish consumption,,6 µg/l,,2026-05-13,,34433
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88422,,nitrosopyrrolidine,"human health, water + organism",cultural,,0.016 µg/l,,2026-05-13,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88455,,nitrosopyrrolidine,"human health, organism only",fish consumption,,34 µg/l,,2026-05-13,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88255,,nonylphenol,"aquatic life, acute",fish and aquatic life,,0.028 mg/l,,2026-05-13,,51568
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88268,,nonylphenol,"aquatic life, chronic",fish and aquatic life,,0.0066 mg/l,,2026-05-13,,51568
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88599,,o-dichlorobenzene,human health,groundwater recharge use,,0.6 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88600,,oxamyl (vydate),human health,groundwater recharge use,,0.2 mg/l,,2026-05-13,,38865
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88601,,p-dichlorobenzene,human health,groundwater recharge use,,0.075 mg/l,,2026-05-13,,34571
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88535,,"p,p'-dichlorodiphenyldichloroethane (ddd)","human health, water + organism",cultural,,0.00012 µg/l,,2026-05-13,,39310
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88543,,"p,p'-dichlorodiphenyldichloroethane (ddd)","human health, organism only",fish consumption,,0.00012 µg/l,,2026-05-13,,39310
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88536,,"p,p'-dichlorodiphenyldichloroethylene (dde)","human health, water + organism",cultural,,0.000018 µg/l,,2026-05-13,,39320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88544,,"p,p'-dichlorodiphenyldichloroethylene (dde)","human health, organism only",fish consumption,,0.000018 µg/l,,2026-05-13,,39320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88537,,"p,p'-dichlorodiphenyltrichloroethane (ddt)","human health, water + organism",cultural,,0.00003 µg/l,,2026-05-13,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88545,,"p,p'-dichlorodiphenyltrichloroethane (ddt)","human health, organism only",fish consumption,,0.00003 µg/l,,2026-05-13,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88257,,parathion,"aquatic life, acute",fish and aquatic life,,0.000065 mg/l,,2026-05-13,,39540
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88270,,parathion,"aquatic life, chronic",fish and aquatic life,,0.000013 mg/l,,2026-05-13,,39540
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88426,,pentachlorobenzene,"human health, water + organism",cultural,,0.1 µg/l,,2026-05-13,,77793
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88459,,pentachlorobenzene,"human health, organism only",fish consumption,,0.1 µg/l,,2026-05-13,,77793
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88281,,pentachlorophenol,"aquatic life, acute",fish and aquatic life,,23.83 µg/l,,2026-05-13,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88287,,pentachlorophenol,"aquatic life, chronic",fish and aquatic life,,18.28 µg/l,,2026-05-13,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88427,,pentachlorophenol,"human health, water + organism",cultural,,0.03 µg/l,,2026-05-13,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88460,,pentachlorophenol,"human health, organism only",fish consumption,,0.04 µg/l,,2026-05-13,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88602,,pentachlorophenol,human health,groundwater recharge use,,0.001 mg/l,,2026-05-13,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88428,,pH (acidity/alkalinity),"human health, water + organism",cultural,,5-9 standard units,,2026-05-13,,00400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88258,,phenol,"aquatic life, acute",fish and aquatic life,,2.5 mg/l,,2026-05-13,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88271,,phenol,"aquatic life, chronic",fish and aquatic life,,0.05 mg/l,,2026-05-13,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88461,,phenol,"human health, water + organism",cultural,,4000 µg/l,,2026-05-13,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88496,,phenol,"human health, organism only",fish consumption,,300000 µg/l,,2026-05-13,,34694
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88603,,picloram,human health,groundwater recharge use,,0.5 mg/l,,2026-05-13,,39720
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88259,,polychlorinated biphenyls (pcbs),"aquatic life, acute",fish and aquatic life,,0.002 mg/l,,2026-05-13,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88272,,polychlorinated biphenyls (pcbs),"aquatic life, chronic",fish and aquatic life,,0.000014 mg/l,,2026-05-13,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88462,,polychlorinated biphenyls (pcbs),"human health, water + organism",cultural,,0.000058 µg/l,,2026-05-13,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88497,,polychlorinated biphenyls (pcbs),"human health, organism only",fish consumption,,0.000058 µg/l,,2026-05-13,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88604,,polychlorinated biphenyls (pcbs),human health,groundwater recharge use,,0.0005 mg/l,,2026-05-13,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88260,,polycyclic aromatic hydrocarbons (pahs),"aquatic life, acute",fish and aquatic life,,0.03 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88273,,polycyclic aromatic hydrocarbons (pahs),"aquatic life, chronic",fish and aquatic life,,0.00003 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88463,,polycyclic aromatic hydrocarbons (pahs),"human health, water + organism",cultural,,0.0038 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88498,,polycyclic aromatic hydrocarbons (pahs),"human health, organism only",fish consumption,,0.018 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88298,,prometon,aquatic life,vegetative and wildlife habitat,,0.098 mg/l,,2026-05-13,,51155
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88464,,pyrene,"human health, water + organism",cultural,,20 µg/l,,2026-05-13,,34469
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88499,,pyrene,"human health, organism only",fish consumption,,30 µg/l,,2026-05-13,,34469
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88198,,radium 226 and 228 combined,,"cultural, water supply, and groundwater recharge use waters",,5 pci/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88605,,radium 226 and 228 combined,human health,groundwater recharge use,,5 pci/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88465,,selenium,"human health, water + organism",cultural,,170 µg/l,,2026-05-13,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88500,,selenium,"human health, organism only",fish consumption,,4200 µg/l,,2026-05-13,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88606,,selenium,human health,groundwater recharge use,,0.05 mg/l,,2026-05-13,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88282,,silver,"aquatic life, acute",fish and aquatic life,,11 µg/l,,2026-05-13,,01077
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88299,,simazine,aquatic life,vegetative and wildlife habitat,,0.006 mg/l,,2026-05-13,,39055
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88607,,simazine,human health,groundwater recharge use,,0.004 mg/l,,2026-05-13,,39055
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88466,,solids dissolved and salinity,"human health, water + organism",cultural,,250000 µg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88202,,strontium 90,,"cultural, water supply, and groundwater recharge use waters",,8 pci/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88608,,styrene,human health,groundwater recharge use,,0.1 mg/l,,2026-05-13,,81708
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88274,,sulfide-hydrogen sulfide,"aquatic life, chronic",fish and aquatic life,,0.002 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88467,,tetrachloroethylene,"human health, water + organism",cultural,,10 µg/l,,2026-05-13,,34475 85814
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88501,,tetrachloroethylene,"human health, organism only",fish consumption,,29 µg/l,,2026-05-13,,34475 85814
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88609,,tetrachloroethylene,human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,34475 85814
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88468,,thallium,"human health, water + organism",cultural,,0.24 µg/l,,2026-05-13,,01059
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88502,,thallium,"human health, organism only",fish consumption,,0.47 µg/l,,2026-05-13,,01059
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88610,,thallium,human health,groundwater recharge use,,0.002 mg/l,,2026-05-13,,01059
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88261,,toluene,"aquatic life, acute",fish and aquatic life,,2.5 mg/l,,2026-05-13,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88275,,toluene,"aquatic life, chronic",fish and aquatic life,,0.05 mg/l,,2026-05-13,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88469,,toluene,"human health, water + organism",cultural,,57 µg/l,,2026-05-13,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88503,,toluene,"human health, organism only",fish consumption,,520 µg/l,,2026-05-13,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88611,,toluene,human health,groundwater recharge use,,1 mg/l,,2026-05-13,,34010 34481
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88190,,total kjehldal nitrogen,aquatic life,fish and aquatic life use for Iowa River tributaries,,0.65 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88191,,total nitrogen,aquatic life,fish and aquatic life use for Iowa River tributaries,,3.26 mg/l as n,,2026-05-13,,00600
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88192,,total phosphorus,aquatic life,fish and aquatic life use for Iowa River tributaries,,0.118 mg/l,,2026-05-13,,00665
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88612,,total trihalomethanes (tthm),human health,groundwater recharge use,,0.080 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88262,,toxaphene,"aquatic life, acute",fish and aquatic life,,0.00073 mg/l,,2026-05-13,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88470,,toxaphene,"human health, water + organism",cultural,,0.0007 µg/l,,2026-05-13,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88504,,toxaphene,"human health, organism only",fish consumption,,0.00071 µg/l,,2026-05-13,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88613,,toxaphene,human health,groundwater recharge use,,0.003 mg/l,,2026-05-13,,39400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88484,,"trans-1,2-dichloroethylene","human health, water + organism",cultural,,100 µg/l,,2026-05-13,,34546 85810
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88518,,"trans-1,2-dichloroethylene","human health, organism only",fish consumption,,4000 µg/l,,2026-05-13,,34546 85810
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88614,,"trans-1,2-dichloroethylene",human health,groundwater recharge use,,0.1 mg/l,,2026-05-13,,34546 85810
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88263,,tributyltin (tbt),"aquatic life, acute",fish and aquatic life,,0.00046 mg/l,,2026-05-13,,03824
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88276,,tributyltin (tbt),"aquatic life, chronic",fish and aquatic life,,0.000072 mg/l,,2026-05-13,,03824
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88264,,trichloroethylene,"aquatic life, acute",fish and aquatic life,,4 mg/l,,2026-05-13,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88277,,trichloroethylene,"aquatic life, chronic",fish and aquatic life,,0.08 mg/l,,2026-05-13,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88471,,trichloroethylene,"human health, water + organism",cultural,,0.6 µg/l,,2026-05-13,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88505,,trichloroethylene,"human health, organism only",fish consumption,,7 µg/l,,2026-05-13,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88615,,trichloroethylene,human health,groundwater recharge use,,0.005 mg/l,,2026-05-13,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88201,,tritium,,"cultural, water supply, and groundwater recharge use waters",,"20,000 pci/l",,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88194,,turbidity,aquatic life,fish and aquatic life use for Iowa River tributaries,,15 ntu,,2026-05-13,,00070
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88616,,uranium,human health,groundwater recharge use,,0.030 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88472,,vinyl chloride,"human health, water + organism",cultural,,0.022 µg/l,,2026-05-13,,39175
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88506,,vinyl chloride,"human health, organism only",fish consumption,,1.6 µg/l,,2026-05-13,,39175
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88617,,vinyl chloride,human health,groundwater recharge use,,0.002 mg/l,,2026-05-13,,39175
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88618,,xylenes,human health,groundwater recharge use,,10 mg/l,,2026-05-13,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88283,,zinc,"aquatic life, acute",fish and aquatic life,,211 µg/l,,2026-05-13,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88288,,zinc,"aquatic life, chronic",fish and aquatic life,,21 µg/l,,2026-05-13,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88473,,zinc,"human health, water + organism",cultural,,7400 µg/l,,2026-05-13,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,SACFX,added,88507,,zinc,"human health, organism only",fish consumption,,26000 µg/l,,2026-05-13,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45479,,"2-methyl-4,6-dinitrophenol","human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",30 µg/l,30 µg/l,"pollutant: 4,6-dinitro-o-cresol (2-methyl-4,6-dinitrophenol) -> 2-methyl-4,6-dinitrophenol",2014-02-05,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45543,,"2-methyl-4,6-dinitrophenol","human health, freshwater, water + organism","domestic source, class 1c",2 µg/l,2 µg/l,"pollutant: 4,6-dinitro-o-cresol (2-methyl-4,6-dinitrophenol) -> 2-methyl-4,6-dinitrophenol",2014-02-05,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45676,,"2,3,7,8-tcdd (dioxin)","human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",5.1 E-9 µg/l,5.1 E-9 µg/l,"pollutant: dioxin (2,3,7,8-tcdd) -> 2,3,7,8-tcdd (dioxin)",2014-02-05,,03556 34675 34750
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45677,,"2,3,7,8-tcdd (dioxin)","human health, freshwater, water + organism","domestic source, class 1c",5.0 E -9 µg/l,5.0 E -9 µg/l,"pollutant: dioxin (2,3,7,8-tcdd) -> 2,3,7,8-tcdd (dioxin)",2014-02-05,,03556 34675 34750
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,added,88152,,3-methyl-4-chlorophenol,"human health, water + organism","domestic source, class 1c",,500 µg/l,,2014-02-05,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,added,88153,,3-methyl-4-chlorophenol,"human health, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",,2000 µg/l,,2014-02-05,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45469,,"4,4'-ddt","aquatic life, freshwater, chronic",aquatic wildlife; class 3a,0.0010 µg/l,0.0010 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45470,,"4,4'-ddt","aquatic life, freshwater, acute",aquatic wildlife; class 3a,0.55 µg/l,0.55 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45471,,"4,4'-ddt","aquatic life, freshwater, chronic",aquatic wildlife; class 3b,0.0010 µg/l,0.0010 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45472,,"4,4'-ddt","aquatic life, freshwater, acute",aquatic wildlife; class 3b,0.55 µg/l,0.55 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45473,,"4,4'-ddt","aquatic life, freshwater, chronic",aquatic wildlife; class 3c,0.0010 µg/l,0.0010 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45474,,"4,4'-ddt","aquatic life, freshwater, acute",aquatic wildlife; class 3c,0.55 µg/l,0.55 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45475,,"4,4'-ddt","aquatic life, freshwater, chronic",aquatic wildlife; class 3d,0.0010 µg/l,0.0010 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45476,,"4,4'-ddt","aquatic life, freshwater, acute",aquatic wildlife; class 3d,0.55 µg/l,0.55 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45477,,"4,4'-ddt","human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",0.00003 µg/l,0.00003 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45478,,"4,4'-ddt","human health, freshwater, water + organism","domestic source, class 1c",0.00003 µg/l,0.00003 µg/l,"pollutant: 4,4'-ddt and derivatives -> 4,4'-ddt",2014-02-05,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45819,,alpha-bhc,"human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",0.00039 µg/l,0.00039 µg/l,pollutant: alpha-hch (alpha-bhc) -> alpha-bhc,2014-02-05,,39336 39337
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45820,,alpha-bhc,"human health, freshwater, water + organism","domestic source, class 1c",0.00036 µg/l,0.00036 µg/l,pollutant: alpha-hch (alpha-bhc) -> alpha-bhc,2014-02-05,,39336 39337
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45586,,beta-bhc,"human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",0.014 µg/l,0.014 µg/l,pollutant: beta-hch (beta-bhc) -> beta-bhc,2014-02-05,,34255 39338 51007
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45587,,beta-bhc,"human health, freshwater, water + organism","domestic source, class 1c",0.008 µg/l,0.008 µg/l,pollutant: beta-hch (beta-bhc) -> beta-bhc,2014-02-05,,34255 39338 51007
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45656,,di-n-butyl phthalate,"human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",30 µg/l,30 µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2014-02-05,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45657,,di-n-butyl phthalate,"human health, freshwater, water + organism","domestic source, class 1c",20 µg/l,20 µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2014-02-05,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45436,,gamma-bhc (lindane),"human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",4.4 µg/l,4.4 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> gamma-bhc (lindane)",2014-02-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45437,,gamma-bhc (lindane),"human health, freshwater, water + organism","domestic source, class 1c",4.2 µg/l,4.2 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> gamma-bhc (lindane)",2014-02-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45598,,methyl bromide,"human health, freshwater, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",10000 µg/l,10000 µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2014-02-05,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,45480,,methyl bromide,"human health, freshwater, water + organism","domestic source, class 1c",100 µg/l,100 µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2014-02-05,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,added,88150,,methylmercury,"human health, water + organism","domestic source, class 1c",,0.3 µg/l,,2026-01-27,,80361
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,added,88151,,methylmercury,"human health, organism only","aquatic wildlife; classes 3a, 3b, 3c, 3d",,0.3 µg/l,,2026-01-27,,80361
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,removed,46002,,nitrates,"aquatic life, freshwater",aquatic wildlife; class 3a,4 mg/l,,,2014-02-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,removed,46003,,nitrates,"aquatic life, freshwater",aquatic wildlife; class 3b,4 mg/l,,,2014-02-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,removed,46004,,nitrates,"aquatic life, freshwater",aquatic wildlife; class 3c,4 mg/l,,,2014-02-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,48598,,pcbs,"aquatic life, freshwater, chronic",aquatic wildlife; class 3a,0.014 µg/l,0.014 µg/l,pollutant: polychlorinated biphenyls (pcbs) -> pcbs,2014-02-05,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,48599,,pcbs,"aquatic life, freshwater, chronic",aquatic wildlife; class 3b,0.014 µg/l,0.014 µg/l,pollutant: polychlorinated biphenyls (pcbs) -> pcbs,2014-02-05,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,48600,,pcbs,"aquatic life, freshwater, chronic",aquatic wildlife; class 3c,0.014 µg/l,0.014 µg/l,pollutant: polychlorinated biphenyls (pcbs) -> pcbs,2014-02-05,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,48601,,pcbs,"aquatic life, freshwater, chronic",aquatic wildlife; class 3d,0.014 µg/l,0.014 µg/l,pollutant: polychlorinated biphenyls (pcbs) -> pcbs,2014-02-05,,39516
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,UT,changed,47190,,xylenes,"human health, water + organism","domestic source, class 1c",10000 µg/l,10000 µg/l,pollutant: xylene -> xylenes,2014-02-05,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81416,,aluminum,"aquatic life, freshwater, acute",class of inland fresh waters (IF) and inland groundwaters (IG),750 µg/l,see table µg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,01251 1105A
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81417,,aluminum,"aquatic life, freshwater, chronic",class of inland fresh waters (IF) and inland groundwaters (IG),87 µg/l,see table µg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,01251 1105A
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81420,,ammonia,"aquatic life, saltwater, acute","class of inland brackish or saline (IBS), class a, class b, and class b waters",See Equation mg/l,See Equation mg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81421,,ammonia,"aquatic life, saltwater, chronic","class of inland brackish or saline (IBS), class a, class b, and class b waters",See Equation mg/l,See Equation mg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81635,,bis(chloromethyl) ether,"human health, water + organism",potable water source,0.0001 µg/l,0.00015 µg/l,,2020-08-20,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81636,,bis(chloromethyl) ether,"human health, organism only",all waters except ones designated and currently used as potable water source,0.00029 µg/l,0.017 µg/l,,2020-08-20,,34268
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81433,,cadmium,"aquatic life, freshwater, acute",class of inland fresh waters (IF) and inland groundwaters (IG),1.8 µg/l,1.8 µg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81434,,cadmium,"aquatic life, freshwater, chronic",class of inland fresh waters (IF) and inland groundwaters (IG),0.72 µg/l,0.72 µg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,added,88090,,copper,"aquatic life, freshwater, acute","class of inland brackish or saline (IBS), class a, class b, and class b waters",,see table µg/l,,2025-12-04,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,added,88091,,copper,"aquatic life, freshwater, chronic","class of inland brackish or saline (IBS), class a, class b, and class b waters",,see table µg/l,,2025-12-04,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,added,88092,,selenium,"aquatic life, freshwater, chronic","class of inland brackish or saline (IBS), class a, class b, and class b waters",,see table µg/l,,2020-08-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,added,88093,,selenium,"aquatic life, freshwater, acute","class of inland brackish or saline (IBS), class a, class b, and class b waters",,see table µg/l,,2020-08-20,,01147
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81704,,"tetrachlorobenzene,1,2,4,5-","human health, water + organism",potable water source,0.97 µg/l,0.97 µg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,VI,changed,81705,,"tetrachlorobenzene,1,2,4,5-","human health, organism only",all waters except ones designated and currently used as potable water source,1.1 µg/l,1.1 µg/l,effective date: 2020-08-20 -> 2025-12-04,2025-12-04,,77734
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WI,added,88170,,Perfluorooctanesulfonic Acid (PFOS),"human health, organism only",all surface waters,,8 ppt,,2023-02-06,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WI,added,88171,,Perfluorooctanoic Acid (PFOA),human health,public water supply,,20 ppt,,2023-02-06,,51521
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WI,added,88172,,Perfluorooctanoic Acid (PFOA),human health,all surface waters,,95 ppt,,2023-02-06,,51521
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47209,,"1,3-dichlorobenzene","human health, freshwater, water + organism",human health,320 µg/l,320 µg/l,"pollutant: 1,3-dichlorobenzene (m-dichlorobenzene) -> 1,3-dichlorobenzene",2016-08-09,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47703,,"1,3-dichlorobenzene","human health, freshwater, organism only",human health,960 µg/l,960 µg/l,"pollutant: 1,3-dichlorobenzene (m-dichlorobenzene) -> 1,3-dichlorobenzene",2016-08-09,,34566
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47226,,"2-methyl-4,6-dinitrophenol","human health, freshwater, water + organism",human health,13 µg/l,13 µg/l,"pollutant: 4,6-dinitro-o-cresol (2-methyl-4,6-dinitrophenol) -> 2-methyl-4,6-dinitrophenol",2016-08-09,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47717,,"2-methyl-4,6-dinitrophenol","human health, freshwater, organism only",human health,280 µg/l,280 µg/l,"pollutant: 4,6-dinitro-o-cresol (2-methyl-4,6-dinitrophenol) -> 2-methyl-4,6-dinitrophenol",2016-08-09,,03615
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47306,,"2,3,7,8-tcdd (dioxin)","human health, freshwater, water + organism",human health,5.0E-9 µg/l,5.0E-9 µg/l,"pollutant: dioxin (2,3,7,8-tcdd) -> 2,3,7,8-tcdd (dioxin)",2016-08-09,,03556 34675 34750
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47808,,"2,3,7,8-tcdd (dioxin)","human health, freshwater, organism only",human health,5.0E-9 µg/l,5.0E-9 µg/l,"pollutant: dioxin (2,3,7,8-tcdd) -> 2,3,7,8-tcdd (dioxin)",2016-08-09,,03556 34675 34750
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,removed,47352,,"2,4,5-tp (propionic acid)","human health, freshwater, water + organism",human health,50 µg/l,,,2016-08-09,,39760
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48467,,3-methyl-4-chlorophenol,"human health, freshwater, water + organism",human health,3000 µg/l,3000 µg/l,pollutant: 4-chloro-3-methylphenol -> 3-methyl-4-chlorophenol,2016-08-09,,70012
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47236,,alpha-hexachlorocyclohexane (hch),"human health, freshwater, water + organism",human health,0.0026 µg/l,0.0026 µg/l,pollutant: alpha-hch (alpha-bhc) -> alpha-hexachlorocyclohexane (hch),2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47778,,alpha-hexachlorocyclohexane (hch),"human health, freshwater, organism only",human health,0.0049 µg/l,0.0049 µg/l,pollutant: alpha-hch (alpha-bhc) -> alpha-hexachlorocyclohexane (hch),2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47258,,beta-hexachlorocyclohexane (hch),"human health, freshwater, water + organism",human health,0.0091 µg/l,0.0091 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47788,,beta-hexachlorocyclohexane (hch),"human health, freshwater, organism only",human health,0.017 µg/l,0.017 µg/l,pollutant: beta-hch (beta-bhc) -> beta-hexachlorocyclohexane (hch),2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47260,,bis(2-chloro-1-methylethyl) ether,"human health, freshwater, water + organism",human health,1400 µg/l,1400 µg/l,pollutant: bis(2-chloroisopropyl) ether -> bis(2-chloro-1-methylethyl) ether,2016-08-09,,34275
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47790,,bis(2-chloro-1-methylethyl) ether,"human health, freshwater, organism only",human health,65000 µg/l,65000 µg/l,pollutant: bis(2-chloroisopropyl) ether -> bis(2-chloro-1-methylethyl) ether,2016-08-09,,34275
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47265,,cadmium,"aquatic life, freshwater, chronic",aquatic life,0.25 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47266,,cadmium,"aquatic life, freshwater, acute",aquatic life,2 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01027
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47276,,chlorobenzene,"human health, freshwater, water + organism",human health,20 µg/l,20 µg/l,pollutant: chlorobenzene (monochlorobenzene) -> chlorobenzene,2016-08-09,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47797,,chlorobenzene,"human health, freshwater, organism only",human health,1600 µg/l,1600 µg/l,pollutant: chlorobenzene (monochlorobenzene) -> chlorobenzene,2016-08-09,,34301
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47282,,chromium (iii),"aquatic life, freshwater, chronic",aquatic life,74.1 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47283,,chromium (iii),"aquatic life, freshwater, acute",aquatic life,569.8 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,51058
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47289,,copper,"aquatic life, freshwater, chronic",aquatic life,9 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47290,,copper,"aquatic life, freshwater, acute",aquatic life,13.4 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01042
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47298,,di-n-butyl phthalate,"human health, freshwater, water + organism",human health,2000 µg/l,2000 µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2016-08-09,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47803,,di-n-butyl phthalate,"human health, freshwater, organism only",human health,4500 µg/l,4500 µg/l,pollutant: dibutyl phthalate (di-n-butyl phthalate) -> di-n-butyl phthalate,2016-08-09,,51011
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47297,,dibromochloropropane,"human health, freshwater, water + organism",human health,0.2 µg/l,0.2 µg/l,pollutant: dibromochloromethane (chlorodibromomethane) -> dibromochloropropane; CAS number: 124481 -> 96128,2016-08-09,,82625
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47369,,dissolved gases,"aquatic life, freshwater",aquatic life,100 % of saturation value,110 % of saturation value,acute / chronic: C -> (blank),2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47318,,gamma-bhc (lindane),"aquatic life, freshwater, acute",aquatic life,0.95 µg/l,0.95 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> gamma-bhc (lindane)",2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47316,,gamma-hexachlorocyclohexane (hch) (lindane),"human health, freshwater, water + organism",human health,0.2 µg/l,0.2 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> gamma-hexachlorocyclohexane (hch) (lindane)",2016-08-09,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47428,,gamma-hexachlorocyclohexane (hch) (lindane),"human health, freshwater, organism only",human health,1.8 µg/l,1.8 µg/l,"pollutant: gamma-hch (gamma-bhc, lindane) -> gamma-hexachlorocyclohexane (hch) (lindane)",2016-08-09,,39782
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47375,,hexachlorocyclohexane (hch)-technical,"human health, freshwater, water + organism",human health,0.0123 µg/l,0.0123 µg/l,pollutant: hexachlorocyclo-hexane-technical -> hexachlorocyclohexane (hch)-technical,2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47376,,hexachlorocyclohexane (hch)-technical,"human health, freshwater, organism only",human health,0.0414 µg/l,0.0414 µg/l,pollutant: hexachlorocyclo-hexane-technical -> hexachlorocyclohexane (hch)-technical,2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47335,,lead,"aquatic life, freshwater, chronic",aquatic life,2.5 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01051
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47336,,lead,"aquatic life, freshwater, acute",aquatic life,64.6 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01051
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47338,,manganese,"aquatic life, freshwater, chronic",aquatic life,1462 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47339,,manganese,"aquatic life, freshwater, acute",aquatic life,3110 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47340,,manganese,"human health, water + organism",human health,50 µg/l,50 µg/l,fresh / salt water: F -> (blank); water + organism / organism only: (blank) -> W,2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47263,,methyl bromide,"human health, freshwater, water + organism",human health,47 µg/l,47 µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2016-08-09,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47793,,methyl bromide,"human health, freshwater, organism only",human health,1500 µg/l,1500 µg/l,pollutant: bromomethane (methyl bromide) -> methyl bromide,2016-08-09,,34413
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48464,,n-nitrosodimethylamine,"human health, freshwater, water + organism",human health,6.9E-4 µg/l,6.9E-4 µg/l,pollutant: n-nitrosomethylamine -> n-nitrosodimethylamine; CAS number: (blank) -> 62759,2016-08-09,,34438
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47560,,n-nitrosodimethylamine,"human health, freshwater, organism only",human health,3 µg/l,3 µg/l,pollutant: n-nitrosomethylamine -> n-nitrosodimethylamine; CAS number: (blank) -> 62759,2016-08-09,,34438
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48360,,nickel,"aquatic life, freshwater, chronic",aquatic life,52.0 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48361,,nickel,"aquatic life, freshwater, acute",aquatic life,468.2 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01067
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,added,88110,,nitrate and nitrite (expressed as n),"human health, freshwater, water + organism",human health,,10000 µg/l,,2016-08-09,,00630
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47379,,nitrosodibutylamine,"human health, freshwater, water + organism",human health,0.0063 µg/l,0.0063 µg/l,"pollutant: nitrosodibutylamine, n -> nitrosodibutylamine",2016-08-09,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47380,,nitrosodibutylamine,"human health, freshwater, organism only",human health,0.22 µg/l,0.22 µg/l,"pollutant: nitrosodibutylamine, n -> nitrosodibutylamine",2016-08-09,,78207
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47381,,nitrosodiethylamine,"human health, freshwater, water + organism",human health,8.0E-4 µg/l,8.0E-4 µg/l,"pollutant: nitrosodiethylamine, n -> nitrosodiethylamine",2016-08-09,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47382,,nitrosodiethylamine,"human health, freshwater, organism only",human health,1.24 µg/l,1.24 µg/l,"pollutant: nitrosodiethylamine, n -> nitrosodiethylamine",2016-08-09,,78200
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48461,,nitrosopyrrolidine,"human health, freshwater, water + organism",human health,0.016 µg/l,0.016 µg/l,"pollutant: nitrosopyrrolidine, n -> nitrosopyrrolidine",2016-08-09,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47557,,nitrosopyrrolidine,"human health, freshwater, organism only",human health,34 µg/l,34 µg/l,"pollutant: nitrosopyrrolidine, n -> nitrosopyrrolidine",2016-08-09,,78206
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47221,,"p,p'-dichlorodiphenyldichloroethane (ddd)","human health, freshwater, water + organism",human health,3.1E-4 µg/l,3.1E-4 µg/l,"pollutant: 4,4'-ddd -> p,p'-dichlorodiphenyldichloroethane (ddd)",2016-08-09,,39310
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47714,,"p,p'-dichlorodiphenyldichloroethane (ddd)","human health, freshwater, organism only",human health,3.1E-4 µg/l,3.1E-4 µg/l,"pollutant: 4,4'-ddd -> p,p'-dichlorodiphenyldichloroethane (ddd)",2016-08-09,,39310
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47222,,"p,p'-dichlorodiphenyldichloroethylene (dde)","human health, freshwater, water + organism",human health,2.2E-4 µg/l,2.2E-4 µg/l,"pollutant: 4,4'-dde -> p,p'-dichlorodiphenyldichloroethylene (dde)",2016-08-09,,39320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47715,,"p,p'-dichlorodiphenyldichloroethylene (dde)","human health, freshwater, organism only",human health,2.2E-4 µg/l,2.2E-4 µg/l,"pollutant: 4,4'-dde -> p,p'-dichlorodiphenyldichloroethylene (dde)",2016-08-09,,39320
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47225,,"p,p'-dichlorodiphenyltrichloroethane (ddt)","human health, freshwater, water + organism",human health,2.2E-4 µg/l,2.2E-4 µg/l,"pollutant: 4,4'-ddt -> p,p'-dichlorodiphenyltrichloroethane (ddt)",2016-08-09,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47716,,"p,p'-dichlorodiphenyltrichloroethane (ddt)","human health, freshwater, organism only",human health,2.2E-4 µg/l,2.2E-4 µg/l,"pollutant: 4,4'-ddt -> p,p'-dichlorodiphenyltrichloroethane (ddt)",2016-08-09,,39300
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48469,,pentachlorophenol,"aquatic life, freshwater, chronic",aquatic life,15 µg/l,5.73 µg/l,,2016-08-09,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48470,,pentachlorophenol,"aquatic life, freshwater, acute",aquatic life,19 µg/l,9.07 µg/l,,2016-08-09,,39032
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48471,,pH (acidity/alkalinity),"aquatic life, freshwater",aquatic life,6.5-9.0 standard units,6.5-9.0 standard units,acute / chronic: C -> (blank),2016-08-09,,00400
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48610,,silver,"aquatic life, freshwater, acute",aquatic life,1.7 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01077
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,removed,47393,,total dissolved gases,,"class 1, 2ab, 2b and 2c waters below man-made dams",110 % of saturation value,,,2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47208,,"trans-1,2-dichloroethylene","human health, freshwater, water + organism",human health,100 µg/l,100 µg/l,"pollutant: 1,2-trans-dichloroethylene -> trans-1,2-dichloroethylene",2016-08-09,,34546 85810
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47702,,"trans-1,2-dichloroethylene","human health, freshwater, organism only",human health,10000 µg/l,10000 µg/l,"pollutant: 1,2-trans-dichloroethylene -> trans-1,2-dichloroethylene",2016-08-09,,34546 85810
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48724,,trichloroethylene,"human health, freshwater, water + organism",human health,2.5 µg/l,2.5 µg/l,pollutant: trichloroethylene (tce) -> trichloroethylene,2016-08-09,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,47620,,trichloroethylene,"human health, freshwater, organism only",human health,30 µg/l,30 µg/l,pollutant: trichloroethylene (tce) -> trichloroethylene,2016-08-09,,34485 39180
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,removed,62490,,turbidity increase,freshwater,"cold water fisheries and/or drinking water supplies (Classes 1, 2AB, 2A and 2B)",10 ntu,,,2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,removed,48726,,turbidity increase,freshwater,"warm water or nongame fisheries (Classes 1, 2AB, 2B and 2C)",15 ntu,,,2016-08-09,,
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48728,,zinc,"aquatic life, freshwater, chronic",aquatic life,118.1 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01092
+20261209163233,2026-12-09 16:32:33,2026-12-08 10:41:53,WY,changed,48729,,zinc,"aquatic life, freshwater, acute",aquatic life,117.2 µg/l,see equation µg/l,effective date: 2016-08-09 -> 2025-12-17,2025-12-17,,01092

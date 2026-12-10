@@ -70,6 +70,9 @@ Version 1.0.0 (2026-10-06) is the first versioned release. Full details are in
 | `www/` | Files served by the app: logo, rendered user guide, metal limit table |
 | `data/` | Crosswalk and lookup tables, and the ICIS-NPDES SQLite snapshot |
 | `refresh_db.R` | Weekly job that rebuilds `data/pr_rp.sqlite` from ICIS-NPDES |
+| `update_wqs.R` | Checks EPA's criteria spreadsheet for changes and rebuilds the crosswalks (run by `refresh_db.R`) |
+| `update_attains.R` | Matches each outfall to its receiving water and designated uses in ATTAINS (run by `refresh_db.R`) |
+| `R/attains.R` | ATTAINS lookups and the receiving-water table, shared by `update_attains.R` and the app |
 | `testing/render_example.R` | Re-renders a report from a downloaded report package |
 | `VERSION` | The current version number |
 | `CHANGELOG.md` | Release notes |
@@ -82,7 +85,7 @@ Version 1.0.0 (2026-10-06) is the first versioned release. Full details are in
 - R 4.4 or later with these packages: shiny, bslib, shinyjs, DT, leaflet,
   plotly, dplyr, tidyr, purrr, readr, stringr, lubridate, ggplot2, ggtext,
   ggforce, ggnewscale, knitr, kableExtra, writexl, readxl, DBI, RSQLite,
-  quarto
+  httr, jsonlite, quarto
 - [Quarto](https://quarto.org) and a LaTeX installation for the PDF report
   (`quarto install tinytex`). The report uses the LaTeX packages `fancyhdr`,
   `lastpage`, `sectsty`, and `needspace`; TinyTeX installs them on first use.
@@ -126,7 +129,58 @@ Oracle connection settings from environment variables (`ICIS_USER`, `ICIS_PW`,
 the script. It pulls permits for every jurisdiction enabled in
 `config/jurisdictions.yml` (by `permit_prefixes`) plus VI, so run it from the
 repository root. Set `REFRESH_STATES` (e.g. `PR,VI,WA`) to pull a different
-list.
+list. It runs the criteria update below first and the receiving-water match
+last; set `SKIP_WQS_UPDATE=1` or `SKIP_ATTAINS_UPDATE=1` to skip either step.
+
+**Receiving waters from ATTAINS.** When a permit is picked, the app shows each
+outfall's receiving water (ATTAINS assessment unit, fresh or marine, designated
+uses) under the map and sets the Water Type from it. ICIS does not link outfalls
+to assessment units (its state water body code is usually an 8-digit HUC, and
+the name is free text), so `update_attains.R` matches each outfall by location:
+the unit that contains the point, or the nearest one within 1 km (5 km if none),
+preferring a unit whose name agrees with ICIS's receiving water name. Outfalls
+with no location in ICIS use the facility location. Results go to the
+`outfall_waters` table in the SQLite file; outfalls missing from it are matched
+when the permit is picked.
+
+```bash
+Rscript update_attains.R          # after refresh_db.R; reuses matches for unmoved outfalls
+ATTAINS_FORCE=1 Rscript update_attains.R   # re-match everything
+```
+
+Set `ATTAINS_API_KEY` to a free key from https://api.data.gov/signup, in
+`.Renviron` for the refresh job and as an environment variable on Connect.
+Without one the public `DEMO_KEY` is used, which runs out after a few dozen
+calls; water types are then guessed from the unit names, and the table says so.
+How a matched unit becomes a Water Type is set per jurisdiction under
+`attains.water_type_rules` in `config/jurisdictions.yml` (Region 10: marine,
+fresh with a drinking water use, fresh). Writers can drag an outfall on the map
+to its discharge point to re-match it; moves last for the session only.
+
+**Update the water quality criteria.** EPA regenerates its state criteria
+spreadsheet as it approves new standards. `update_wqs.R` downloads it, compares
+it criterion by criterion with `other/national_wqs.csv`, and, if anything
+changed:
+
+- replaces `other/criteria-search-tool-data.xlsx` and `other/national_wqs.csv`
+- rebuilds `other/national_crosswalk/` and the generated state crosswalks in
+  `data/crosswalks/` (needs Python with pandas, rapidfuzz and openpyxl; set
+  `PYTHON` if it isn't on the path)
+- appends each change to `data/wqs_changes.csv` and a summary row to
+  `data/wqs_updates.csv`
+
+```bash
+Rscript update_wqs.R                 # download from EPA
+Rscript update_wqs.R downloaded.xlsx # use a file you downloaded
+```
+
+`refresh_db.R` runs it too, so it doesn't need ICIS access. Review the result
+with `git diff data/crosswalks`, commit, and redeploy. For 90 days after an
+update, a jurisdiction with changes shows a *Criteria updated* button on its
+page; the full history is in its Settings modal. Puerto Rico's crosswalk is
+maintained by hand, so changes to its criteria are logged and flagged but must
+be applied to `data/crosswalk_v2.csv` by hand. The script header lists the
+other settings.
 
 **Add a state or rebuild the state crosswalks.** State crosswalks in
 `data/crosswalks/` are generated from EPA's criteria database (via

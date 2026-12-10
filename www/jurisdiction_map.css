@@ -97,3 +97,13 @@
 }
 .jur-strip .jur-name { font-size: 1.25rem; font-weight: 600; }
 .jur-strip .jur-region { color: #5f6b73; }
+/* Criteria update tables (R/jurisdictions.R wqs_changes_table) */
+.wqs-changes { max-height: 55vh; overflow-y: auto; margin-bottom: 16px; }
+.wqs-changes thead th { position: sticky; top: 0; background: #fff; }
+
+/* Permit search page: receiving water of each outfall */
+.receiving-waters-panel { margin-top: 14px; }
+.receiving-waters-panel h5 { margin-bottom: 4px; }
+.receiving-waters { font-size: 12.5px; margin-bottom: 0; }
+.receiving-waters th { font-weight: 600; white-space: nowrap; }
+.receiving-waters td { vertical-align: top; }

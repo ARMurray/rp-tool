@@ -1,0 +1,712 @@
+# Receiving waters and designated uses from ATTAINS.
+#
+# ICIS-NPDES does not link an outfall to an ATTAINS assessment unit: its
+# state water body code is usually an 8-digit HUC (when filled in at all)
+# and the water body name is free text. So each outfall is matched by
+# location: the assessment unit polygon that contains the point, or the
+# nearest assessment unit line, area or point within a search radius.
+# The ICIS water body name is kept as a cross-check.
+#
+# Two EPA services are used:
+#   ATTAINS geospatial service (no key): unit geometry, name, state and
+#     which use groups are designated (drinking water, ecological, ...).
+#   ATTAINS web services (api.data.gov key in ATTAINS_API_KEY): each
+#     unit's water types (river, lake, sound, estuary, ...) and the names
+#     of its designated uses. Without a key the public DEMO_KEY is used,
+#     which allows only a few dozen calls an hour.
+#
+# Used by update_attains.R (all outfalls, written to the SQLite file) and by
+# the app (re-matching an outfall the user moves on the map).
+
+ATTAINS_API <- "https://api.epa.gov/attains/"
+ATTAINS_GIS <- paste0(
+  "https://gispub.epa.gov/arcgis/rest/services/OW/ATTAINS_Assessment/",
+  "MapServer/"
+)
+ATTAINS_LAYERS <- c(point = 0, line = 1, area = 2)
+ATTAINS_USE_GROUPS <- c(
+  drinking_water = "drinkingwater_use",
+  ecological = "ecological_use",
+  fish_consumption = "fishconsumption_use",
+  recreation = "recreation_use",
+  cultural = "cultural_use",
+  other = "other_use"
+)
+ATTAINS_RADIUS_M <- 1000
+ATTAINS_UA <- "rp-tool receiving water lookup"
+
+attains_key <- function() {
+  key <- Sys.getenv("ATTAINS_API_KEY")
+  if (nzchar(key)) key else "DEMO_KEY"
+}
+
+# GET returning parsed JSON; retries rate limits and server errors.
+attains_get <- function(url, query, tries = 3, timeout = 60) {
+  for (i in seq_len(tries)) {
+    resp <- tryCatch(
+      httr::GET(
+        url,
+        query = query,
+        httr::timeout(timeout),
+        httr::user_agent(ATTAINS_UA)
+      ),
+      error = function(e) e
+    )
+    if (inherits(resp, "error")) {
+      if (i == tries) stop("ATTAINS request failed: ", conditionMessage(resp))
+    } else {
+      code <- httr::status_code(resp)
+      if (code == 200) {
+        txt <- httr::content(resp, as = "text", encoding = "UTF-8")
+        return(jsonlite::fromJSON(txt, simplifyVector = FALSE))
+      }
+      if (code == 401 || code == 403) {
+        stop(
+          "ATTAINS refused the API key (HTTP ", code, "). Set ATTAINS_API_KEY ",
+          "to a key from https://api.data.gov/signup.",
+          call. = FALSE
+        )
+      }
+      if (!(code == 429 || code >= 500) || i == tries) {
+        stop("ATTAINS request failed: HTTP ", code, call. = FALSE)
+      }
+    }
+    Sys.sleep(2^i)
+  }
+}
+
+# ── Geometry ──────────────────────────────────────────────────────────────────
+# Distances are computed in a local flat projection around the outfall,
+# which is accurate to well under a meter at the search radius used here.
+
+to_xy <- function(lon, lat, lon0, lat0) {
+  cbind(
+    (lon - lon0) * 111320 * cos(lat0 * pi / 180),
+    (lat - lat0) * 110574
+  )
+}
+
+ring_matrix <- function(ring) {
+  m <- matrix(unlist(ring), ncol = 2, byrow = TRUE)
+  m[, 1:2, drop = FALSE]
+}
+
+# Shortest distance from the origin to the segments of a path (n x 2, meters).
+path_distance <- function(p) {
+  if (nrow(p) == 1) return(sqrt(sum(p[1, ]^2)))
+  a <- p[-nrow(p), , drop = FALSE]
+  b <- p[-1, , drop = FALSE]
+  d <- b - a
+  len2 <- rowSums(d^2)
+  t <- ifelse(len2 > 0, pmin(1, pmax(0, -rowSums(a * d) / len2)), 0)
+  min(sqrt((a[, 1] + t * d[, 1])^2 + (a[, 2] + t * d[, 2])^2))
+}
+
+# Even-odd test of the origin against all rings (outer rings and holes).
+origin_in_rings <- function(rings) {
+  inside <- FALSE
+  for (r in rings) {
+    x <- r[, 1]
+    y <- r[, 2]
+    j <- c(length(x), seq_len(length(x) - 1))
+    cross <- ((y > 0) != (y[j] > 0)) &
+      (0 < (x[j] - x) * (0 - y) / (y[j] - y) + x)
+    inside <- xor(inside, sum(cross, na.rm = TRUE) %% 2 == 1)
+  }
+  inside
+}
+
+geometry_distance <- function(g, type, lon, lat) {
+  if (is.null(g)) return(NA_real_)
+  if (type == "point") {
+    return(sqrt(sum(to_xy(g$x, g$y, lon, lat)^2)))
+  }
+  parts <- if (type == "line") g$paths else g$rings
+  xy <- lapply(parts, function(r) {
+    m <- ring_matrix(r)
+    to_xy(m[, 1], m[, 2], lon, lat)
+  })
+  if (type == "area" && origin_in_rings(xy)) return(0)
+  min(vapply(xy, path_distance, numeric(1)))
+}
+
+# ── Matching ──────────────────────────────────────────────────────────────────
+
+ATTAINS_GIS_FIELDS <- c(
+  "assessmentunitidentifier", "assessmentunitname", "organizationid",
+  "state", "reportingcycle", "waterbodyreportlink", ATTAINS_USE_GROUPS
+)
+
+gis_features_df <- function(res, type, lon = NULL, lat = NULL) {
+  feats <- res$features
+  if (!length(feats)) return(NULL)
+  rows <- lapply(feats, function(f) {
+    a <- f$attributes
+    vals <- lapply(ATTAINS_GIS_FIELDS, function(k) {
+      v <- a[[k]]
+      if (is.null(v)) NA_character_ else as.character(v)
+    })
+    names(vals) <- ATTAINS_GIS_FIELDS
+    vals$geometry_type <- type
+    vals$distance_m <- if (is.null(lon)) {
+      NA_real_
+    } else {
+      geometry_distance(f$geometry, type, lon, lat)
+    }
+    as.data.frame(vals, stringsAsFactors = FALSE)
+  })
+  do.call(rbind, rows)
+}
+
+gis_query <- function(layer, params) {
+  attains_get(
+    paste0(ATTAINS_GIS, ATTAINS_LAYERS[[layer]], "/query"),
+    c(params, list(f = "json"))
+  )
+}
+
+# Assessment units within radius_m of a point, nearest first.
+attains_nearby <- function(lon, lat, radius_m = ATTAINS_RADIUS_M) {
+  out <- lapply(names(ATTAINS_LAYERS), function(layer) {
+    res <- gis_query(layer, list(
+      geometry = sprintf("%.6f,%.6f", lon, lat),
+      geometryType = "esriGeometryPoint",
+      inSR = 4326,
+      spatialRel = "esriSpatialRelIntersects",
+      distance = radius_m,
+      units = "esriSRUnit_Meter",
+      outFields = paste(ATTAINS_GIS_FIELDS, collapse = ","),
+      returnGeometry = "true",
+      outSR = 4326,
+      maxAllowableOffset = 0.00005,
+      geometryPrecision = 6
+    ))
+    if (!is.null(res$error)) {
+      stop("ATTAINS geospatial query failed: ", res$error$message, call. = FALSE)
+    }
+    gis_features_df(res, layer, lon, lat)
+  })
+  df <- do.call(rbind, out)
+  if (is.null(df) || !nrow(df)) return(NULL)
+  df <- df[order(df$distance_m), , drop = FALSE]
+  df[!duplicated(df$assessmentunitidentifier), , drop = FALSE]
+}
+
+# Pick one unit:
+#   1. the jurisdiction's own units (rivers on a state line have units from
+#      both states);
+#   2. the nearest unit whose name agrees with the ICIS water body name, if
+#      any is in range (ICIS locations are often the plant, not the end of
+#      the pipe, so the nearest water can be a creek beside the plant);
+#   3. otherwise the nearest unit. A unit whose area contains the point wins
+#      over a nearer line only if the line is more than 25 m away (a river
+#      inside a larger lake or estuary unit).
+choose_unit <- function(cands, state = NULL, icis_name = NA) {
+  if (is.null(cands) || !nrow(cands)) return(NULL)
+  if (!is.null(state) && any(cands$state %in% state)) {
+    cands <- cands[cands$state %in% state, , drop = FALSE]
+  }
+  agree <- vapply(cands$assessmentunitname, function(n) {
+    isTRUE(names_agree(icis_name, n))
+  }, logical(1))
+  if (any(agree)) {
+    i <- which(agree)[1]
+    return(list(chosen = cands[i, ], others = cands[-i, , drop = FALSE],
+                method = "location and ICIS name"))
+  }
+  inside <- cands$geometry_type == "area" & cands$distance_m == 0
+  nearest_line <- suppressWarnings(min(cands$distance_m[!inside]))
+  i <- if (any(inside) && nearest_line > 25) which(inside)[1] else 1
+  list(chosen = cands[i, ], others = cands[-i, , drop = FALSE],
+       method = "location")
+}
+
+# ── Unit details (water types and designated uses) ───────────────────────────
+
+attains_water_category <- function(codes) {
+  codes <- toupper(codes[!is.na(codes) & nzchar(codes)])
+  if (!length(codes)) return(NA_character_)
+  salt <- grepl(
+    "ESTUAR|BAY|SOUND|COAST|OCEAN|HARBOR|INLET|LAGOON|TIDAL|GULF|MARINE|STRAIT",
+    codes
+  ) & !grepl("FRESHWATER|GREAT LAKES", codes)
+  if (any(salt)) "marine" else "fresh"
+}
+
+# Water types and designated use names for assessment units, looked up in
+# batches per organization. units: data frame with assessmentunitidentifier
+# and organizationid. Returns one row per unit.
+attains_unit_details <- function(units, batch = 25) {
+  units <- unique(units[, c("assessmentunitidentifier", "organizationid")])
+  units <- units[!is.na(units$assessmentunitidentifier), , drop = FALSE]
+  if (!nrow(units)) return(NULL)
+  key <- attains_key()
+  rows <- list()
+  for (org in unique(units$organizationid)) {
+    ids <- units$assessmentunitidentifier[units$organizationid == org]
+    for (chunk in split(ids, ceiling(seq_along(ids) / batch))) {
+      id_str <- paste(chunk, collapse = ",")
+      au <- attains_get(paste0(ATTAINS_API, "assessmentUnits"), list(
+        assessmentUnitIdentifier = id_str,
+        organizationId = org,
+        api_key = key
+      ))
+      info <- list()
+      for (it in au$items) {
+        for (a in it$assessmentUnits) {
+          info[[a$assessmentUnitIdentifier]] <- list(
+            water_types = paste(
+              unique(vapply(a$waterTypes, function(w) w$waterTypeCode %||% "", "")),
+              collapse = "; "
+            ),
+            use_class = a$useClass$useClassName %||% NA_character_
+          )
+        }
+      }
+      as <- attains_get(paste0(ATTAINS_API, "assessments"), list(
+        organizationId = org,
+        assessmentUnitIdentifier = id_str,
+        api_key = key
+      ))
+      for (it in as$items) {
+        for (a in it$assessments) {
+          id <- a$assessmentUnitIdentifier
+          uses <- unique(vapply(a$useAttainments, function(u) u$useName %||% "", ""))
+          info[[id]]$uses <- paste(sort(uses[nzchar(uses)]), collapse = "; ")
+          info[[id]]$cycle <- it$reportingCycleText %||% NA_character_
+        }
+      }
+      for (id in chunk) {
+        x <- info[[id]] %||% list()
+        rows[[length(rows) + 1]] <- data.frame(
+          assessmentunitidentifier = id,
+          water_types = x$water_types %||% NA_character_,
+          water = attains_water_category(strsplit(x$water_types %||% "", "; ")[[1]]),
+          use_class = x$use_class %||% NA_character_,
+          uses = x$uses %||% NA_character_,
+          cycle = x$cycle %||% NA_character_,
+          stringsAsFactors = FALSE
+        )
+      }
+    }
+  }
+  do.call(rbind, rows)
+}
+
+# ── Outfall matching ──────────────────────────────────────────────────────────
+
+# Rough check that the ICIS water body name and the unit name refer to the
+# same water: they share a word other than generic ones.
+NAME_STOPWORDS <- c(
+  "RIVER", "CREEK", "LAKE", "BAY", "SOUND", "THE", "OF", "TO", "AND", "NORTH",
+  "SOUTH", "EAST", "WEST", "FORK", "TRIBUTARY", "TRIB", "UNNAMED", "R", "CR",
+  "RIO", "DE", "LA", "EL", "DEL", "VIA", "DITCH", "INLET", "HARBOR", "CANAL",
+  "MAIN", "STEM", "UPPER", "LOWER", "MIDDLE", "SECTION", "RM"
+)
+name_words <- function(x) {
+  w <- strsplit(toupper(gsub("[^A-Za-z ]", " ", x %||% "")), "\\s+")[[1]]
+  setdiff(w[nchar(w) > 2], NAME_STOPWORDS)
+}
+names_agree <- function(icis_name, unit_name) {
+  if (length(icis_name) != 1 || is.na(icis_name) || is.na(unit_name)) return(NA)
+  a <- name_words(icis_name)
+  if (!length(a)) return(NA)
+  length(intersect(a, name_words(unit_name))) > 0
+}
+
+# Match one location. Searches radius_m, then the wider radius if nothing
+# is in range. Returns a one-row data frame (unit NA when nothing is found).
+match_receiving_water <- function(lon, lat, state = NULL, icis_name = NA,
+                                  radius_m = c(ATTAINS_RADIUS_M, 5000)) {
+  pick <- NULL
+  if (!is.na(lon) && !is.na(lat)) {
+    for (r in radius_m) {
+      pick <- choose_unit(attains_nearby(lon, lat, r), state, icis_name)
+      if (!is.null(pick)) break
+    }
+  }
+  if (is.null(pick)) {
+    return(data.frame(
+      assessmentunitidentifier = NA_character_, assessmentunitname = NA_character_,
+      organizationid = NA_character_, unit_state = NA_character_,
+      reportingcycle = NA_character_, waterbodyreportlink = NA_character_,
+      geometry_type = NA_character_, distance_m = NA_real_,
+      use_groups = NA_character_, nearby = NA_character_,
+      match_method = sprintf("none within %s m", format(max(radius_m), big.mark = ",")),
+      name_check = NA,
+      stringsAsFactors = FALSE
+    ))
+  }
+  ch <- pick$chosen
+  groups <- names(ATTAINS_USE_GROUPS)[
+    !is.na(unlist(ch[ATTAINS_USE_GROUPS]))
+  ]
+  oth <- pick$others[pick$others$assessmentunitname != ch$assessmentunitname, ,
+                     drop = FALSE]
+  oth <- utils::head(oth[!duplicated(oth$assessmentunitname), , drop = FALSE], 3)
+  data.frame(
+    assessmentunitidentifier = ch$assessmentunitidentifier,
+    assessmentunitname = ch$assessmentunitname,
+    organizationid = ch$organizationid,
+    unit_state = ch$state,
+    reportingcycle = ch$reportingcycle,
+    waterbodyreportlink = ch$waterbodyreportlink,
+    geometry_type = ch$geometry_type,
+    distance_m = round(ch$distance_m),
+    use_groups = paste(groups, collapse = "; "),
+    nearby = if (nrow(oth)) {
+      paste(sprintf("%s (%d m)", oth$assessmentunitname, round(oth$distance_m)),
+            collapse = "; ")
+    } else {
+      NA_character_
+    },
+    match_method = pick$method,
+    name_check = names_agree(icis_name, ch$assessmentunitname),
+    stringsAsFactors = FALSE
+  )
+}
+
+# Adds water_types, water, use_class, uses and cycle to matched rows.
+add_unit_details <- function(m) {
+  m <- m[, setdiff(names(m), c("water_types", "water", "use_class", "uses",
+                               "cycle", "water_source")),
+         drop = FALSE]
+  has <- !is.na(m$assessmentunitidentifier)
+  det <- if (any(has)) {
+    tryCatch(
+      attains_unit_details(m[has, , drop = FALSE]),
+      error = function(e) {
+        warning("ATTAINS unit details unavailable: ", conditionMessage(e),
+                call. = FALSE)
+        NULL
+      }
+    )
+  }
+  if (is.null(det)) {
+    det <- data.frame(
+      assessmentunitidentifier = character(0), water_types = character(0),
+      water = character(0), use_class = character(0), uses = character(0),
+      cycle = character(0)
+    )
+  }
+  m <- dplyr::left_join(m, det, by = "assessmentunitidentifier")
+  # Without the water types (no API key, or the web service is down), guess
+  # fresh or marine from the unit name, and say so.
+  guess <- has & is.na(m$water)
+  m$water_source <- ifelse(has & !guess, "ATTAINS water type", NA_character_)
+  nm <- m$assessmentunitname[guess]
+  m$water[guess] <- ifelse(
+    grepl(MARINE_NAME_PATTERN, nm, ignore.case = TRUE) &
+      !grepl(FRESH_NAME_PATTERN, nm, ignore.case = TRUE),
+    "marine", "fresh"
+  )
+  m$water_source[guess] <- "guessed from the unit name"
+  m
+}
+
+# A fresh-water word wins over a marine one ("Fairweather Bay Creek").
+FRESH_NAME_PATTERN <- paste0(
+  "\\b(CREEK|RIVER|LAKE|STREAM|BROOK|RESERVOIR|POND|WASTEWAY|DITCH|RUN|",
+  "RIO|QUEBRADA|LAGO|EMBALSE)\\b"
+)
+MARINE_NAME_PATTERN <- paste0(
+  "\\b(SOUND|BAY|HARBOR|HARBOUR|STRAIT|PASSAGE|INLET|OCEAN|ESTUARY|COVE|",
+  "HOOD CANAL|NARROWS|LAGOON|BAHIA|ENSENADA|PACIFIC|GULF|COASTAL)\\b"
+)
+
+# ── Water Type suggestion ─────────────────────────────────────────────────────
+# Each jurisdiction's attains.water_type_rules (config/jurisdictions.yml)
+# turn a matched unit into Water Type choices. A rule applies when all of
+# its conditions hold:
+#   water         fresh | marine (from the unit's ATTAINS water types)
+#   use_group     a designated use group (drinking_water, recreation, ...)
+#   no_use_group  a use group that is not designated
+#   use           regular expression matched against the use names
+#   unit_name     regular expression matched against the unit name
+# and adds its `select` value. Every applying rule adds its value.
+
+split_list <- function(x) {
+  if (is.null(x) || is.na(x) || !nzchar(x)) character(0) else strsplit(x, "; ")[[1]]
+}
+
+# Rule fields are read with [[ ]]: `$` on a list matches partial names, so
+# rule$use would return a rule's use_group.
+rule_applies <- function(rule, w) {
+  groups <- split_list(w[["use_groups"]])
+  uses <- split_list(w[["uses"]])
+  ok <- TRUE
+  if (!is.null(rule[["water"]])) {
+    ok <- ok && isTRUE(w[["water"]] == rule[["water"]])
+  }
+  if (!is.null(rule[["use_group"]])) {
+    ok <- ok && rule[["use_group"]] %in% groups
+  }
+  if (!is.null(rule[["no_use_group"]])) {
+    ok <- ok && !(rule[["no_use_group"]] %in% groups)
+  }
+  if (!is.null(rule[["use"]])) {
+    ok <- ok && any(grepl(rule[["use"]], uses, ignore.case = TRUE, perl = TRUE))
+  }
+  if (!is.null(rule[["unit_name"]])) {
+    ok <- ok && isTRUE(grepl(rule[["unit_name"]], w[["assessmentunitname"]],
+                             ignore.case = TRUE, perl = TRUE))
+  }
+  ok
+}
+
+# Water Type values for one matched outfall (character(0) when none apply).
+suggest_water_types <- function(s, w) {
+  rules <- s$attains$water_type_rules
+  if (is.null(rules) || is.na(w$assessmentunitidentifier)) return(character(0))
+  valid <- vapply(s$water_types, `[[`, "", "value")
+  vals <- unlist(lapply(rules, function(r) if (rule_applies(r, w)) r[["select"]]))
+  intersect(unique(vals), valid)
+}
+
+# Unit geometry for drawing on the map (simplified), by unit id.
+attains_unit_shapes <- function(ids) {
+  ids <- unique(ids[!is.na(ids)])
+  if (!length(ids)) return(list())
+  where <- sprintf(
+    "assessmentunitidentifier IN (%s)",
+    paste0("'", gsub("'", "''", ids), "'", collapse = ",")
+  )
+  out <- list()
+  for (layer in names(ATTAINS_LAYERS)) {
+    res <- gis_query(layer, list(
+      where = where,
+      outFields = "assessmentunitidentifier,assessmentunitname",
+      returnGeometry = "true",
+      outSR = 4326,
+      maxAllowableOffset = 0.0001,
+      geometryPrecision = 5
+    ))
+    for (f in res$features) {
+      g <- f$geometry
+      parts <- switch(
+        layer,
+        point = list(matrix(c(g$x, g$y), ncol = 2)),
+        line = lapply(g$paths, ring_matrix),
+        area = lapply(g$rings, ring_matrix)
+      )
+      out[[length(out) + 1]] <- list(
+        id = f$attributes$assessmentunitidentifier,
+        name = f$attributes$assessmentunitname,
+        type = layer,
+        parts = parts
+      )
+    }
+  }
+  out
+}
+
+# ── App helpers ───────────────────────────────────────────────────────────────
+
+# Columns that describe an outfall's match (everything but its location).
+MATCH_COLS <- c(
+  "assessmentunitidentifier", "assessmentunitname", "organizationid",
+  "unit_state", "reportingcycle", "waterbodyreportlink", "geometry_type",
+  "distance_m", "use_groups", "nearby", "match_method", "name_check",
+  "water_types", "water", "use_class", "uses", "cycle", "water_source",
+  "matched_on"
+)
+
+# A permit's outfalls with their locations and stored matches
+# (outfall_waters, written by update_attains.R). Outfalls without a stored
+# match have NA match columns; the app matches them when the permit is
+# picked. NULL when the database has no permitted_features table.
+load_permit_outfalls <- function(path, permit_id) {
+  if (!file.exists(path)) return(NULL)
+  con <- DBI::dbConnect(RSQLite::SQLite(), path, flags = RSQLite::SQLITE_RO)
+  on.exit(DBI::dbDisconnect(con))
+  tabs <- DBI::dbListTables(con)
+  if (!"permitted_features" %in% tabs) return(NULL)
+  q <- function(sql) DBI::dbGetQuery(con, sql, params = list(permit_id))
+  feat <- q("SELECT * FROM permitted_features WHERE permit_id = ?")
+  if (!nrow(feat)) return(NULL)
+  fac <- q("SELECT fac_lat, fac_long FROM facilities WHERE permit_id = ?")
+  feat <- feat[!duplicated(feat$perm_feature_nmbr), , drop = FALSE]
+  feat <- feat[order(feat$perm_feature_nmbr), , drop = FALSE]
+  lat <- suppressWarnings(as.numeric(feat$feat_lat))
+  lon <- suppressWarnings(as.numeric(feat$feat_long))
+  own <- !is.na(lat) & !is.na(lon) & lat != 0 & lon != 0
+  fac_lat <- suppressWarnings(as.numeric(fac$fac_lat[1]))
+  fac_lon <- suppressWarnings(as.numeric(fac$fac_long[1]))
+  pick <- function(x) if (is.null(x)) rep(NA_character_, nrow(feat)) else x
+  out <- data.frame(
+    perm_feature_nmbr = as.character(feat$perm_feature_nmbr),
+    perm_feature_type_code = pick(feat$perm_feature_type_code),
+    lat = ifelse(own, lat, fac_lat),
+    lon = ifelse(own, lon, fac_lon),
+    location_source = ifelse(own, "ICIS outfall", "ICIS facility"),
+    icis_water_body = dplyr::coalesce(
+      dplyr::na_if(pick(feat$state_water_body_name), ""),
+      dplyr::na_if(pick(feat$water_body_name), "")
+    ),
+    moved = FALSE,
+    stringsAsFactors = FALSE
+  )
+  ow <- if ("outfall_waters" %in% tabs) {
+    q("SELECT * FROM outfall_waters WHERE permit_id = ?")
+  }
+  if (!is.null(ow) && nrow(ow)) {
+    ow$perm_feature_nmbr <- as.character(ow$perm_feature_nmbr)
+    ow <- ow[, intersect(c("perm_feature_nmbr", MATCH_COLS), names(ow)), drop = FALSE]
+    out <- dplyr::left_join(out, ow, by = "perm_feature_nmbr")
+  }
+  for (k in setdiff(MATCH_COLS, names(out))) out[[k]] <- NA
+  out$distance_m <- as.numeric(out$distance_m)
+  out
+}
+
+# Match the outfalls in rows `i` (all by default) at their current
+# locations. state: two-letter code of the permit.
+rematch_outfalls <- function(outfalls, state, i = seq_len(nrow(outfalls))) {
+  i <- i[!is.na(outfalls$lat[i]) & !is.na(outfalls$lon[i])]
+  if (!length(i)) return(outfalls)
+  # Outfalls placed at the facility share a location: look each up once.
+  key <- paste(outfalls$lat[i], outfalls$lon[i], outfalls$icis_water_body[i])
+  uk <- unique(key)
+  m <- do.call(rbind, lapply(i[match(uk, key)], function(k) {
+    match_receiving_water(outfalls$lon[k], outfalls$lat[k], state,
+                          outfalls$icis_water_body[k])
+  }))
+  m <- add_unit_details(m)[match(key, uk), , drop = FALSE]
+  m$matched_on <- format(Sys.Date())
+  for (k in MATCH_COLS) {
+    outfalls[[k]][i] <- if (k %in% names(m)) m[[k]] else NA
+  }
+  outfalls
+}
+
+# Water Type values suggested by all of a permit's outfalls, in the order
+# the jurisdiction lists its water types.
+outfall_water_types <- function(s, outfalls) {
+  if (is.null(outfalls) || !nrow(outfalls)) return(character(0))
+  vals <- unlist(lapply(seq_len(nrow(outfalls)), function(i) {
+    suggest_water_types(s, outfalls[i, , drop = FALSE])
+  }))
+  valid <- vapply(s$water_types, `[[`, "", "value")
+  valid[valid %in% vals]
+}
+
+water_type_labels <- function(s, values) {
+  lab <- stats::setNames(
+    vapply(s$water_types, `[[`, "", "label"),
+    vapply(s$water_types, `[[`, "", "value")
+  )
+  unname(ifelse(values %in% names(lab), lab[values], values))
+}
+
+USE_GROUP_LABELS <- c(
+  drinking_water = "drinking water", ecological = "aquatic life",
+  fish_consumption = "fish consumption", recreation = "recreation",
+  cultural = "cultural", other = "other"
+)
+
+# Table of each outfall's receiving water for the permit search page.
+receiving_waters_ui <- function(s, outfalls) {
+  if (is.null(outfalls) || !nrow(outfalls)) {
+    return(shiny::p(class = "text-muted",
+                    "No outfalls for this permit in the ICIS data."))
+  }
+  muted <- function(...) shiny::tags$small(class = "text-muted", ...)
+  rows <- lapply(seq_len(nrow(outfalls)), function(i) {
+    o <- outfalls[i, , drop = FALSE]
+    found <- !is.na(o$assessmentunitidentifier)
+    where <- if (isTRUE(o$moved)) {
+      shiny::tags$span(class = "text-primary", "Moved on the map")
+    } else if (identical(o$location_source, "ICIS facility")) {
+      shiny::tagList("Facility location", shiny::br(),
+                     muted("ICIS has no outfall location"))
+    } else {
+      "ICIS outfall location"
+    }
+    unit <- if (found) {
+      shiny::tagList(
+        if (!is.na(o$waterbodyreportlink)) {
+          shiny::tags$a(href = o$waterbodyreportlink, target = "_blank",
+                        o$assessmentunitname)
+        } else {
+          o$assessmentunitname
+        },
+        shiny::br(),
+        muted(o$assessmentunitidentifier, ", "),
+        if (isTRUE(o$distance_m > 500)) {
+          shiny::tags$small(
+            class = "text-warning",
+            shiny::icon("triangle-exclamation"),
+            sprintf(" %s m away. Check the outfall location.",
+                    format(o$distance_m, big.mark = ","))
+          )
+        } else {
+          muted(sprintf("%s m away", format(o$distance_m, big.mark = ",")))
+        }
+      )
+    } else if (is.na(o$lat)) {
+      muted("No location in ICIS")
+    } else if (is.na(o$match_method)) {
+      muted("Not matched yet")
+    } else if (startsWith(o$match_method, "none ")) {
+      muted(sprintf("No assessment unit %s. Drag the marker to the discharge point.",
+                    sub("^none ", "", o$match_method)))
+    } else {
+      muted(o$match_method)
+    }
+    water <- if (found && !is.na(o$water)) {
+      shiny::tagList(
+        if (o$water == "marine") "Marine or estuarine" else "Fresh",
+        if (identical(o$water_source, "guessed from the unit name")) {
+          shiny::tagList(shiny::br(), muted("guessed from the name"))
+        } else if (!is.na(o$water_types)) {
+          shiny::tagList(shiny::br(), muted(tolower(o$water_types)))
+        }
+      )
+    }
+    uses <- if (found) {
+      if (!is.na(o$uses) && nzchar(o$uses)) {
+        gsub("; ", ", ", o$uses)
+      } else if (!is.na(o$use_groups) && nzchar(o$use_groups)) {
+        shiny::tagList(
+          paste(USE_GROUP_LABELS[split_list(o$use_groups)], collapse = ", "),
+          shiny::br(), muted("use groups only")
+        )
+      }
+    }
+    sets <- water_type_labels(s, suggest_water_types(s, o))
+    icis <- if (!is.na(o$icis_water_body)) {
+      shiny::tagList(
+        o$icis_water_body,
+        if (found && isFALSE(as.logical(o$name_check))) {
+          shiny::tagList(shiny::br(), shiny::tags$small(
+            class = "text-warning",
+            shiny::icon("triangle-exclamation"),
+            " Different name. Check the outfall location."
+          ))
+        }
+      )
+    } else {
+      muted("not recorded")
+    }
+    label <- if (identical(o$perm_feature_type_code, "INO")) {
+      shiny::tagList(o$perm_feature_nmbr, shiny::br(), muted("internal"))
+    } else {
+      o$perm_feature_nmbr
+    }
+    shiny::tags$tr(
+      shiny::tags$td(label), shiny::tags$td(where), shiny::tags$td(unit),
+      shiny::tags$td(water), shiny::tags$td(uses),
+      shiny::tags$td(if (length(sets)) paste(sets, collapse = "; ") else muted("none")),
+      shiny::tags$td(icis)
+    )
+  })
+  shiny::tags$table(
+    class = "table table-sm receiving-waters",
+    shiny::tags$thead(shiny::tags$tr(lapply(
+      c("Outfall", "Location", "Receiving water (ATTAINS)", "Water",
+        "Designated uses", "Sets Water Type", "ICIS receiving water"),
+      shiny::tags$th
+    ))),
+    shiny::tags$tbody(rows)
+  )
+}

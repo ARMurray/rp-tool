@@ -54,6 +54,13 @@ validate_jurisdiction_config <- function(cfg) {
     if (!all(unlist(j$default_water_type) %in% values)) {
       problems <- c(problems, sprintf("%s: default_water_type is not one of its water_types", id))
     }
+    # A rule's select value that is not one of the jurisdiction's water
+    # types is ignored (Idaho inherits the marine rule but has no marine
+    # choice), but a rule without one is a mistake.
+    rules <- j$attains$water_type_rules
+    if (length(rules) && !all(vapply(rules, function(r) is.character(r[["select"]]), logical(1)))) {
+      problems <- c(problems, sprintf("%s: every attains.water_type_rules entry needs a select value", id))
+    }
     # Values with no national default must come from the region or the
     # jurisdiction.
     have <- names(flatten_settings(j))
@@ -173,6 +180,136 @@ load_crosswalk_gaps <- function(path = "data/crosswalks/build_summary.csv") {
                   col_types = readr::cols(.default = "c"))
 }
 
+# ── Criteria updates ──────────────────────────────────────────────────────────
+# update_wqs.R logs every change to EPA's criteria spreadsheet in
+# data/wqs_changes.csv (one row per criterion). The app shows a jurisdiction's
+# changes on its page strip for WQS_NOTICE_DAYS after they were picked up, and
+# in its settings modal after that.
+
+load_wqs_changes <- function(path = "data/wqs_changes.csv") {
+  if (!file.exists(path)) return(NULL)
+  x <- readr::read_csv(path, show_col_types = FALSE, na = "",
+                       col_types = readr::cols(.default = "c"))
+  x$in_app <- x$in_app %in% "TRUE"
+  x$detected_date <- as.Date(substr(x$detected, 1, 10))
+  x
+}
+
+# One row per update for one jurisdiction, newest first.
+wqs_update_summary <- function(changes, id) {
+  if (is.null(changes)) return(NULL)
+  x <- changes[changes$entity %in% id, , drop = FALSE]
+  if (!nrow(x)) return(NULL)
+  s <- do.call(rbind, lapply(split(x, x$update_id), function(u) {
+    data.frame(
+      update_id = u$update_id[1],
+      detected_date = u$detected_date[1],
+      epa_report_date = u$epa_report_date[1],
+      n = nrow(u),
+      n_in_app = sum(u$in_app),
+      stringsAsFactors = FALSE
+    )
+  }))
+  s[order(s$update_id, decreasing = TRUE), , drop = FALSE]
+}
+
+# Updates picked up in the last `days` days.
+recent_wqs_updates <- function(changes, id, days, today = Sys.Date()) {
+  s <- wqs_update_summary(changes, id)
+  if (is.null(s)) return(NULL)
+  s <- s[s$detected_date >= today - days, , drop = FALSE]
+  if (nrow(s)) s else NULL
+}
+
+fmt_day <- function(x) {
+  d <- as.Date(substr(x, 1, 10))
+  ifelse(is.na(d), as.character(x), format(d, "%B %e, %Y") |> sub(pattern = "  ", replacement = " "))
+}
+
+wqs_update_sentence <- function(u) {
+  sprintf(
+    "%s: EPA's criteria spreadsheet of %s changed %d %s%s.",
+    fmt_day(u$detected_date), fmt_day(u$epa_report_date), u$n,
+    ifelse(u$n == 1, "criterion", "criteria"),
+    ifelse(u$n_in_app > 0,
+           ifelse(u$n == 1, ", used by this tool",
+                  sprintf(", %d of them used by this tool", u$n_in_app)),
+           "")
+  )
+}
+
+WQS_CHANGE_LABEL <- c(added = "New", removed = "Removed", revised = "Revised",
+                      changed = "Changed")
+
+# Table of one jurisdiction's changes in the given updates.
+wqs_changes_table <- function(changes, id, update_ids) {
+  x <- changes[changes$entity %in% id & changes$update_id %in% update_ids, , drop = FALSE]
+  x <- x[order(!x$in_app, tolower(x$pollutant)), , drop = FALSE]
+  esc <- function(v) ifelse(is.na(v) | v == "", "—", v)
+  htmltools::div(
+    class = "wqs-changes",
+    htmltools::tags$table(
+      class = "table table-sm",
+      htmltools::tags$thead(htmltools::tags$tr(
+        htmltools::tags$th("Change"), htmltools::tags$th("Pollutant"),
+        htmltools::tags$th("Criterion"), htmltools::tags$th("Use class"),
+        htmltools::tags$th("Before"), htmltools::tags$th("After"),
+        htmltools::tags$th("Used by this tool")
+      )),
+      htmltools::tags$tbody(lapply(seq_len(nrow(x)), function(i) {
+        htmltools::tags$tr(
+          htmltools::tags$td(WQS_CHANGE_LABEL[[x$change[i]]] %||% x$change[i]),
+          htmltools::tags$td(
+            x$pollutant[i],
+            if (!is.na(x$details[i]) && nzchar(x$details[i])) {
+              htmltools::div(class = "small text-muted", x$details[i])
+            }
+          ),
+          htmltools::tags$td(esc(x$criterion_type[i])),
+          htmltools::tags$td(esc(x$use_class[i])),
+          htmltools::tags$td(esc(x$old_value[i])),
+          htmltools::tags$td(esc(x$new_value[i])),
+          htmltools::tags$td(if (x$in_app[i]) "Yes" else "No")
+        )
+      }))
+    )
+  )
+}
+
+# `hand_maintained`: the jurisdiction's crosswalk is edited by hand (Puerto
+# Rico), so the tool keeps the old criteria until it is updated.
+wqs_changes_modal <- function(changes, id, name, update_ids, hand_maintained = FALSE) {
+  s <- wqs_update_summary(changes, id)
+  s <- s[s$update_id %in% update_ids, , drop = FALSE]
+  shiny::modalDialog(
+    title = paste(name, "criteria updates"),
+    size = "xl",
+    easyClose = TRUE,
+    footer = shiny::modalButton("Close"),
+    htmltools::p(
+      "EPA revises its state criteria spreadsheet as it approves new or ",
+      "revised standards. These changes were picked up from it. Rows marked ",
+      htmltools::tags$b("Used by this tool"), " change the criteria the RP ",
+      "analysis compares against; the others are criteria the tool can't ",
+      "use yet (equations, no ICIS code) and may show on the Needs Attention tab."
+    ),
+    if (hand_maintained) {
+      htmltools::div(
+        class = "alert alert-warning",
+        "This jurisdiction's crosswalk is maintained by hand. Until the tool ",
+        "maintainers apply these changes, the RP analysis uses the criteria ",
+        "in the Before column."
+      )
+    },
+    lapply(seq_len(nrow(s)), function(i) {
+      htmltools::tagList(
+        htmltools::h5(wqs_update_sentence(s[i, ])),
+        wqs_changes_table(changes, id, s$update_id[i])
+      )
+    })
+  )
+}
+
 # JavaScript condition for conditionalPanel(): true when any of the water
 # types that need receiving-water inputs is selected.
 receiving_water_condition <- function(s) {
@@ -277,7 +414,8 @@ tribe_list_ui <- function(tribes, cfg) {
 
 # ── Info modal ────────────────────────────────────────────────────────────────
 
-jurisdiction_info_modal <- function(js, crosswalk = NULL, gaps = NULL) {
+jurisdiction_info_modal <- function(js, crosswalk = NULL, gaps = NULL,
+                                    wqs_changes = NULL) {
   s <- js$settings
   src <- js$source
   fmt <- function(x) if (is.numeric(x)) format(x, drop0trailing = TRUE) else as.character(x)
@@ -379,6 +517,17 @@ jurisdiction_info_modal <- function(js, crosswalk = NULL, gaps = NULL) {
       }
     ),
     gap_ui,
+    {
+      u <- wqs_update_summary(wqs_changes, js$id)
+      if (!is.null(u)) htmltools::tagList(
+        htmltools::h6("Criteria updates"),
+        htmltools::tags$ul(
+          class = "small",
+          lapply(seq_len(nrow(u)), function(i) htmltools::tags$li(wqs_update_sentence(u[i, ])))
+        ),
+        shiny::actionLink("show_wqs_changes_all", "See every change")
+      )
+    },
     htmltools::h5("Reasonable potential defaults"),
     htmltools::p(class = "text-muted small",
       "You can change these for a single analysis on the settings page."),

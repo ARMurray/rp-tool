@@ -16,12 +16,20 @@
 #               facilities    -- one row per permit (name, location, status)
 #               dmr_data      -- DMR values with parameter, unit, stat base
 #               sync_log      -- timestamp and row counts per run
+#               outfall_waters -- receiving water per outfall (update_attains.R)
 #
 # Usage:
 #   Rscript refresh_db.R
 #   -- or schedule via Task Scheduler pointing to this file --
 #
+# Also runs update_wqs.R first, which checks EPA's water quality criteria
+# spreadsheet for updates and rebuilds the state crosswalks, and
+# update_attains.R last, which matches outfalls to their receiving waters
+# in ATTAINS (set ATTAINS_API_KEY).
+#
 # Dependencies: DBI, odbc, dplyr, RSQLite, lubridate
+#               (update_wqs.R: readr, readxl, yaml, curl, digest, Python)
+#               (update_attains.R: httr, jsonlite, yaml)
 # =============================================================================
 
 suppressPackageStartupMessages({
@@ -100,6 +108,24 @@ log_msg("=== PR RP Database Refresh Starting ===")
 log_msg("SQLite output:", SQLITE_PATH)
 log_msg("DMR window: last", DMR_YEARS_BACK, "years")
 log_msg("Target states:", paste(TARGET_STATES, collapse = ", "))
+
+# ── Water quality criteria ────────────────────────────────────────────────────
+# Check EPA's criteria spreadsheet for updates and rebuild the crosswalks
+# (update_wqs.R). Runs before the Oracle pull so it works without ICIS
+# access; a failure here is logged and does not stop the refresh.
+# Set SKIP_WQS_UPDATE=1 to skip.
+if (!identical(Sys.getenv("SKIP_WQS_UPDATE"), "1")) {
+  tryCatch(
+    {
+      wqs_env <- new.env()
+      sys.source("update_wqs.R", envir = wqs_env)
+      wqs_env$update_wqs()
+    },
+    error = function(e) {
+      log_msg("WARNING: criteria update failed:", conditionMessage(e))
+    }
+  )
+}
 
 # ── Connect to Oracle ─────────────────────────────────────────────────────────
 
@@ -493,4 +519,22 @@ log_msg("SQLite write complete.")
 log_msg(sprintf("  facilities:         %d rows", nrow(facilities_df)))
 log_msg(sprintf("  permitted_features: %d rows", nrow(features_df)))
 log_msg(sprintf("  dmr_data:           %d rows", nrow(dmr_df)))
+
+# ── 7. Receiving waters ───────────────────────────────────────────────────────
+# Match outfalls to ATTAINS assessment units and designated uses
+# (update_attains.R), written to the outfall_waters table. A failure is
+# logged and does not undo the refresh. Set SKIP_ATTAINS_UPDATE=1 to skip.
+if (!identical(Sys.getenv("SKIP_ATTAINS_UPDATE"), "1")) {
+  tryCatch(
+    {
+      attains_env <- new.env()
+      sys.source("update_attains.R", envir = attains_env)
+      attains_env$update_attains(sqlite = SQLITE_PATH)
+    },
+    error = function(e) {
+      log_msg("WARNING: receiving water update failed:", conditionMessage(e))
+    }
+  )
+}
+
 log_msg("=== Refresh Complete ===")

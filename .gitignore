@@ -10,6 +10,9 @@ rsconnect/
 # tracked: data/crosswalk_v2.csv (force-added) and data/crosswalks/.
 data/*
 !data/crosswalks/
+# Criteria change log written by update_wqs.R; the app reads it.
+!data/wqs_changes.csv
+!data/wqs_updates.csv
 # Was ignored by the old unanchored "data/" pattern; keep it that way.
 docs/graphics/data/
 # Quarto build output (published copies live in www/)

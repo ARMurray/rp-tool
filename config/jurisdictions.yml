@@ -86,6 +86,20 @@ regions:
           - "Human health"
           - "All waters"
     default_water_type: fresh_dw
+    # When a permit is picked, its Water Type is set from the receiving
+    # water of each outfall in ATTAINS (update_attains.R, R/attains.R).
+    # Every rule whose conditions hold adds its `select` value:
+    #   water         fresh | marine (the assessment unit's water type)
+    #   use_group     designated use group: drinking_water, ecological,
+    #                 fish_consumption, recreation, cultural, other
+    #   no_use_group  use group that is not designated
+    #   use           pattern matched against ATTAINS use names
+    #   unit_name     pattern matched against the assessment unit name
+    attains:
+      water_type_rules:
+        - { water: marine, select: marine }
+        - { water: fresh, use_group: drinking_water, select: fresh_dw }
+        - { water: fresh, no_use_group: drinking_water, select: fresh }
     # Each designated use or named water body with its own criteria
     # (contact recreation, salmonid spawning, a river reach) becomes an
     # extra Water Type choice the writer can add.
@@ -139,6 +153,15 @@ jurisdictions:
         value: surface waters
         classes: [surface waters]
     default_water_type: class SB waters
+
+    # Water Type from each outfall's receiving water in ATTAINS (see the
+    # Region 10 block for the rule format). ATTAINS does not record Puerto
+    # Rico's water classes, so coastal and estuarine waters are taken as
+    # Class SB and fresh surface waters as Class SD.
+    attains:
+      water_type_rules:
+        - { water: marine, select: class SB waters }
+        - { water: fresh, select: SD }
 
     # Added to every Water Type selection on the standalone calculator page.
     # (On the permit search page it stays a choice the writer picks.)
