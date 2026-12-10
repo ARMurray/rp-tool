@@ -107,3 +107,5 @@
 .receiving-waters { font-size: 12.5px; margin-bottom: 0; }
 .receiving-waters th { font-weight: 600; white-space: nowrap; }
 .receiving-waters td { vertical-align: top; }
+.receiving-waters ul.rw-uses { margin: 0; padding-left: 16px; }
+.receiving-waters ul.rw-uses li { line-height: 1.35; }

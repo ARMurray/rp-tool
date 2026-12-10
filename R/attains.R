@@ -289,7 +289,19 @@ attains_nearby <- function(lon, lat, radius_m = ATTAINS_RADIUS_M) {
   df[!duplicated(df$assessmentunitidentifier), , drop = FALSE]
 }
 
-# Pick one unit:
+# Watershed units cover every small stream of a HUC12 that has no unit of
+# its own (Oregon: "HUC12 Name: Balch Creek-Willamette River",
+# OR_WS_...). They contain every outfall, so they are the last choice.
+WATERSHED_UNIT <- list(name = "^HUC\\s*\\d*\\s*NAME\\s*:", id = "_WS_")
+is_watershed_unit <- function(cands) {
+  grepl(WATERSHED_UNIT$name, cands$assessmentunitname, ignore.case = TRUE) |
+    grepl(WATERSHED_UNIT$id, cands$assessmentunitidentifier, fixed = TRUE)
+}
+# A river, lake or estuary unit this close beats the watershed unit that
+# contains the outfall.
+WATERSHED_YIELD_M <- 100
+
+# Pick one unit (candidates come sorted by distance):
 #   1. the jurisdiction's own units (rivers on a state line have units from
 #      both states);
 #   2. the nearest unit whose name agrees with the ICIS water body name, if
@@ -298,24 +310,33 @@ attains_nearby <- function(lon, lat, radius_m = ATTAINS_RADIUS_M) {
 #   3. otherwise the nearest unit. A unit whose area contains the point wins
 #      over a nearer line only if the line is more than 25 m away (a river
 #      inside a larger lake or estuary unit).
+# Watershed units take part in 2 and 3 only when no other unit is within
+# WATERSHED_YIELD_M or agrees with the ICIS name.
 choose_unit <- function(cands, state = NULL, icis_name = NA) {
   if (is.null(cands) || !nrow(cands)) return(NULL)
   if (!is.null(state) && any(cands$state %in% state)) {
     cands <- cands[cands$state %in% state, , drop = FALSE]
   }
+  ws <- is_watershed_unit(cands)
   agree <- vapply(cands$assessmentunitname, function(n) {
     isTRUE(names_agree(icis_name, n))
   }, logical(1))
-  if (any(agree)) {
-    i <- which(agree)[1]
-    return(list(chosen = cands[i, ], others = cands[-i, , drop = FALSE],
-                method = "location and ICIS name"))
+  pick <- function(i, method) {
+    list(chosen = cands[i, ], others = cands[-i, , drop = FALSE], method = method)
   }
-  inside <- cands$geometry_type == "area" & cands$distance_m == 0
-  nearest_line <- suppressWarnings(min(cands$distance_m[!inside]))
-  i <- if (any(inside) && nearest_line > 25) which(inside)[1] else 1
-  list(chosen = cands[i, ], others = cands[-i, , drop = FALSE],
-       method = "location")
+  nearest <- function(ok) {
+    inside <- ok & cands$geometry_type == "area" & cands$distance_m == 0
+    nearest_line <- suppressWarnings(min(cands$distance_m[ok & !inside]))
+    if (any(inside) && nearest_line > 25) which(inside)[1] else which(ok)[1]
+  }
+  if (any(agree & !ws)) return(pick(which(agree & !ws)[1], "location and ICIS name"))
+  close <- !ws & cands$distance_m <= WATERSHED_YIELD_M
+  if (any(close)) return(pick(nearest(close), "location"))
+  if (any(agree)) return(pick(which(agree)[1], "location and ICIS name"))
+  if (any(ws & cands$geometry_type == "area" & cands$distance_m == 0)) {
+    return(pick(which(ws & cands$distance_m == 0)[1], "location (watershed unit)"))
+  }
+  pick(nearest(rep(TRUE, nrow(cands))), "location")
 }
 
 # ── Unit details (water types and designated uses) ───────────────────────────
@@ -727,101 +748,134 @@ USE_GROUP_LABELS <- c(
   cultural = "cultural", other = "other"
 )
 
-# Table of each outfall's receiving water for the permit search page.
+# Table of a permit's receiving waters for the permit search page: one row
+# per receiving water (assessment unit), listing the outfalls that
+# discharge to it. Outfalls with no unit are grouped by the reason.
 receiving_waters_ui <- function(s, outfalls) {
   if (is.null(outfalls) || !nrow(outfalls)) {
     return(shiny::p(class = "text-muted",
                     "No outfalls for this permit in the ICIS data."))
   }
   muted <- function(...) shiny::tags$small(class = "text-muted", ...)
-  rows <- lapply(seq_len(nrow(outfalls)), function(i) {
-    o <- outfalls[i, , drop = FALSE]
-    found <- !is.na(o$assessmentunitidentifier)
-    where <- if (isTRUE(o$moved)) {
-      shiny::tags$span(class = "text-primary", "Moved on the map")
-    } else if (identical(o$location_source, "ICIS facility")) {
-      shiny::tagList("Facility location", shiny::br(),
-                     muted("ICIS has no outfall location"))
-    } else {
-      "ICIS outfall location"
-    }
-    unit <- if (found) {
-      shiny::tagList(
-        if (!is.na(o$waterbodyreportlink)) {
-          shiny::tags$a(href = o$waterbodyreportlink, target = "_blank",
-                        o$assessmentunitname)
-        } else {
-          o$assessmentunitname
-        },
-        shiny::br(),
-        muted(o$assessmentunitidentifier, ", "),
-        if (isTRUE(o$distance_m > 500)) {
-          shiny::tags$small(
-            class = "text-warning",
-            shiny::icon("triangle-exclamation"),
-            sprintf(" %s m away. Check the outfall location.",
-                    format(o$distance_m, big.mark = ","))
-          )
-        } else {
-          muted(sprintf("%s m away", format(o$distance_m, big.mark = ",")))
-        }
-      )
-    } else if (is.na(o$lat)) {
-      muted("No location in ICIS")
-    } else if (is.na(o$match_method)) {
-      muted("Not matched yet")
-    } else if (startsWith(o$match_method, "none ")) {
-      muted(sprintf("No assessment unit %s. Drag the marker to the discharge point.",
-                    sub("^none ", "", o$match_method)))
-    } else {
-      muted(o$match_method)
-    }
-    water <- if (found && !is.na(o$water)) {
-      shiny::tagList(
-        if (o$water == "marine") "Marine or estuarine" else "Fresh",
-        if (identical(o$water_source, "guessed from the unit name")) {
-          shiny::tagList(shiny::br(), muted("guessed from the name"))
-        } else if (!is.na(o$water_types)) {
-          shiny::tagList(shiny::br(), muted(tolower(o$water_types)))
-        }
-      )
-    }
-    uses <- if (found) {
-      cls <- if (!is.na(o$use_class) && nzchar(o$use_class)) {
-        shiny::tagList(shiny::tags$b("Use class ", o$use_class), shiny::br())
+  warn <- function(...) {
+    shiny::tags$small(class = "text-warning",
+                      shiny::icon("triangle-exclamation"), " ", ...)
+  }
+  o <- outfalls
+  o$label <- paste0(ifelse(o$perm_feature_type_code %in% "INO", "I", "E"),
+                    o$perm_feature_nmbr)
+  found <- !is.na(o$assessmentunitidentifier)
+  o$group <- ifelse(
+    found, o$assessmentunitidentifier,
+    ifelse(is.na(o$lat), "No location in ICIS",
+           ifelse(is.na(o$match_method), "Not matched yet",
+                  ifelse(startsWith(o$match_method, "none "),
+                         paste("No assessment unit", sub("^none ", "", o$match_method)),
+                         o$match_method)))
+  )
+  labels <- function(x) paste(x, collapse = ", ")
+
+  rows <- lapply(unique(o$group), function(g) {
+    gr <- o[o$group == g, , drop = FALSE]
+    u <- gr[1, , drop = FALSE]
+    has_unit <- !is.na(u$assessmentunitidentifier)
+
+    # Outfalls, with where their locations came from when that matters.
+    at_fac <- gr$label[gr$location_source %in% "ICIS facility" & !gr$moved %in% TRUE]
+    moved <- gr$label[gr$moved %in% TRUE]
+    outs <- shiny::tagList(
+      shiny::tags$b(labels(gr$label)),
+      if (length(at_fac)) {
+        shiny::tagList(shiny::br(), muted(
+          if (length(at_fac) == nrow(gr)) "At the facility location" else
+            paste("At the facility location:", labels(at_fac)),
+          " (ICIS has no outfall location)"
+        ))
+      },
+      if (length(moved)) {
+        shiny::tagList(shiny::br(), shiny::tags$small(
+          class = "text-primary", "Moved on the map: ", labels(moved)
+        ))
       }
-      if (!is.na(o$uses) && nzchar(o$uses)) {
-        shiny::tagList(cls, gsub("; ", ", ", o$uses))
-      } else if (!is.na(o$use_groups) && nzchar(o$use_groups)) {
+    )
+
+    if (!has_unit) {
+      return(shiny::tags$tr(
+        shiny::tags$td(muted(
+          g, if (grepl("^No assessment unit", g)) ". Drag the markers to the discharge point."
+        )),
+        shiny::tags$td(outs), shiny::tags$td(), shiny::tags$td(),
+        shiny::tags$td(muted("none")),
+        shiny::tags$td(muted(labels(unique(stats::na.omit(gr$icis_water_body)))))
+      ))
+    }
+
+    d <- if (all(is.na(gr$distance_m))) c(0, 0) else range(gr$distance_m, na.rm = TRUE)
+    dist <- if (d[1] == d[2]) {
+      sprintf("%s m away", format(d[1], big.mark = ","))
+    } else {
+      sprintf("%s to %s m away", format(d[1], big.mark = ","), format(d[2], big.mark = ","))
+    }
+    unit <- shiny::tagList(
+      if (!is.na(u$waterbodyreportlink)) {
+        shiny::tags$a(href = u$waterbodyreportlink, target = "_blank",
+                      u$assessmentunitname)
+      } else {
+        u$assessmentunitname
+      },
+      shiny::br(), muted(u$assessmentunitidentifier), shiny::br(),
+      if (d[2] > 500) warn(dist, ". Check the outfall locations.") else muted(dist)
+    )
+
+    water <- if (!is.na(u$water)) {
+      shiny::tagList(
+        if (u$water == "marine") "Marine or estuarine" else "Fresh",
+        shiny::br(),
+        if (identical(u$water_source, "guessed from the unit name")) {
+          muted("guessed from the name")
+        } else if (!is.na(u$water_types)) {
+          muted(tolower(gsub("; ", ", ", u$water_types)))
+        }
+      )
+    }
+
+    uses <- split_list(u$uses)
+    cls <- split_list(u$use_class)
+    use_cell <- shiny::tagList(
+      if (length(cls)) shiny::tags$b("Use class ", paste(cls, collapse = ", ")),
+      if (length(uses)) {
+        shiny::tags$ul(class = "rw-uses", lapply(uses, shiny::tags$li))
+      } else if (!is.na(u$use_groups) && nzchar(u$use_groups)) {
         shiny::tagList(
-          paste(USE_GROUP_LABELS[split_list(o$use_groups)], collapse = ", "),
+          if (length(cls)) shiny::br(),
+          paste(USE_GROUP_LABELS[split_list(u$use_groups)], collapse = ", "),
           shiny::br(), muted("use groups only")
         )
       }
-    }
-    sets <- water_type_labels(s, suggest_water_types(s, o))
-    icis <- if (!is.na(o$icis_water_body)) {
+    )
+
+    sets <- water_type_labels(s, suggest_water_types(s, u))
+
+    # ICIS names: one line per distinct name, with its outfalls when the
+    # outfalls disagree.
+    nm <- dplyr::coalesce(gr$icis_water_body, "")
+    icis_names <- unique(nm)
+    icis <- shiny::tagList(lapply(seq_along(icis_names), function(j) {
+      n <- icis_names[j]
       shiny::tagList(
-        o$icis_water_body,
-        if (found && isFALSE(as.logical(o$name_check))) {
-          shiny::tagList(shiny::br(), shiny::tags$small(
-            class = "text-warning",
-            shiny::icon("triangle-exclamation"),
-            " Different name. Check the outfall location."
-          ))
-        }
+        if (j > 1) shiny::br(),
+        if (nzchar(n)) n else muted("not recorded"),
+        if (length(icis_names) > 1) muted(" (", labels(gr$label[nm == n]), ")")
       )
-    } else {
-      muted("not recorded")
+    }))
+    if (any(gr$name_check %in% c(0, FALSE, "0", "FALSE"))) {
+      icis <- shiny::tagList(icis, shiny::br(),
+                             warn("Different name. Check the outfall locations."))
     }
-    label <- if (identical(o$perm_feature_type_code, "INO")) {
-      shiny::tagList(o$perm_feature_nmbr, shiny::br(), muted("internal"))
-    } else {
-      o$perm_feature_nmbr
-    }
+
     shiny::tags$tr(
-      shiny::tags$td(label), shiny::tags$td(where), shiny::tags$td(unit),
-      shiny::tags$td(water), shiny::tags$td(uses),
+      shiny::tags$td(unit), shiny::tags$td(outs), shiny::tags$td(water),
+      shiny::tags$td(use_cell),
       shiny::tags$td(if (length(sets)) paste(sets, collapse = "; ") else muted("none")),
       shiny::tags$td(icis)
     )
@@ -829,8 +883,8 @@ receiving_waters_ui <- function(s, outfalls) {
   shiny::tags$table(
     class = "table table-sm receiving-waters",
     shiny::tags$thead(shiny::tags$tr(lapply(
-      c("Outfall", "Location", "Receiving water (ATTAINS)", "Water",
-        "Designated uses", "Sets Water Type", "ICIS receiving water"),
+      c("Receiving water (ATTAINS)", "Outfalls", "Water", "Designated uses",
+        "Sets Water Type", "ICIS receiving water"),
       shiny::tags$th
     ))),
     shiny::tags$tbody(rows)

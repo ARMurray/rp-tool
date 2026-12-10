@@ -2357,16 +2357,69 @@ server <- function(input, output, session) {
     spread <- ifelse(n > 1, 0.00025, 0)
     lat <- o$lat + spread * sin(2 * pi * k / n)
     lon <- o$lon + spread * cos(2 * pi * k / n) / cos(o$lat * pi / 180)
+    internal <- o$perm_feature_type_code %in% "INO"
     addMarkers(
       m,
       lng = lon,
       lat = lat,
       layerId = paste0("outfall_", o$perm_feature_nmbr),
-      label = paste("Outfall", o$perm_feature_nmbr),
-      labelOptions = labelOptions(permanent = TRUE, direction = "right"),
+      icon = icons(
+        iconUrl = ifelse(internal, MAP_ICONS[["internal"]], MAP_ICONS[["external"]]),
+        iconWidth = MAP_ICON_PX, iconHeight = MAP_ICON_PX,
+        iconAnchorX = MAP_ICON_PX / 2, iconAnchorY = MAP_ICON_PX / 2
+      ),
+      label = format_outfall_label_short(o$perm_feature_nmbr, o$perm_feature_type_code),
+      labelOptions = labelOptions(permanent = TRUE, direction = "right",
+                                  offset = c(MAP_ICON_PX / 2, 0)),
       options = markerOptions(draggable = TRUE, title = "Drag to the discharge point"),
       group = "Outfalls"
     )
+  }
+
+  # Map points are drawn as circles. Outfalls must be draggable, which
+  # Leaflet's circle markers are not, so every point is a marker with a
+  # circle icon. A white ring keeps them visible on the imagery; the E/I
+  # labels and the legend carry the type as well as the color.
+  MAP_ICON_PX <- 16
+  MAP_COLORS <- c(facility = "#ffd23f", external = "#19c3e6", internal = "#e8298a")
+  MAP_ICONS <- vapply(MAP_COLORS, function(fill) {
+    paste0(
+      "data:image/svg+xml;charset=utf-8,",
+      utils::URLencode(sprintf(
+        paste0("<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'>",
+               "<circle cx='8' cy='8' r='6.5' fill='%s' stroke='#ffffff' ",
+               "stroke-width='2'/></svg>"),
+        fill
+      ), reserved = TRUE)
+    )
+  }, "")
+  map_legend <- function(water) {
+    item <- function(col, txt, line = FALSE) {
+      sprintf(
+        "<div><span style='display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;%s'></span>%s</div>",
+        if (line) {
+          sprintf("height:4px;vertical-align:3px;background:%s;", col)
+        } else {
+          sprintf("border-radius:50%%;border:2px solid #fff;box-shadow:0 0 0 1px #666;background:%s;", col)
+        },
+        txt
+      )
+    }
+    paste0(
+      "<div style='font-size:12px;line-height:1.6'>",
+      item(MAP_COLORS[["facility"]], "Facility"),
+      item(MAP_COLORS[["external"]], "External outfall (E)"),
+      item(MAP_COLORS[["internal"]], "Internal outfall (I)"),
+      if (water) item("#0b6fa4", "Receiving water (ATTAINS)", line = TRUE),
+      "</div>"
+    )
+  }
+
+  # Corners of the box around the points, widened by pad_m meters.
+  padded_bounds <- function(lat, lon, pad_m = 100) {
+    dlat <- pad_m / 111320
+    dlon <- pad_m / (111320 * cos(mean(lat) * pi / 180))
+    c(min(lon) - dlon, min(lat) - dlat, max(lon) + dlon, max(lat) + dlat)
   }
 
   output$map <- renderLeaflet({
@@ -2374,39 +2427,40 @@ server <- function(input, output, session) {
     f <- rv$selected_facility
     o <- isolate(rv$outfalls)
     m <- leaflet() %>%
-      addTiles(group = "OSM (default)") %>%
       addProviderTiles(providers$Esri.WorldImagery, group = "Satellite") %>%
-      addCircleMarkers(
+      addTiles(group = "Street map") %>%
+      draw_receiving_waters(o, isolate(rv$unit_shapes))
+    if (isTRUE(is.finite(f$FacLat) && is.finite(f$FacLong))) {
+      m <- addMarkers(
+        m,
         lng = f$FacLong,
         lat = f$FacLat,
-        radius = 6,
-        color = "#444444",
-        weight = 2,
-        fillColor = "#ffffff",
-        fillOpacity = 1,
+        icon = makeIcon(
+          MAP_ICONS[["facility"]], iconWidth = MAP_ICON_PX, iconHeight = MAP_ICON_PX,
+          iconAnchorX = MAP_ICON_PX / 2, iconAnchorY = MAP_ICON_PX / 2
+        ),
         label = "Facility location (ICIS)",
         group = "Facility"
-      ) %>%
-      draw_receiving_waters(o, isolate(rv$unit_shapes)) %>%
+      )
+    }
+    m <- m %>%
       addLayersControl(
-        baseGroups = c("OSM (default)", "Satellite"),
+        baseGroups = c("Satellite", "Street map"),
         overlayGroups = c("Outfalls", "Receiving water", "Facility"),
         options = layersControlOptions(collapsed = FALSE)
-      )
-    # Frame the facility and outfalls.
+      ) %>%
+      hideGroup("Street map") %>%
+      addControl(map_legend(!is.null(o) && any(!is.na(o$assessmentunitidentifier))),
+                 position = "bottomleft")
+    # Frame the facility and outfalls with 100 m to spare.
     lat <- c(f$FacLat, o$lat)
     lon <- c(f$FacLong, o$lon)
     keep <- !is.na(lat) & !is.na(lon)
     if (!any(keep)) {
       return(m)
     }
-    lat <- lat[keep]
-    lon <- lon[keep]
-    if (diff(range(lat)) < 0.004 && diff(range(lon)) < 0.004) {
-      setView(m, mean(lon), mean(lat), zoom = 14)
-    } else {
-      fitBounds(m, min(lon), min(lat), max(lon), max(lat))
-    }
+    b <- padded_bounds(lat[keep], lon[keep], 100)
+    fitBounds(m, b[1], b[2], b[3], b[4])
   })
 
   # Add more robust facility details
