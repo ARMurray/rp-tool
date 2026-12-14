@@ -46,7 +46,7 @@ suppressPackageStartupMessages({
 # hardcoding. In Task Scheduler, set them in the script environment or via
 # a .Renviron file in your home directory.
 ORACLE_USER <- Sys.getenv("ICIS_USER")
-ORACLE_PW <- Sys.getenv("ICIS_PW")
+ORACLE_PW <- Sys.getenv("ICIS_PWD")
 ORACLE_DSN <- Sys.getenv("ICIS_DSN", unset = "ICISCOPY_SID")
 ORACLE_DRIVER <- Sys.getenv(
   "ICIS_DRIVER",
