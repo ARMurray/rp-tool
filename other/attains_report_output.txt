@@ -1,4 +1,4 @@
-PS C:\Users\AMURRA02\OneDrive - Environmental Protection Agency (EPA)\Github\rp-tool-updates> Rscript other/attains_match_report.R
+PS C:\Users\AMURRA02\OneDrive - Environmental Protection Agency (EPA)\Github\rp-tool-updates> Rscript other/attains_match_report.R              
 
 == By state ==
  state outfalls matched by_icis_name watershed_unit name_differs no_icis_name
@@ -6,13 +6,13 @@ PS C:\Users\AMURRA02\OneDrive - Environmental Protection Agency (EPA)\Github\rp-
     ID      227     223          174              0           39           10
     OR      635     608          481            146           94           43
     PR      238     230          103              0          116            8
-    WA     1575    1273          799              0          283          219
+    WA     1575    1426          993              0          242          219
  at_facility unmatched bad_location
            7        99            2
           23         4            0
          431        27            0
           11         8            0
-          30       302            0
+          30       149            0
 
 == Unmatched outfalls by reason and location source ==
  state                         status location_source   n
@@ -24,7 +24,7 @@ PS C:\Users\AMURRA02\OneDrive - Environmental Protection Agency (EPA)\Github\rp-
     OR            none within 1,000 m    ICIS outfall   5
     PR            none within 1,000 m    ICIS outfall   8
     WA            none within 1,000 m   ICIS facility   6
-    WA            none within 1,000 m    ICIS outfall 296
+    WA            none within 1,000 m    ICIS outfall 143
 
 == Distance to the matched unit (m) ==
  state inside 1-25 26-100 101-250 251-500 501-1000 1001-5000
@@ -32,55 +32,55 @@ PS C:\Users\AMURRA02\OneDrive - Environmental Protection Agency (EPA)\Github\rp-
     ID      3   60     74      37      25       21         3
     OR    151  115     71      93      94       68        16
     PR    193    2     15       9       6        5         0
-    WA    375  206     79     207     132      125       149
+    WA    680  207     82     174      88      101        94
 
 == Sample of matches whose name differs from ICIS ==
  permit_id outfall location_source                               icis
  ID0020338     001    ICIS outfall      SNAKE RIVER AT RIVER MILE 373
- ID0021016     001    ICIS outfall                       CONWAY GULCH
+ OR0020290     001    ICIS outfall                      Pacific Ocean
+ OR0020460     004   ICIS facility                 GRANDE RONDE RIVER
  OR0023302     001   ICIS facility Spring Creek-Frontal Pacific Ocean
- OR0026905     032    ICIS outfall                    Columbia Slough
- OR0027278     004   ICIS facility                         Cove Creek
  OR0027847     003   ICIS facility                         Horn Creek
+ PR0000591     002    ICIS outfall                     BOCA VIEJA BAY
  PR0021237     001    ICIS outfall                     ATLANTIC OCEAN
+ PR0022781     001    ICIS outfall                    PORTUQUES RIVER
+ PR0022853     001    ICIS outfall              QUEBRADA GRANDE RIVER
+ PR0026603     001    ICIS outfall              Rio Grande de Arecibo
  PR0026841     001    ICIS outfall                       Rio Guayanes
  WA0000256     002    ICIS outfall                       Camas Slough
  WA0002232     008    ICIS outfall                        Green River
  WA0003204    A004    ICIS outfall                   Hylebos Waterway
- WA0021067     003    ICIS outfall                 POTHOLES RESERVOIR
+ WA0022357     002    ICIS outfall                           Crab Cr.
  WA0022357     001    ICIS outfall                           Crab Cr.
- WA0023302     001    ICIS outfall                       Skykomish R.
- WA0026891     028    ICIS outfall                     Columbia River
- WA0026891     020    ICIS outfall                     Columbia River
- WA0029181     028    ICIS outfall                  Duwamish Waterway
- WA0037052     001    ICIS outfall      Strait Of Juan De Fuca (East)
- WA0052426    E1N2    ICIS outfall             Sulphur Creek Wasteway
- WA0052426     0D0    ICIS outfall             Sulphur Creek Wasteway
- WA0052426    CEN5    ICIS outfall             Sulphur Creek Wasteway
- WA0052426     0G2    ICIS outfall             Sulphur Creek Wasteway
- WA0052426     FW4    ICIS outfall             Sulphur Creek Wasteway
- WA0052426     FE1    ICIS outfall             Sulphur Creek Wasteway
- WA0052426     CW5    ICIS outfall             Sulphur Creek Wasteway
+ WA0029181     009    ICIS outfall                  Duwamish Waterway
+ WA0029181     034    ICIS outfall                       Wapato Creek
+ WA0052426     IN1    ICIS outfall             Sulphur Creek Wasteway
+ WA0052426    E1N5    ICIS outfall             Sulphur Creek Wasteway
+ WA0052426    E1N0    ICIS outfall             Sulphur Creek Wasteway
+ WA0052426     E23    ICIS outfall             Sulphur Creek Wasteway
+ WA0052426     0E2    ICIS outfall             Sulphur Creek Wasteway
+ WA0052426     FE4    ICIS outfall             Sulphur Creek Wasteway
+ WA0052426     EN1    ICIS outfall             Sulphur Creek Wasteway
                                   attains type   m
  Payette River - Black Canyon Reservoir D line  20
-      Boise River - Indian Creek to mouth line  51
+                    Yachats Wayside Beach line  10
+               HUC12 Name: Gekeler Slough area   0
                            Rockaway Beach line 429
-                         Willamette River line  98
-                   Hells Canyon Reservoir area   3
                  HUC12 Name: Marion Creek area   0
+        Isla de Cabras to Punta del Morro area   0
           Punta Morrillos to Punta Manatí area   0
+                            RIO PORTUGUES area   0
+                             RIO SANTIAGO area   0
+                           LAKE DOS BOCAS area   0
                              RIO TALLABOA area   0
                            COLUMBIA RIVER area  26
                         DUWAMISH WATERWAY area  34
                  COMMENCEMENT BAY (INNER) area 377
-                            W645 WASTEWAY line  40
                                 OWL CREEK area   0
-                             SULTAN RIVER line  38
-                             FOSTER CREEK line 409
-                             FOSTER CREEK line 243
-                              ELLIOTT BAY area   8
-  ADMIRALTY INLET AND PUGET SOUND (NORTH) area   0
-                         JOINT DRAIN 33.4 line 192
+                                OWL CREEK area   0
+  LAKE UNION / LAKE WASHINGTON SHIP CANAL area   0
+                        DUWAMISH WATERWAY area   0
+                         JOINT DRAIN 33.4 line 223
                          JOINT DRAIN 33.4 line 192
                          JOINT DRAIN 33.4 line 192
                          JOINT DRAIN 33.4 line 192
@@ -91,56 +91,56 @@ PS C:\Users\AMURRA02\OneDrive - Environmental Protection Agency (EPA)\Github\rp-
 == Sample of unmatched outfalls ==
  permit_id outfall location_source      lat       lon
  AK0023213     003    ICIS outfall 58.29996 -134.4066
+ AK0029441     001    ICIS outfall 57.78424 -152.4249
  AK0029441     003    ICIS outfall 57.78508 -152.4246
+ AK0031429     002    ICIS outfall 57.73917 -152.4936
  AK0046876     001    ICIS outfall 55.11573 -131.5494
+ AK0049514     001    ICIS outfall 58.30000 -134.3330
+ AK0049786     001    ICIS outfall 53.86070 -166.5590
+ AK0050571     001    ICIS outfall 58.86780 -135.1150
  AK0050571     002    ICIS outfall 58.83280 -134.9660
+ AK0053690     002    ICIS outfall 60.93672 -151.1563
+ AK0055891     002    ICIS outfall 61.08410 -146.2510
  ID0028304     001    ICIS outfall 43.68139 -116.8161
+ OR0000710     013   ICIS facility 45.27628 -122.2038
  OR0000710     003   ICIS facility 45.27628 -122.2038
+ OR0028789     001   ICIS facility 43.54689 -123.2886
  OR0054917     003    ICIS outfall 44.86100 -121.2453
- WA0020559     WK5    ICIS outfall 48.05560 -119.8951
- WA0022659     001    ICIS outfall 46.55958 -122.2901
- WA0023175     001    ICIS outfall 46.57397 -117.1361
- WA0024023     IN2    ICIS outfall 46.58104 -120.4701
- WA0025721     003   ICIS facility 47.93129 -118.0668
- WA0026786     014    ICIS outfall 46.58306 -118.0278
- WA0026794     005    ICIS outfall 46.65806 -117.4311
- WA0026816     007    ICIS outfall 46.24778 -118.8800
- WA0030589     001    ICIS outfall 48.53318 -122.9209
+ WA0021253    LAG2    ICIS outfall 46.98101 -120.4268
+ WA0022918     003    ICIS outfall 47.23278 -122.4600
+ WA0025666     002   ICIS facility 48.72022 -122.6553
+ WA0026743     003    ICIS outfall 46.36778 -120.3358
+ WA0030830     0FG    ICIS outfall 47.32698 -121.9913
  WA0038695     001    ICIS outfall 46.38176 -123.0507
- WA0040215    LPLF    ICIS outfall 46.73957 -122.8184
- WA0052434     PHH    ICIS outfall 48.94583 -118.9850
+ WA0045306     002    ICIS outfall 47.67383 -117.8860
+ WA0052434    003E    ICIS outfall 48.95178 -118.9798
  WA0052434     DUR    ICIS outfall 48.94583 -118.9850
- WA0991032    RI01    ICIS outfall 47.34592 -120.0920
- WA0991032    RI13    ICIS outfall 47.34391 -120.0922
- WA0991033    RR16    ICIS outfall 47.53170 -120.2976
- WA0991033    RR17    ICIS outfall 47.53185 -120.2975
- WA0991037     MP1    ICIS outfall 47.43147 -122.4611
-                           icis              status
-              Gastineau Channel none within 1,000 m
-              St. Paul Harbor.. none within 1,000 m
- UNNAMED NATURAL DRAINAGE CANAL none within 1,000 m
-                           <NA> none within 1,000 m
-                 WEST END DRAIN none within 1,000 m
-                           <NA> none within 1,000 m
-             WARM SPRINGS CREEK none within 1,000 m
-                    Columbia R. none within 1,000 m
-                   Tilton River none within 1,000 m
-               Union Flat Creek none within 1,000 m
-                   Yakima River none within 1,000 m
-                     BLUE CREEK none within 1,000 m
-                    Snake River none within 1,000 m
-                    Snake River none within 1,000 m
-                    Snake River none within 1,000 m
-                           <NA> none within 1,000 m
-                   Becker Creek none within 1,000 m
-                 Hanaford Creek none within 1,000 m
-                Nicholson Creek none within 1,000 m
-                Nicholson Creek none within 1,000 m
-                 Columbia River none within 1,000 m
-                 Columbia River none within 1,000 m
-                 Columbia River none within 1,000 m
-                 Columbia River none within 1,000 m
-                  Vashon Island none within 1,000 m
+                                icis              status
+                   Gastineau Channel none within 1,000 m
+                   Saint Paul Harbor none within 1,000 m
+                   St. Paul Harbor.. none within 1,000 m
+                      St Paul Harbor none within 1,000 m
+      UNNAMED NATURAL DRAINAGE CANAL none within 1,000 m
+                          Gold Creek none within 1,000 m
+                                <NA> none within 1,000 m
+                                <NA> none within 1,000 m
+                                <NA> none within 1,000 m
+                          Cook Inlet none within 1,000 m
+                   Abercrombie Creek none within 1,000 m
+                      WEST END DRAIN none within 1,000 m
+                                <NA> none within 1,000 m
+                                <NA> none within 1,000 m
+                      Yoncalla Creek none within 1,000 m
+                  WARM SPRINGS CREEK none within 1,000 m
+                           Yakima R. none within 1,000 m
+                                <NA> none within 1,000 m
+                        HALE PASSAGE none within 1,000 m
+ WAPATO RRIGATION PROJECT DRAIN NO.  none within 1,000 m
+                    Ravensdale Creek none within 1,000 m
+                        Becker Creek none within 1,000 m
+                        Audubon Lake none within 1,000 m
+                     Nicholson Creek none within 1,000 m
+                     Nicholson Creek none within 1,000 m
 
-996 outfalls to review written to data/attains_match_review.csv
-Total: 2854 outfalls, 2414 (85%) matched, 440 (15%) unmatched, 556 (23%) name differs
+802 outfalls to review written to data/attains_match_review.csv
+Total: 2854 outfalls, 2567 (90%) matched, 287 (10%) unmatched, 515 (20%) name differs
