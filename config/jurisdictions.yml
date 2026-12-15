@@ -59,9 +59,12 @@ regions:
     # Criteria groups come from other/build_state_crosswalks.py. Aquatic
     # life acute and chronic criteria are both applied; the acute/chronic
     # split shows next to the water class in the results.
+    # `color`: how a receiving water that sets this Water Type is drawn on
+    # the permit map (optional; colorblind-safe defaults otherwise).
     water_types:
       - label: Fresh water, drinking water source
         value: fresh_dw
+        color: "#009E73"
         classes:
           - "Aquatic life, freshwater"
           - "Aquatic life"
@@ -71,6 +74,7 @@ regions:
           - "All waters"
       - label: Fresh water, not a drinking water source
         value: fresh
+        color: "#E69F00"
         classes:
           - "Aquatic life, freshwater"
           - "Aquatic life"
@@ -79,6 +83,7 @@ regions:
           - "All waters"
       - label: Marine or estuarine
         value: marine
+        color: "#0072B2"
         classes:
           - "Aquatic life, marine"
           - "Aquatic life"
@@ -147,15 +152,19 @@ jurisdictions:
     water_types:
       - label: Class SB
         value: class SB waters
+        color: "#0072B2"
         classes: [class SB waters]
       - label: Class SD
         value: SD
+        color: "#009E73"
         classes: [class SD waters, class SD waters- drinking water]
       - label: Class SG
         value: SG
+        color: "#E69F00"
         classes: [class SG waters, class SG waters- drinking water]
       - label: Surface Waters
         value: surface waters
+        color: "#D55E00"
         classes: [surface waters]
     default_water_type: class SB waters
 
@@ -223,12 +232,14 @@ jurisdictions:
     water_types:
       - label: Fresh water, drinking water source
         value: fresh_dw
+        color: "#009E73"
         classes:
           - "Aquatic life, freshwater"
           - "Human health, water + organism"
           - "All waters"
       - label: Fresh water, not a drinking water source
         value: fresh
+        color: "#E69F00"
         classes:
           - "Aquatic life, freshwater"
           - "Human health, organism only"

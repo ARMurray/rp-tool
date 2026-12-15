@@ -104,6 +104,8 @@
 /* Permit search page: receiving water of each outfall */
 .receiving-waters-panel { margin-top: 14px; }
 .receiving-waters-panel h5 { margin-bottom: 4px; }
+.receiving-waters .rw-swatch { display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: 3px; border-radius: 2px; }
+.receiving-waters-panel .rw-location-actions { display: flex; gap: 8px; margin: -4px 0 8px; }
 .receiving-waters { font-size: 12.5px; margin-bottom: 0; }
 .receiving-waters th { font-weight: 600; white-space: nowrap; }
 .receiving-waters td { vertical-align: top; }

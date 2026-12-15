@@ -1418,18 +1418,25 @@ server <- function(input, output, session) {
         "in the wrong place, drag its marker to the discharge point and it ",
         "is matched again. ",
         if (is.null(LOCATION_DB)) {
-          "Moves are kept for this session only. "
+          "Moves are kept for this session only."
         } else {
-          "You can save the new location so everyone sees it. "
-        },
-        if (!is.null(o) && any(o$moved)) {
-          actionLink("reset_outfalls", "Undo unsaved moves")
-        },
-        if (!is.null(LOCATION_DB) && !is.null(o) && any(!is.na(o$edit_on))) {
-          tagList(" ", actionLink("restore_icis_locations", "Restore ICIS locations"))
+          "You can save the new location so everyone sees it."
         }
       ),
-      receiving_waters_ui(jur_s(), o)
+      if (!is.null(o) && (any(o$moved) || (!is.null(LOCATION_DB) && any(!is.na(o$edit_on))))) {
+        div(
+          class = "rw-location-actions",
+          if (any(o$moved)) {
+            actionButton("reset_outfalls", "Undo unsaved moves", icon = icon("rotate-left"),
+                         class = "btn-outline-secondary btn-sm")
+          },
+          if (!is.null(LOCATION_DB) && any(!is.na(o$edit_on))) {
+            actionButton("restore_icis_locations", "Restore ICIS locations",
+                         icon = icon("location-dot"), class = "btn-outline-secondary btn-sm")
+          }
+        )
+      },
+      receiving_waters_ui(jur_s(), o, restore = !is.null(LOCATION_DB))
     )
   })
 
@@ -1543,7 +1550,9 @@ server <- function(input, output, session) {
     showNotification(sprintf("Outfall %s's location saved.", pm$nmbr), type = "message")
   })
 
-  observeEvent(input$restore_icis_locations, {
+  # The restore dialog; `selected`: outfall numbers ticked to start with
+  # (all edited outfalls by default).
+  show_restore_modal <- function(selected = NULL) {
     o <- rv$outfalls
     ed <- which(!is.na(o$edit_on))
     req(length(ed))
@@ -1554,13 +1563,21 @@ server <- function(input, output, session) {
     showModal(modalDialog(
       title = "Put outfalls back at their ICIS locations?",
       p("This is saved for everyone who opens this permit. The edits stay in the history."),
-      checkboxGroupInput("restore_nmbrs", "Outfalls", choices = choices, selected = choices),
+      checkboxGroupInput("restore_nmbrs", "Outfalls", choices = choices,
+                         selected = selected %||% unname(choices)),
       textAreaInput("restore_note", "Why (optional)", width = "100%", rows = 2),
       footer = tagList(
         modalButton("Cancel"),
         actionButton("confirm_restore_icis", "Restore for everyone", class = "btn-primary")
       )
     ))
+  }
+  observeEvent(input$restore_icis_locations, show_restore_modal())
+  # The link on one outfall's "edited by" note in the table.
+  observeEvent(input$restore_icis_one, {
+    nm <- input$restore_icis_one
+    req(nm %in% rv$outfalls$perm_feature_nmbr)
+    show_restore_modal(nm)
   })
 
   observeEvent(input$confirm_restore_icis, {
@@ -1624,7 +1641,9 @@ server <- function(input, output, session) {
     leafletProxy("map") %>%
       clearGroup("Outfalls") %>%
       clearGroup("Receiving water") %>%
-      draw_receiving_waters(rv$outfalls, rv$unit_shapes)
+      draw_receiving_waters(rv$outfalls, rv$unit_shapes) %>%
+      removeControl("map_legend") %>%
+      add_map_legend(rv$outfalls)
   })
 
   # Active crosswalk filtered by selected NPDES forms
@@ -2521,25 +2540,37 @@ server <- function(input, output, session) {
     if (is.null(o) || !nrow(o)) {
       return(m)
     }
-    unit_col <- "#0b6fa4"
+    # Each unit in the color of the Water Type its designated uses set
+    # (gray: none). A white casing keeps the lines visible on the imagery.
+    s <- jur_s()
+    casing <- "#ffffff"
     for (id in unique(stats::na.omit(o$assessmentunitidentifier))) {
+      w <- o[which(o$assessmentunitidentifier == id)[1], , drop = FALSE]
+      unit_col <- unit_color(s, w)
+      wt <- water_type_labels(s, suggest_water_types(s, w))
       for (sh in shapes[[id]]) {
-        lab <- sprintf("%s (%s)", sh$name, sh$id)
+        lab <- sprintf("%s (%s)%s", sh$name, sh$id,
+                       if (length(wt)) paste0(": ", paste(wt, collapse = "; ")) else "")
         lng <- unlist(lapply(sh$parts, function(p) c(p[, 1], NA)))
         lat <- unlist(lapply(sh$parts, function(p) c(p[, 2], NA)))
         m <- switch(
           sh$type,
-          line = addPolylines(m, lng = lng, lat = lat, color = unit_col,
-                              weight = 5, opacity = 0.8, label = lab,
-                              group = "Receiving water"),
-          area = addPolygons(m, lng = lng, lat = lat, color = unit_col,
-                             weight = 2, fillOpacity = 0.15, label = lab,
-                             group = "Receiving water"),
+          line = m %>%
+            addPolylines(lng = lng, lat = lat, color = casing, weight = 8,
+                         opacity = 0.7, group = "Receiving water") %>%
+            addPolylines(lng = lng, lat = lat, color = unit_col, weight = 5,
+                         opacity = 1, label = lab, group = "Receiving water"),
+          area = m %>%
+            addPolygons(lng = lng, lat = lat, color = casing, weight = 5,
+                        opacity = 0.7, fill = FALSE, group = "Receiving water") %>%
+            addPolygons(lng = lng, lat = lat, color = unit_col, weight = 3,
+                        opacity = 1, fillColor = unit_col, fillOpacity = 0.25,
+                        label = lab, group = "Receiving water"),
           watershed = addPolygons(m, lng = lng, lat = lat, color = unit_col,
-                                  weight = 2, dashArray = "6 4", fill = FALSE,
+                                  weight = 3, dashArray = "6 4", fill = FALSE,
                                   label = lab, group = "Receiving water"),
           addCircleMarkers(m, lng = lng[1], lat = lat[1], radius = 9,
-                           color = unit_col, weight = 3, fillOpacity = 0.2,
+                           color = unit_col, weight = 3, fillOpacity = 0.3,
                            label = lab, group = "Receiving water")
         )
       }
@@ -2591,7 +2622,20 @@ server <- function(input, output, session) {
       ), reserved = TRUE)
     )
   }, "")
-  map_legend <- function(water) {
+  # Legend: the points, then one line per Water Type the matched units set
+  # (in the jurisdiction's order), plus gray for units that set none.
+  map_legend <- function(o) {
+    s <- jur_s()
+    has <- if (is.null(o)) FALSE else !is.na(o$assessmentunitidentifier)
+    units <- if (any(has)) o[has & !duplicated(o$assessmentunitidentifier), , drop = FALSE]
+    vals <- if (!is.null(units)) {
+      unlist(lapply(seq_len(nrow(units)), function(i) {
+        v <- suggest_water_types(s, units[i, , drop = FALSE])
+        if (length(v)) v[1] else NA_character_
+      }))
+    }
+    cols <- water_type_colors(s)
+    shown <- intersect(names(cols), vals)
     item <- function(col, txt, line = FALSE) {
       sprintf(
         "<div><span style='display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;%s'></span>%s</div>",
@@ -2603,14 +2647,29 @@ server <- function(input, output, session) {
         txt
       )
     }
+    # Two columns (points, receiving waters) so it stays short on the map.
     paste0(
-      "<div style='font-size:12px;line-height:1.6'>",
+      "<div style='font-size:12px;line-height:1.5;display:flex;gap:14px'>",
+      "<div>",
       item(MAP_COLORS[["facility"]], "Facility"),
       item(MAP_COLORS[["external"]], "External outfall (E)"),
       item(MAP_COLORS[["internal"]], "Internal outfall (I)"),
-      if (water) item("#0b6fa4", "Receiving water (ATTAINS)", line = TRUE),
+      "</div>",
+      if (!is.null(units)) {
+        paste0(
+          "<div><div style='font-weight:600'>Receiving water sets</div>",
+          paste(vapply(shown, function(v) {
+            item(cols[[v]], htmltools::htmlEscape(water_type_labels(s, v)), line = TRUE)
+          }, ""), collapse = ""),
+          if (anyNA(vals)) item(NO_WATER_TYPE_COLOR, "No Water Type", line = TRUE),
+          "</div>"
+        )
+      },
       "</div>"
     )
+  }
+  add_map_legend <- function(m, o) {
+    addControl(m, map_legend(o), position = "bottomleft", layerId = "map_legend")
   }
 
   # Corners of the box around the points, widened by pad_m meters.
@@ -2648,8 +2707,7 @@ server <- function(input, output, session) {
         options = layersControlOptions(collapsed = FALSE)
       ) %>%
       hideGroup("Street map") %>%
-      addControl(map_legend(!is.null(o) && any(!is.na(o$assessmentunitidentifier))),
-                 position = "bottomleft")
+      add_map_legend(o)
     # Frame the facility and outfalls with 100 m to spare.
     lat <- c(f$FacLat, o$lat)
     lon <- c(f$FacLong, o$lon)

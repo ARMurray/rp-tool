@@ -924,6 +924,35 @@ outfall_water_types <- function(s, outfalls) {
   valid[valid %in% vals]
 }
 
+# Map colors for a jurisdiction's Water Types: each water type's `color` in
+# config/jurisdictions.yml, else the next color of this colorblind-safe
+# (Okabe-Ito) set in the order the water types are listed. A unit that sets
+# no Water Type is gray.
+WATER_TYPE_PALETTE <- c("#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9")
+NO_WATER_TYPE_COLOR <- "#9E9E9E"
+water_type_colors <- function(s) {
+  wt <- s$water_types
+  if (!length(wt)) return(character(0))
+  stats::setNames(
+    vapply(seq_along(wt), function(i) {
+      wt[[i]][["color"]] %||% WATER_TYPE_PALETTE[(i - 1) %% length(WATER_TYPE_PALETTE) + 1]
+    }, ""),
+    vapply(wt, `[[`, "", "value")
+  )
+}
+# The color of one matched unit (a row of outfalls): its first Water Type's.
+unit_color <- function(s, w) {
+  v <- suggest_water_types(s, w)
+  cols <- water_type_colors(s)
+  if (length(v) && v[1] %in% names(cols)) cols[[v[1]]] else NO_WATER_TYPE_COLOR
+}
+color_swatch <- function(col) {
+  shiny::tags$span(
+    class = "rw-swatch",
+    style = sprintf("background:%s", col)
+  )
+}
+
 water_type_labels <- function(s, values) {
   lab <- stats::setNames(
     vapply(s$water_types, `[[`, "", "label"),
@@ -941,7 +970,9 @@ USE_GROUP_LABELS <- c(
 # Table of a permit's receiving waters for the permit search page: one row
 # per receiving water (assessment unit), listing the outfalls that
 # discharge to it. Outfalls with no unit are grouped by the reason.
-receiving_waters_ui <- function(s, outfalls) {
+# restore: show a "restore ICIS location" link on outfalls with a saved edit
+# (the app's restore_icis_one input).
+receiving_waters_ui <- function(s, outfalls, restore = FALSE) {
   if (is.null(outfalls) || !nrow(outfalls)) {
     return(shiny::p(class = "text-muted",
                     "No outfalls for this permit in the ICIS data."))
@@ -989,7 +1020,17 @@ receiving_waters_ui <- function(s, outfalls) {
         shiny::tagList(shiny::br(), shiny::tags$small(
           class = "text-primary",
           sprintf("%s location edited by %s on %s%s", gr$label[k], gr$edit_by[k], gr$edit_on[k],
-                  if (!is.na(note) && nzchar(note)) paste0(": ", note) else "")
+                  if (!is.na(note) && nzchar(note)) paste0(": ", note) else ""),
+          if (restore) {
+            shiny::tagList(" (", shiny::tags$a(
+              href = "#", class = "rw-restore",
+              onclick = sprintf(
+                "Shiny.setInputValue('restore_icis_one', '%s', {priority: 'event'}); return false;",
+                gsub("[^A-Za-z0-9_-]", "", gr$perm_feature_nmbr[k])
+              ),
+              "restore ICIS location", .noWS = "outside"
+            ), ")")
+          }
         ))
       }),
       if (length(moved)) {
@@ -1054,7 +1095,9 @@ receiving_waters_ui <- function(s, outfalls) {
       }
     )
 
-    sets <- water_type_labels(s, suggest_water_types(s, u))
+    sets_v <- suggest_water_types(s, u)
+    sets <- water_type_labels(s, sets_v)
+    set_cols <- water_type_colors(s)
 
     # ICIS names: one line per distinct name, with its outfalls when the
     # outfalls disagree.
@@ -1076,7 +1119,15 @@ receiving_waters_ui <- function(s, outfalls) {
     shiny::tags$tr(
       shiny::tags$td(unit), shiny::tags$td(outs), shiny::tags$td(water),
       shiny::tags$td(use_cell),
-      shiny::tags$td(if (length(sets)) paste(sets, collapse = "; ") else muted("none")),
+      shiny::tags$td(if (length(sets)) {
+        # The swatch is the unit's color on the map.
+        lapply(seq_along(sets), function(j) shiny::tagList(
+          if (j > 1) shiny::br(),
+          color_swatch(set_cols[[sets_v[j]]] %||% NO_WATER_TYPE_COLOR), sets[j]
+        ))
+      } else {
+        shiny::tagList(color_swatch(NO_WATER_TYPE_COLOR), muted("none"))
+      }),
       shiny::tags$td(icis)
     )
   })
