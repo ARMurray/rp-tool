@@ -13,8 +13,8 @@
 #   Locally, the sewershed_plus .Renviron names:
 #     posit_swr_host, posit_swr_port, posit_swr_dbname, posit_swr_user,
 #     posit_swr_password
-#   Optional schema (DBSCHEMA or posit_swr_schema); without it the table is
-#   found through the login's search_path, as the sewershed map does.
+#   Optional schema (DBSCHEMA or posit_swr_schema); without it the app finds
+#   the schema that holds the table.
 # With none of these set, outfall moves are kept for the session only.
 
 LOCATION_TABLE <- "outfall_locations"
@@ -51,12 +51,28 @@ location_db_connect <- function(cfg) {
   )
 }
 
+# The table's full name. Without a schema setting, the schema is looked up:
+# on the live database the table is in "submissions", which an
+# administrator's login may not have on its search_path.
 location_table_sql <- function(con, cfg) {
-  if (nzchar(cfg$schema %||% "")) {
-    as.character(DBI::dbQuoteIdentifier(con, DBI::Id(schema = cfg$schema, table = LOCATION_TABLE)))
-  } else {
-    LOCATION_TABLE
+  schema <- cfg$schema %||% ""
+  if (!nzchar(schema)) {
+    found <- DBI::dbGetQuery(con, "
+      SELECT n.nspname AS schema
+      FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE c.relname = $1 AND c.relkind IN ('r', 'p')
+      ORDER BY (n.nspname = ANY (current_schemas(false))) DESC, n.nspname",
+      params = list(LOCATION_TABLE)
+    )$schema
+    if (!length(found)) {
+      stop(sprintf(
+        "there is no %s table in the database %s yet (run db/run_sql.R in sewershed_plus)",
+        LOCATION_TABLE, cfg$dbname
+      ), call. = FALSE)
+    }
+    schema <- found[1]
   }
+  as.character(DBI::dbQuoteIdentifier(con, DBI::Id(schema = schema, table = LOCATION_TABLE)))
 }
 
 # Latest edit per outfall of one permit: perm_feature_nmbr, new_x, new_y
@@ -65,10 +81,11 @@ location_table_sql <- function(con, cfg) {
 load_location_edits <- function(cfg, permit_id) {
   con <- location_db_connect(cfg)
   on.exit(DBI::dbDisconnect(con))
+  tbl <- location_table_sql(con, cfg)
   DBI::dbGetQuery(con, paste0(
     "SELECT DISTINCT ON (perm_feature_nmbr)
             id, perm_feature_nmbr, new_x, new_y, contributor, note, submitdatetime
-     FROM ", location_table_sql(con, cfg), "
+     FROM ", tbl, "
      WHERE npdes_id = $1
      ORDER BY perm_feature_nmbr, submitdatetime DESC, id DESC"
   ), params = list(permit_id))
@@ -85,8 +102,9 @@ save_location_edit <- function(cfg, permit_id, perm_feature_nmbr, old_lat, old_l
   }
   con <- location_db_connect(cfg)
   on.exit(DBI::dbDisconnect(con))
+  tbl <- location_table_sql(con, cfg)
   DBI::dbGetQuery(con, paste0(
-    "INSERT INTO ", location_table_sql(con, cfg), "
+    "INSERT INTO ", tbl, "
        (npdes_id, perm_feature_nmbr, old_x, old_y, old_source, new_x, new_y,
         source_app, contributor, note)
      VALUES ($1, $2, $3, $4, $5, $6, $7, 'rp-tool', $8, $9)
