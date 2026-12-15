@@ -1300,8 +1300,7 @@ server <- function(input, output, session) {
   # The state's assessment units (water type, use class, uses) stored by
   # update_attains.R, read once per state per session.
   units_cache <- new.env()
-  permit_units <- function() {
-    st <- permit_state()
+  state_units <- function(st) {
     if (is.null(units_cache[[st]])) {
       units_cache[[st]] <- tryCatch(
         load_attains_units(SQLITE_PATH, st),
@@ -1310,9 +1309,71 @@ server <- function(input, output, session) {
     }
     units_cache[[st]]
   }
+  permit_units <- function() state_units(permit_state())
+
+  # ── Nearby waters ──────────────────────────────────────────────────────────
+  # Every assessment unit in view (not just the matched ones), in its Water
+  # Type's color, so a writer moving an outfall can see the waters around
+  # it. Loaded for the visible area plus a margin when the view is at most
+  # NEARBY_MAX_M across, and kept for the permit.
+  NEARBY_MAX_M <- 15000
+  empty_nearby <- function() list(box = NULL, shapes = list(), info = NULL)
+  nearby <- reactiveVal(empty_nearby())
+  nearby_failed <- reactiveVal(FALSE)
+  map_bounds <- debounce(reactive(input$map_bounds), 700)
+
+  observeEvent(map_bounds(), {
+    b <- map_bounds()
+    req(b, rv$outfalls_permit)
+    span_m <- max(
+      (b$east - b$west) * 111320 * cos(mean(c(b$north, b$south)) * pi / 180),
+      (b$north - b$south) * 110574
+    )
+    proxy <- leafletProxy("map") %>% removeControl("nearby_note")
+    if (span_m > NEARBY_MAX_M) {
+      addControl(proxy, "<small>Zoom in to see nearby waters</small>",
+                 position = "bottomright", layerId = "nearby_note")
+      return()
+    }
+    nb <- nearby()
+    if (!is.null(nb$box) && b$west >= nb$box[1] && b$south >= nb$box[2] &&
+        b$east <= nb$box[3] && b$north <= nb$box[4]) {
+      return()
+    }
+    dx <- (b$east - b$west) / 2
+    dy <- (b$north - b$south) / 2
+    box <- c(b$west - dx, b$south - dy, b$east + dx, b$north + dy)
+    res <- tryCatch(
+      attains_units_in_box(box, permit_units()),
+      error = function(e) {
+        if (!isTRUE(nearby_failed())) {
+          showNotification(paste("Nearby waters could not be loaded:", conditionMessage(e)),
+                           type = "warning")
+          nearby_failed(TRUE)
+        }
+        NULL
+      }
+    )
+    req(res)
+    have <- vapply(nb$shapes, `[[`, "", "id")
+    new_shapes <- Filter(function(sh) !sh$id %in% have, res$shapes)
+    sts <- unique(c(permit_state(), stats::na.omit(res$info$state)))
+    units <- do.call(rbind, lapply(sts, function(st) {
+      u <- state_units(st)
+      if (nrow(u)) u[, c("assessmentunitidentifier", "water", "uses", "use_class", "use_groups")]
+    }))
+    info <- unit_rule_rows(res$info, units)
+    nb$info <- rbind(nb$info, info[!info$assessmentunitidentifier %in% nb$info$assessmentunitidentifier, ,
+                                   drop = FALSE])
+    nb$shapes <- c(nb$shapes, new_shapes)
+    nb$box <- box
+    nearby(nb)
+    proxy %>% clearGroup("Nearby waters") %>% draw_nearby_waters(nb, rv$outfalls)
+  })
 
   load_receiving_waters <- function(permit_id) {
     rv$outfalls_permit <- permit_id
+    nearby(empty_nearby())
     o <- tryCatch(
       apply_location_edits(load_permit_outfalls(SQLITE_PATH, permit_id), NULL),
       error = function(e) NULL
@@ -1642,8 +1703,8 @@ server <- function(input, output, session) {
       clearGroup("Outfalls") %>%
       clearGroup("Receiving water") %>%
       draw_receiving_waters(rv$outfalls, rv$unit_shapes) %>%
-      removeControl("map_legend") %>%
-      add_map_legend(rv$outfalls)
+      clearGroup("Nearby waters") %>%
+      draw_nearby_waters(nearby(), rv$outfalls)
   })
 
   # Active crosswalk filtered by selected NPDES forms
@@ -2605,6 +2666,47 @@ server <- function(input, output, session) {
     )
   }
 
+  # Nearby waters (see the observer on the map bounds): every unit in view
+  # except the matched ones, thinner and lighter than those, in a pane under
+  # them. Watershed units (Oregon's HUC12 units, which cover everything)
+  # are outlines only.
+  draw_nearby_waters <- function(m, nb, o) {
+    if (!length(nb$shapes) || is.null(nb$info)) return(m)
+    s <- jur_s()
+    matched <- if (is.null(o)) character(0) else stats::na.omit(o$assessmentunitidentifier)
+    pane <- pathOptions(pane = "nearby_waters")
+    for (sh in nb$shapes) {
+      if (sh$id %in% matched) next
+      w <- nb$info[match(sh$id, nb$info$assessmentunitidentifier), , drop = FALSE]
+      if (is.na(w$assessmentunitidentifier)) next
+      col <- unit_color(s, w)
+      wt <- water_type_labels(s, suggest_water_types(s, w))
+      lab <- sprintf("%s (%s): %s", sh$name, sh$id,
+                     if (length(wt)) paste(wt, collapse = "; ") else "no Water Type")
+      lng <- unlist(lapply(sh$parts, function(p) c(p[, 1], NA)))
+      lat <- unlist(lapply(sh$parts, function(p) c(p[, 2], NA)))
+      m <- switch(
+        sh$type,
+        line = addPolylines(m, lng = lng, lat = lat, color = col, weight = 3,
+                            opacity = 0.75, label = lab, options = pane,
+                            group = "Nearby waters"),
+        area = if (is_watershed_unit(w)) {
+          addPolygons(m, lng = lng, lat = lat, color = col, weight = 1.5,
+                      opacity = 0.6, dashArray = "4 4", fill = FALSE, label = lab,
+                      options = pane, group = "Nearby waters")
+        } else {
+          addPolygons(m, lng = lng, lat = lat, color = col, weight = 1.5,
+                      opacity = 0.75, fillColor = col, fillOpacity = 0.12,
+                      label = lab, options = pane, group = "Nearby waters")
+        },
+        addCircleMarkers(m, lng = lng[1], lat = lat[1], radius = 6, color = col,
+                         weight = 2, fillOpacity = 0.3, label = lab, options = pane,
+                         group = "Nearby waters")
+      )
+    }
+    m
+  }
+
   # Map points are drawn as circles. Outfalls must be draggable, which
   # Leaflet's circle markers are not, so every point is a marker with a
   # circle icon. A white ring keeps them visible on the imagery; the E/I
@@ -2622,20 +2724,13 @@ server <- function(input, output, session) {
       ), reserved = TRUE)
     )
   }, "")
-  # Legend: the points, then one line per Water Type the matched units set
-  # (in the jurisdiction's order), plus gray for units that set none.
-  map_legend <- function(o) {
+  # Legend: the points, then the Water Types the jurisdiction's ATTAINS
+  # rules can set (the colors of the matched and nearby waters), plus gray
+  # for units that set none.
+  map_legend <- function() {
     s <- jur_s()
-    has <- if (is.null(o)) FALSE else !is.na(o$assessmentunitidentifier)
-    units <- if (any(has)) o[has & !duplicated(o$assessmentunitidentifier), , drop = FALSE]
-    vals <- if (!is.null(units)) {
-      unlist(lapply(seq_len(nrow(units)), function(i) {
-        v <- suggest_water_types(s, units[i, , drop = FALSE])
-        if (length(v)) v[1] else NA_character_
-      }))
-    }
     cols <- water_type_colors(s)
-    shown <- intersect(names(cols), vals)
+    shown <- rule_water_types(s)
     item <- function(col, txt, line = FALSE) {
       sprintf(
         "<div><span style='display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;%s'></span>%s</div>",
@@ -2655,21 +2750,19 @@ server <- function(input, output, session) {
       item(MAP_COLORS[["external"]], "External outfall (E)"),
       item(MAP_COLORS[["internal"]], "Internal outfall (I)"),
       "</div>",
-      if (!is.null(units)) {
+      if (length(shown)) {
         paste0(
-          "<div><div style='font-weight:600'>Receiving water sets</div>",
+          "<div><div style='font-weight:600'>Water sets Water Type</div>",
           paste(vapply(shown, function(v) {
             item(cols[[v]], htmltools::htmlEscape(water_type_labels(s, v)), line = TRUE)
           }, ""), collapse = ""),
-          if (anyNA(vals)) item(NO_WATER_TYPE_COLOR, "No Water Type", line = TRUE),
+          item(NO_WATER_TYPE_COLOR, "None", line = TRUE),
+          "<div style='color:#555'>Thick: matched; thin: nearby</div>",
           "</div>"
         )
       },
       "</div>"
     )
-  }
-  add_map_legend <- function(m, o) {
-    addControl(m, map_legend(o), position = "bottomleft", layerId = "map_legend")
   }
 
   # Corners of the box around the points, widened by pad_m meters.
@@ -2686,6 +2779,8 @@ server <- function(input, output, session) {
     m <- leaflet() %>%
       addProviderTiles(providers$Esri.WorldImagery, group = "Satellite") %>%
       addTiles(group = "Street map") %>%
+      # Nearby waters go under the matched units (overlayPane is 400).
+      addMapPane("nearby_waters", zIndex = 380) %>%
       draw_receiving_waters(o, isolate(rv$unit_shapes))
     if (isTRUE(is.finite(f$FacLat) && is.finite(f$FacLong))) {
       m <- addMarkers(
@@ -2703,11 +2798,11 @@ server <- function(input, output, session) {
     m <- m %>%
       addLayersControl(
         baseGroups = c("Satellite", "Street map"),
-        overlayGroups = c("Outfalls", "Receiving water", "Facility"),
+        overlayGroups = c("Outfalls", "Receiving water", "Nearby waters", "Facility"),
         options = layersControlOptions(collapsed = FALSE)
       ) %>%
       hideGroup("Street map") %>%
-      add_map_legend(o)
+      addControl(map_legend(), position = "bottomleft")
     # Frame the facility and outfalls with 100 m to spare.
     lat <- c(f$FacLat, o$lat)
     lon <- c(f$FacLong, o$lon)

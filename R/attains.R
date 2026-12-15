@@ -833,6 +833,111 @@ attains_unit_shapes <- function(ids) {
     tryCatch(huc_unit_shapes(rest), error = function(e) list()))
 }
 
+# ── Nearby waters (every unit in a map area) ─────────────────────────────────
+# All assessment units in a lon/lat box (west, south, east, north), with
+# geometry simplified to the box's scale, for the map's Nearby waters layer.
+# grid_units: attains_units rows; Washington grid units without geometry of
+# their own are added from their IDs. Returns list(shapes, info): shapes in
+# attains_unit_shapes()'s form; info one row per unit (id, name, state and
+# the map service's use groups) for unit_rule_rows().
+attains_units_in_box <- function(box, grid_units = NULL) {
+  tol <- (box[3] - box[1]) / 1500
+  shapes <- list()
+  info <- list()
+  for (layer in names(ATTAINS_LAYERS)) {
+    res <- gis_query(layer, list(
+      geometry = sprintf("%.6f,%.6f,%.6f,%.6f", box[1], box[2], box[3], box[4]),
+      geometryType = "esriGeometryEnvelope",
+      inSR = 4326,
+      spatialRel = "esriSpatialRelIntersects",
+      outFields = paste(ATTAINS_GIS_FIELDS, collapse = ","),
+      returnGeometry = "true",
+      outSR = 4326,
+      maxAllowableOffset = tol,
+      geometryPrecision = 5
+    ))
+    if (!is.null(res$error)) {
+      stop("ATTAINS geospatial query failed: ", res$error$message, call. = FALSE)
+    }
+    info[[layer]] <- gis_features_df(res, layer)
+    for (f in res$features) {
+      g <- f$geometry
+      if (is.null(g)) next
+      shapes[[length(shapes) + 1]] <- list(
+        id = f$attributes$assessmentunitidentifier,
+        name = f$attributes$assessmentunitname,
+        type = layer,
+        parts = switch(
+          layer,
+          point = list(matrix(c(g$x, g$y), ncol = 2)),
+          line = lapply(g$paths, ring_matrix),
+          area = lapply(g$rings, ring_matrix)
+        )
+      )
+    }
+  }
+  info <- do.call(rbind, info)
+  # Washington grid units with no geometry of their own, in the box.
+  if (!is.null(grid_units) && nrow(grid_units)) {
+    g <- grid_units[grepl(WA_GRID_ID, grid_units$assessmentunitidentifier), , drop = FALSE]
+    g <- g[!g$assessmentunitidentifier %in% info$assessmentunitidentifier, , drop = FALSE]
+    if (nrow(g)) {
+      b <- wa_grid_cells(g$assessmentunitidentifier)
+      inb <- !is.na(b[, 1]) & b[, 3] >= box[1] & b[, 1] <= box[3] &
+        b[, 4] >= box[2] & b[, 2] <= box[4]
+      if (any(inb)) {
+        g <- g[inb, , drop = FALSE]
+        shapes <- c(shapes, grid_unit_shapes(g$assessmentunitidentifier, g$assessmentunitname))
+        info <- rbind(info, unit_candidate_rows(g, NA_real_))
+      }
+    }
+  }
+  if (!is.null(info)) info <- info[!duplicated(info$assessmentunitidentifier), , drop = FALSE]
+  list(shapes = shapes, info = info)
+}
+
+# Rows the Water Type rules can read (water, uses, use_groups, use_class)
+# for units from attains_units_in_box(): from `units` (the attains_units
+# table) where the unit is in it, otherwise the map service's use groups and
+# fresh or marine guessed from the name. No web requests.
+unit_rule_rows <- function(info, units = NULL) {
+  if (is.null(info) || !nrow(info)) return(NULL)
+  groups <- vapply(seq_len(nrow(info)), function(i) {
+    g <- names(ATTAINS_USE_GROUPS)[!is.na(unlist(info[i, ATTAINS_USE_GROUPS]))]
+    if (length(g)) paste(g, collapse = "; ") else NA_character_
+  }, "")
+  out <- data.frame(
+    assessmentunitidentifier = info$assessmentunitidentifier,
+    assessmentunitname = info$assessmentunitname,
+    state = info$state,
+    use_groups = groups,
+    water = NA_character_, uses = NA_character_, use_class = NA_character_,
+    stringsAsFactors = FALSE
+  )
+  if (!is.null(units) && nrow(units)) {
+    i <- match(out$assessmentunitidentifier, units$assessmentunitidentifier)
+    hit <- !is.na(i)
+    for (k in c("water", "uses", "use_class")) out[[k]][hit] <- units[[k]][i[hit]]
+    ug <- hit & !is.na(units$use_groups[i])
+    out$use_groups[ug] <- units$use_groups[i[ug]]
+  }
+  guess <- is.na(out$water)
+  nm <- out$assessmentunitname[guess]
+  out$water[guess] <- ifelse(
+    grepl(MARINE_NAME_PATTERN, nm, ignore.case = TRUE) &
+      !grepl(FRESH_NAME_PATTERN, nm, ignore.case = TRUE),
+    "marine", "fresh"
+  )
+  out
+}
+
+# The Water Types a jurisdiction's ATTAINS rules can set, in its order (the
+# map legend's entries).
+rule_water_types <- function(s) {
+  sel <- unique(unlist(lapply(s$attains$water_type_rules, `[[`, "select")))
+  intersect(names(water_type_colors(s)), sel)
+}
+
 # ── App helpers ───────────────────────────────────────────────────────────────
 
 # Columns that describe an outfall's match (everything but its location).
