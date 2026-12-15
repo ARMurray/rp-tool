@@ -328,7 +328,11 @@ grid_unit_candidates <- function(units, lon, lat, radius_m) {
   d <- sqrt(dx^2 + dy^2)
   keep <- !is.na(d) & d <= radius_m
   if (!any(keep)) return(NULL)
-  u <- units[keep, , drop = FALSE]
+  unit_candidate_rows(units[keep, , drop = FALSE], d[keep])
+}
+
+# Rows from the attains_units table shaped like attains_nearby()'s.
+unit_candidate_rows <- function(u, distance_m) {
   out <- as.data.frame(
     stats::setNames(rep(list(rep(NA_character_, nrow(u))), length(ATTAINS_GIS_FIELDS)),
                     ATTAINS_GIS_FIELDS),
@@ -338,7 +342,7 @@ grid_unit_candidates <- function(units, lon, lat, radius_m) {
   out$assessmentunitname <- u$assessmentunitname
   out$state <- u$state
   out$geometry_type <- "area"
-  out$distance_m <- d[keep]
+  out$distance_m <- distance_m
   out
 }
 
@@ -354,14 +358,104 @@ grid_unit_shapes <- function(ids, names = ids) {
   })
 }
 
-# attains_nearby() plus grid units that have no geometry of their own.
-nearby_units <- function(lon, lat, radius_m, units = NULL) {
-  gis <- attains_nearby(lon, lat, radius_m)
-  grid <- grid_unit_candidates(units, lon, lat, radius_m)
-  if (!is.null(grid) && !is.null(gis)) {
-    grid <- grid[!grid$assessmentunitidentifier %in% gis$assessmentunitidentifier, , drop = FALSE]
+# ── Washington mainstem units located by HUC12 ───────────────────────────────
+# The Columbia and Snake mainstem units (WA170200100306_01_01, "COLUMBIA
+# RIVER (LAKE ENTIAT)"; about 80 of them, Lake Roosevelt to Lake Wallula and
+# Lower Granite Lake down) have no geometry in the geospatial service. Their
+# ID holds the HUC12 watershed the reach runs through, so they are found
+# through USGS's Watershed Boundary Dataset. The watershed also holds every
+# creek that drains to the river there, so such a unit counts only when its
+# name agrees with ICIS's, and ranks with the watershed units (after any
+# other unit that agrees).
+WA_HUC_UNIT_ID <- "^WA(\\d{12})_\\d{2}_\\d{2}$"
+WBD_HUC12_QUERY <- "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/6/query"
+
+wbd_huc12_query <- function(hucs, params = list()) {
+  res <- attains_get(WBD_HUC12_QUERY, c(list(
+    where = sprintf("huc12 IN (%s)", paste0("'", unique(hucs), "'", collapse = ",")),
+    outFields = "huc12,name",
+    returnGeometry = "true",
+    outSR = 4326,
+    maxAllowableOffset = 0.0002,
+    geometryPrecision = 5,
+    f = "json"
+  ), params))
+  if (!is.null(res$error)) {
+    stop("Watershed Boundary Dataset query failed: ", res$error$message, call. = FALSE)
   }
-  df <- rbind(gis, grid)
+  res$features
+}
+
+# HUC12-located units within radius_m of a point whose name agrees with
+# icis_name, as candidates shaped like attains_nearby()'s rows.
+huc_unit_candidates <- function(units, lon, lat, radius_m, icis_name = NA) {
+  if (is.null(units) || !nrow(units) || length(icis_name) != 1 || is.na(icis_name)) {
+    return(NULL)
+  }
+  u <- units[grepl(WA_HUC_UNIT_ID, units$assessmentunitidentifier), , drop = FALSE]
+  if (!nrow(u)) return(NULL)
+  u <- u[vapply(u$assessmentunitname, function(n) isTRUE(names_agree(icis_name, n)),
+                logical(1)), , drop = FALSE]
+  if (!nrow(u)) return(NULL)
+  huc <- sub(WA_HUC_UNIT_ID, "\\1", u$assessmentunitidentifier)
+  feats <- tryCatch(
+    wbd_huc12_query(huc, list(
+      geometry = sprintf("%.6f,%.6f", lon, lat),
+      geometryType = "esriGeometryPoint",
+      inSR = 4326,
+      spatialRel = "esriSpatialRelIntersects",
+      distance = radius_m,
+      units = "esriSRUnit_Meter"
+    )),
+    error = function(e) {
+      warning("Watershed boundaries unavailable: ", conditionMessage(e), call. = FALSE)
+      NULL
+    }
+  )
+  if (!length(feats)) return(NULL)
+  got <- vapply(feats, function(f) as.character(f$attributes$huc12), "")
+  d <- vapply(feats, function(f) geometry_distance(f$geometry, "area", lon, lat), 0)
+  i <- match(huc, got)
+  keep <- !is.na(i)
+  if (!any(keep)) return(NULL)
+  unit_candidate_rows(u[keep, , drop = FALSE], d[i[keep]])
+}
+
+# Watershed outlines for HUC12-located units, in attains_unit_shapes()'s form
+# (type "watershed": drawn as an outline, not as the water itself).
+huc_unit_shapes <- function(ids) {
+  ids <- ids[grepl(WA_HUC_UNIT_ID, ids)]
+  if (!length(ids)) return(list())
+  huc <- sub(WA_HUC_UNIT_ID, "\\1", ids)
+  feats <- wbd_huc12_query(huc)
+  out <- list()
+  for (f in feats) {
+    for (id in ids[huc == f$attributes$huc12]) {
+      out[[length(out) + 1]] <- list(
+        id = id,
+        name = sprintf("No ATTAINS geometry; HUC12 watershed %s (%s)",
+                       f$attributes$huc12, f$attributes$name),
+        type = "watershed",
+        parts = lapply(f$geometry$rings, ring_matrix)
+      )
+    }
+  }
+  out
+}
+
+# attains_nearby() plus units that have no geometry of their own: Washington
+# grid units, and (when their name agrees with icis_name) HUC12-located units.
+nearby_units <- function(lon, lat, radius_m, units = NULL, icis_name = NA) {
+  gis <- attains_nearby(lon, lat, radius_m)
+  extra <- rbind(
+    grid_unit_candidates(units, lon, lat, radius_m),
+    huc_unit_candidates(units, lon, lat, radius_m, icis_name)
+  )
+  if (!is.null(extra) && !is.null(gis)) {
+    extra <- extra[!extra$assessmentunitidentifier %in% gis$assessmentunitidentifier, ,
+                   drop = FALSE]
+  }
+  df <- rbind(gis, extra)
   if (is.null(df) || !nrow(df)) return(NULL)
   df[order(df$distance_m), , drop = FALSE]
 }
@@ -372,7 +466,8 @@ nearby_units <- function(lon, lat, radius_m, units = NULL) {
 WATERSHED_UNIT <- list(name = "^HUC\\s*\\d*\\s*NAME\\s*:", id = "_WS_")
 is_watershed_unit <- function(cands) {
   grepl(WATERSHED_UNIT$name, cands$assessmentunitname, ignore.case = TRUE) |
-    grepl(WATERSHED_UNIT$id, cands$assessmentunitidentifier, fixed = TRUE)
+    grepl(WATERSHED_UNIT$id, cands$assessmentunitidentifier, fixed = TRUE) |
+    grepl(WA_HUC_UNIT_ID, cands$assessmentunitidentifier)
 }
 # A river, lake or estuary unit this close beats the watershed unit that
 # contains the outfall.
@@ -528,7 +623,7 @@ match_receiving_water <- function(lon, lat, state = NULL, icis_name = NA,
   pick <- NULL
   if (!is.na(lon) && !is.na(lat)) {
     for (k in seq_along(radius_m)) {
-      pick <- choose_unit(nearby_units(lon, lat, radius_m[k], units), state,
+      pick <- choose_unit(nearby_units(lon, lat, radius_m[k], units, icis_name), state,
                           icis_name, require_name = k > 1)
       if (!is.null(pick)) break
     }
@@ -730,9 +825,12 @@ attains_unit_shapes <- function(ids) {
       )
     }
   }
-  # Washington grid units without geometry: draw their cells.
+  # Washington units without geometry: grid cells, and the watershed of
+  # HUC12-located units.
   got <- vapply(out, `[[`, "", "id")
-  c(out, grid_unit_shapes(setdiff(ids, got)))
+  rest <- setdiff(ids, got)
+  c(out, grid_unit_shapes(rest),
+    tryCatch(huc_unit_shapes(rest), error = function(e) list()))
 }
 
 # ── App helpers ───────────────────────────────────────────────────────────────

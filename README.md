@@ -141,7 +141,11 @@ the unit that contains the point, or the nearest one within 1 km, preferring a
 unit whose name agrees with ICIS's receiving water name. Beyond 1 km (up to
 5 km) only a unit with an agreeing name counts. Oregon's HUC12 watershed units
 are the last choice, and Washington grid units that have no geometry in ATTAINS
-(Lake Washington, several bays) are placed from their IDs. Outfalls with no
+(Lake Washington, several bays) are placed from their IDs. Washington's
+Columbia and Snake mainstem units have no geometry either; their IDs name the
+HUC12 watershed the reach runs through, so they are found through USGS's
+Watershed Boundary Dataset and count only when their name agrees with ICIS's
+(the map draws that watershed's outline, dashed). Outfalls with no
 location in ICIS use the facility location, which `refresh_db.R` takes from
 the facility's geocode in ICIS (or one of its outfalls when it has none).
 Results go to the `outfall_waters` table in the SQLite file; outfalls

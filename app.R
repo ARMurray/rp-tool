@@ -2340,6 +2340,9 @@ server <- function(input, output, session) {
           area = addPolygons(m, lng = lng, lat = lat, color = unit_col,
                              weight = 2, fillOpacity = 0.15, label = lab,
                              group = "Receiving water"),
+          watershed = addPolygons(m, lng = lng, lat = lat, color = unit_col,
+                                  weight = 2, dashArray = "6 4", fill = FALSE,
+                                  label = lab, group = "Receiving water"),
           addCircleMarkers(m, lng = lng[1], lat = lat[1], radius = 9,
                            color = unit_col, weight = 3, fillOpacity = 0.2,
                            label = lab, group = "Receiving water")
