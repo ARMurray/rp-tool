@@ -73,6 +73,7 @@ Version 1.0.0 (2026-10-06) is the first versioned release. Full details are in
 | `update_wqs.R` | Checks EPA's criteria spreadsheet for changes and rebuilds the crosswalks (run by `refresh_db.R`) |
 | `update_attains.R` | Matches each outfall to its receiving water and designated uses in ATTAINS (run by `refresh_db.R`) |
 | `R/attains.R` | ATTAINS lookups and the receiving-water table, shared by `update_attains.R` and the app |
+| `R/location_edits.R` | Outfall locations saved by permit writers, in the sewershed submissions database |
 | `testing/render_example.R` | Re-renders a report from a downloaded report package |
 | `VERSION` | The current version number |
 | `CHANGELOG.md` | Release notes |
@@ -173,8 +174,27 @@ out after a few dozen calls; water types are then guessed from the unit names,
 and the table says so. How a matched unit becomes a Water Type is set per
 jurisdiction under `attains.water_type_rules` in `config/jurisdictions.yml`
 (Region 10: marine, fresh with a drinking water use, fresh; Puerto Rico: the
-ATTAINS use class where there is one). Writers can drag an outfall on the map
-to its discharge point to re-match it; moves last for the session only.
+ATTAINS use class where there is one).
+
+**Outfall locations edited by permit writers.** A writer can drag an outfall on
+the map to its discharge point; it is matched again there, and the app offers to
+save the new location for everyone. Saved locations go to the `outfall_locations`
+table of the sewershed submissions database (PostgreSQL), created by
+`db/004_outfall_locations.sql` in the sewershed_plus repo (run it with that
+repo's `db/run_sql.R`). Every save adds a row with the old and new location, the
+writer's Posit Connect username, the date and an optional reason; nothing is
+overwritten. The next user of the permit sees the outfall at its saved location
+with "edited by ... on ...", and *Restore ICIS locations* puts outfalls back
+(also saved, as a new row). The code is in `R/location_edits.R`.
+
+The app logs in with the sewershed map's account, from environment variables:
+on Posit Connect the same ones the sewershed map uses (`DBNAME`, `HOST`,
+`DBPORT`, `DBUSERNAME`, `DBPASSWORD`; optional `DBSCHEMA`), set as secrets in
+the content's Vars; locally the `posit_swr_host`, `posit_swr_port`,
+`posit_swr_dbname`, `posit_swr_user` and `posit_swr_password` lines of your
+`.Renviron`. Without them, or if the database can't be reached, moves last for
+the session only. The app needs the `RPostgres` package (install it before
+publishing so Posit Publisher includes it).
 
 **Update the water quality criteria.** EPA regenerates its state criteria
 spreadsheet as it approves new standards. `update_wqs.R` downloads it, compares

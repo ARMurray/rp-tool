@@ -973,6 +973,8 @@ receiving_waters_ui <- function(s, outfalls) {
     # Outfalls, with where their locations came from when that matters.
     at_fac <- gr$label[gr$location_source %in% "ICIS facility" & !gr$moved %in% TRUE]
     moved <- gr$label[gr$moved %in% TRUE]
+    # Saved edits (R/location_edits.R): one line per outfall, with who and when.
+    ed <- if ("edit_on" %in% names(gr)) which(!is.na(gr$edit_on) & !gr$moved %in% TRUE) else integer(0)
     outs <- shiny::tagList(
       shiny::tags$b(labels(gr$label)),
       if (length(at_fac)) {
@@ -982,9 +984,17 @@ receiving_waters_ui <- function(s, outfalls) {
           " (ICIS has no outfall location)"
         ))
       },
+      lapply(ed, function(k) {
+        note <- gr$edit_note[k]
+        shiny::tagList(shiny::br(), shiny::tags$small(
+          class = "text-primary",
+          sprintf("%s location edited by %s on %s%s", gr$label[k], gr$edit_by[k], gr$edit_on[k],
+                  if (!is.na(note) && nzchar(note)) paste0(": ", note) else "")
+        ))
+      }),
       if (length(moved)) {
         shiny::tagList(shiny::br(), shiny::tags$small(
-          class = "text-primary", "Moved on the map: ", labels(moved)
+          class = "text-primary", "Moved on the map (not saved): ", labels(moved)
         ))
       }
     )

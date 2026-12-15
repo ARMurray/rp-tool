@@ -19,6 +19,16 @@ library(plotly)
 source("R/functions.R")
 source("R/jurisdictions.R")
 source("R/attains.R")
+source("R/location_edits.R")
+
+# Saved outfall locations (shared submissions database); NULL keeps outfall
+# moves for the session only.
+LOCATION_DB <- location_db_settings()
+message(if (is.null(LOCATION_DB)) {
+  "Outfall location edits: no database login set; moves last for the session only."
+} else {
+  paste0("Outfall location edits: saved in ", LOCATION_DB$dbname, " on ", LOCATION_DB$host, ".")
+})
 
 # ── Jurisdiction settings (config/jurisdictions.yml) ─────────────────────────
 # Defaults, water types, permit prefixes and WQS links per state, territory
@@ -470,11 +480,15 @@ server <- function(input, output, session) {
     # Jurisdiction picked on the landing map (key in config/jurisdictions.yml)
     jurisdiction = NULL,
     # Receiving waters of the picked permit's outfalls (R/attains.R).
-    # outfalls_original is the state before any map moves (for undo);
+    # outfalls_original is the state before any unsaved map moves (for
+    # undo); outfalls_icis has every outfall at its ICIS location (for
+    # restoring saved edits); pending_move is a drag waiting for "Save";
     # unit_shapes caches ATTAINS geometry by assessment unit id; map_redraw
     # is bumped to redraw the outfalls on the existing map.
     outfalls = NULL,
     outfalls_original = NULL,
+    outfalls_icis = NULL,
+    pending_move = NULL,
     outfalls_permit = NULL,
     unit_shapes = list(),
     map_redraw = 0
@@ -515,6 +529,7 @@ server <- function(input, output, session) {
       rv$selected_facility <- NULL
       rv$outfalls <- NULL
       rv$outfalls_original <- NULL
+      rv$outfalls_icis <- NULL
       rv$outfalls_permit <- NULL
     }
     rv$jurisdiction <- id
@@ -1299,9 +1314,37 @@ server <- function(input, output, session) {
   load_receiving_waters <- function(permit_id) {
     rv$outfalls_permit <- permit_id
     o <- tryCatch(
-      load_permit_outfalls(SQLITE_PATH, permit_id),
+      apply_location_edits(load_permit_outfalls(SQLITE_PATH, permit_id), NULL),
       error = function(e) NULL
     )
+    rv$outfalls_icis <- o
+    # Locations saved by earlier users.
+    if (!is.null(o) && !is.null(LOCATION_DB)) {
+      edits <- tryCatch(
+        load_location_edits(LOCATION_DB, permit_id),
+        error = function(e) {
+          showNotification(
+            paste("Saved outfall locations could not be read:", conditionMessage(e)),
+            type = "warning"
+          )
+          NULL
+        }
+      )
+      o <- apply_location_edits(o, edits)
+      ed <- which(!is.na(o$edit_on))
+      if (length(ed)) {
+        last <- ed[order(o$edit_on[ed], decreasing = TRUE)][1]
+        showNotification(
+          sprintf(
+            "%s for this permit %s been moved by permit writers (most recently on %s by %s). See Receiving waters.",
+            if (length(ed) == 1) "1 outfall location" else paste(length(ed), "outfall locations"),
+            if (length(ed) == 1) "has" else "have",
+            o$edit_on[last], o$edit_by[last]
+          ),
+          type = "message", duration = 10
+        )
+      }
+    }
     todo <- if (!is.null(o)) which(is.na(o$match_method) & !is.na(o$lat))
     if (length(todo)) {
       o <- withProgress(
@@ -1373,9 +1416,17 @@ server <- function(input, output, session) {
         "Each outfall is matched to the nearest ATTAINS assessment unit. ",
         "The Water Type under Settings is set from these. If an outfall is ",
         "in the wrong place, drag its marker to the discharge point and it ",
-        "is matched again. Moves are kept for this session only. ",
+        "is matched again. ",
+        if (is.null(LOCATION_DB)) {
+          "Moves are kept for this session only. "
+        } else {
+          "You can save the new location so everyone sees it. "
+        },
         if (!is.null(o) && any(o$moved)) {
-          actionLink("reset_outfalls", "Undo map moves")
+          actionLink("reset_outfalls", "Undo unsaved moves")
+        },
+        if (!is.null(LOCATION_DB) && !is.null(o) && any(!is.na(o$edit_on))) {
+          tagList(" ", actionLink("restore_icis_locations", "Restore ICIS locations"))
         }
       ),
       receiving_waters_ui(jur_s(), o)
@@ -1389,6 +1440,7 @@ server <- function(input, output, session) {
     o <- rv$outfalls
     i <- which(o$perm_feature_nmbr == nmbr)
     req(length(i) == 1)
+    before <- list(lat = o$lat[i], lon = o$lon[i], source = o$location_source[i])
     o$lat[i] <- round(ev$lat, 6)
     o$lon[i] <- round(ev$lng, 6)
     o$moved[i] <- TRUE
@@ -1415,6 +1467,149 @@ server <- function(input, output, session) {
       "Outfall %s: %s. ",
       nmbr,
       if (is.na(o$assessmentunitname[i])) "no assessment unit nearby" else o$assessmentunitname[i]
+    ))
+    if (!is.null(LOCATION_DB)) {
+      rv$pending_move <- list(
+        permit = rv$outfalls_permit, nmbr = nmbr,
+        old_lat = before$lat, old_lon = before$lon, old_source = before$source,
+        new_lat = o$lat[i], new_lon = o$lon[i]
+      )
+      showModal(modalDialog(
+        title = sprintf("Save outfall %s's new location?", nmbr),
+        p(
+          "A saved location is shown to everyone who opens this permit, ",
+          "with your name and today's date. It can be put back at the ICIS ",
+          "location later."
+        ),
+        textAreaInput(
+          "move_note", "Why it moved (optional)", width = "100%", rows = 2,
+          placeholder = "For example: discharge point from the permit application map"
+        ),
+        footer = tagList(
+          modalButton("Only for this session"),
+          actionButton("save_outfall_move", "Save for everyone", class = "btn-primary")
+        ),
+        easyClose = FALSE
+      ))
+    }
+  })
+
+  # Who made an edit: the Posit Connect username (locally, the computer's).
+  edit_user <- function() {
+    u <- session$user
+    if (is.null(u) || !nzchar(u)) paste0(Sys.info()[["user"]], " (local)") else u
+  }
+
+  observeEvent(input$save_outfall_move, {
+    pm <- rv$pending_move
+    removeModal()
+    rv$pending_move <- NULL
+    req(pm, identical(pm$permit, rv$outfalls_permit))
+    note <- input$move_note
+    who <- edit_user()
+    res <- tryCatch(
+      save_location_edit(
+        LOCATION_DB, pm$permit, pm$nmbr, pm$old_lat, pm$old_lon, pm$old_source,
+        pm$new_lat, pm$new_lon, who, note
+      ),
+      error = function(e) e
+    )
+    if (inherits(res, "error")) {
+      showNotification(
+        paste0("Could not save outfall ", pm$nmbr, "'s location (", conditionMessage(res),
+               "). It is kept for this session only."),
+        type = "error", duration = 10
+      )
+      return()
+    }
+    o <- rv$outfalls
+    i <- match(pm$nmbr, o$perm_feature_nmbr)
+    # Only if the marker is still where it was saved (not dragged again since).
+    if (!is.na(i) && isTRUE(all.equal(c(o$lat[i], o$lon[i]), c(pm$new_lat, pm$new_lon)))) {
+      o$location_source[i] <- "Edited"
+      o$moved[i] <- FALSE
+      o$edit_by[i] <- who
+      o$edit_on[i] <- edit_date(res$submitdatetime[1])
+      o$edit_note[i] <- if (nzchar(trimws(note %||% ""))) trimws(note) else NA_character_
+      rv$outfalls <- o
+      # Undo of unsaved moves now comes back to the saved location.
+      orig <- rv$outfalls_original
+      j <- match(pm$nmbr, orig$perm_feature_nmbr)
+      if (!is.na(j)) {
+        orig[j, ] <- o[i, names(orig)]
+        rv$outfalls_original <- orig
+      }
+    }
+    showNotification(sprintf("Outfall %s's location saved.", pm$nmbr), type = "message")
+  })
+
+  observeEvent(input$restore_icis_locations, {
+    o <- rv$outfalls
+    ed <- which(!is.na(o$edit_on))
+    req(length(ed))
+    choices <- stats::setNames(
+      o$perm_feature_nmbr[ed],
+      sprintf("%s (moved by %s on %s)", o$perm_feature_nmbr[ed], o$edit_by[ed], o$edit_on[ed])
+    )
+    showModal(modalDialog(
+      title = "Put outfalls back at their ICIS locations?",
+      p("This is saved for everyone who opens this permit. The edits stay in the history."),
+      checkboxGroupInput("restore_nmbrs", "Outfalls", choices = choices, selected = choices),
+      textAreaInput("restore_note", "Why (optional)", width = "100%", rows = 2),
+      footer = tagList(
+        modalButton("Cancel"),
+        actionButton("confirm_restore_icis", "Restore for everyone", class = "btn-primary")
+      )
+    ))
+  })
+
+  observeEvent(input$confirm_restore_icis, {
+    nmbrs <- input$restore_nmbrs
+    removeModal()
+    req(length(nmbrs), !is.null(rv$outfalls_icis))
+    o <- rv$outfalls
+    icis <- rv$outfalls_icis
+    who <- edit_user()
+    done <- character(0)
+    for (nm in nmbrs) {
+      i <- match(nm, o$perm_feature_nmbr)
+      if (is.na(i)) next
+      res <- tryCatch(
+        save_location_edit(
+          LOCATION_DB, rv$outfalls_permit, nm, o$lat[i], o$lon[i], o$location_source[i],
+          NA, NA, who, input$restore_note
+        ),
+        error = function(e) e
+      )
+      if (inherits(res, "error")) {
+        showNotification(
+          paste0("Could not restore outfall ", nm, ": ", conditionMessage(res)),
+          type = "error", duration = 10
+        )
+        next
+      }
+      o[i, ] <- icis[match(nm, icis$perm_feature_nmbr), names(o)]
+      done <- c(done, nm)
+    }
+    req(length(done))
+    todo <- which(o$perm_feature_nmbr %in% done & is.na(o$match_method) & !is.na(o$lat))
+    if (length(todo)) {
+      o <- withProgress(
+        message = "Finding receiving waters in ATTAINS...", value = 0.5,
+        tryCatch(rematch_outfalls(o, permit_state(), todo, permit_units()),
+                 error = function(e) o)
+      )
+    }
+    rv$outfalls <- o
+    orig <- rv$outfalls_original
+    j <- match(done, orig$perm_feature_nmbr)
+    orig[j[!is.na(j)], ] <- o[match(done[!is.na(j)], o$perm_feature_nmbr), names(orig)]
+    rv$outfalls_original <- orig
+    fetch_unit_shapes()
+    rv$map_redraw <- rv$map_redraw + 1
+    apply_receiving_water_types(sprintf(
+      "Outfall%s %s back at the ICIS location. ",
+      if (length(done) > 1) "s" else "", paste(done, collapse = ", ")
     ))
   })
 
