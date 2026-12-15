@@ -137,11 +137,16 @@ outfall's receiving water (ATTAINS assessment unit, fresh or marine, designated
 uses) under the map and sets the Water Type from it. ICIS does not link outfalls
 to assessment units (its state water body code is usually an 8-digit HUC, and
 the name is free text), so `update_attains.R` matches each outfall by location:
-the unit that contains the point, or the nearest one within 1 km (5 km if none),
-preferring a unit whose name agrees with ICIS's receiving water name. Outfalls
-with no location in ICIS use the facility location. Results go to the
-`outfall_waters` table in the SQLite file; outfalls missing from it are matched
-when the permit is picked.
+the unit that contains the point, or the nearest one within 1 km, preferring a
+unit whose name agrees with ICIS's receiving water name. Beyond 1 km (up to
+5 km) only a unit with an agreeing name counts. Oregon's HUC12 watershed units
+are the last choice, and Washington grid units that have no geometry in ATTAINS
+(Lake Washington, several bays) are placed from their IDs. Outfalls with no
+location in ICIS use the facility location, which `refresh_db.R` takes from
+the facility's geocode in ICIS (or one of its outfalls when it has none).
+Results go to the `outfall_waters` table in the SQLite file; outfalls
+missing from it are matched when the permit is picked. To see how the matching
+went, run `Rscript other/attains_match_report.R`.
 
 Each unit's water type, use class and designated uses come from the ATTAINS
 assessments, downloaded per state from EPA's Expert Query service (about 30

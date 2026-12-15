@@ -289,6 +289,83 @@ attains_nearby <- function(lon, lat, radius_m = ATTAINS_RADIUS_M) {
   df[!duplicated(df$assessmentunitidentifier), , drop = FALSE]
 }
 
+# ── Washington grid units ─────────────────────────────────────────────────────
+# Washington assesses lakes, Puget Sound and the larger rivers in grid cells
+# whose ID is their location: WA47122G4G2_SW is latitude 47 + G/10 + G/100,
+# longitude 122 + 4/10 + 2/100 (a 0.01 degree cell), south-west quarter.
+# About 1,000 of them (Lake Washington, Lake Sammamish, Lake Roosevelt,
+# Padilla, Skagit and Willapa bays, ...) have no geometry in the geospatial
+# service, so their cells are rebuilt from the ID. Checked against 99 grid
+# units that do have geometry: the cells line up within about 100 m, after
+# the small westward shift below.
+WA_GRID_ID <- "^WA(\\d{2})(\\d{3})([A-J])(\\d)([A-J])(\\d)_(NW|NE|SW|SE)$"
+WA_GRID_SHIFT <- 0.00125   # degrees of longitude, west
+
+# Cell corners (lon/lat) for grid unit IDs; NA rows for other IDs.
+wa_grid_cells <- function(ids) {
+  m <- regmatches(ids, regexec(WA_GRID_ID, ids))
+  t(vapply(m, function(p) {
+    if (length(p) != 8) return(rep(NA_real_, 4))
+    lat0 <- as.numeric(p[2]) + (utf8ToInt(p[4]) - 65) / 10 +
+      (utf8ToInt(p[6]) - 65) / 100 + if (substr(p[8], 1, 1) == "N") 0.005 else 0
+    lon0 <- as.numeric(p[3]) + as.numeric(p[5]) / 10 + as.numeric(p[7]) / 100 +
+      (if (substr(p[8], 2, 2) == "W") 0.005 else 0) + WA_GRID_SHIFT
+    # west, south, east, north (longitudes negative)
+    c(-(lon0 + 0.005), lat0, -lon0, lat0 + 0.005)
+  }, numeric(4)))
+}
+
+# Grid units from the attains_units table within radius_m of a point, as
+# candidates shaped like attains_nearby()'s rows.
+grid_unit_candidates <- function(units, lon, lat, radius_m) {
+  if (is.null(units) || !nrow(units)) return(NULL)
+  units <- units[grepl(WA_GRID_ID, units$assessmentunitidentifier), , drop = FALSE]
+  if (!nrow(units)) return(NULL)
+  b <- wa_grid_cells(units$assessmentunitidentifier)
+  # Distance to the cell rectangle (0 inside).
+  dx <- pmax(b[, 1] - lon, 0, lon - b[, 3]) * 111320 * cos(lat * pi / 180)
+  dy <- pmax(b[, 2] - lat, 0, lat - b[, 4]) * 110574
+  d <- sqrt(dx^2 + dy^2)
+  keep <- !is.na(d) & d <= radius_m
+  if (!any(keep)) return(NULL)
+  u <- units[keep, , drop = FALSE]
+  out <- as.data.frame(
+    stats::setNames(rep(list(rep(NA_character_, nrow(u))), length(ATTAINS_GIS_FIELDS)),
+                    ATTAINS_GIS_FIELDS),
+    stringsAsFactors = FALSE
+  )
+  out$assessmentunitidentifier <- u$assessmentunitidentifier
+  out$assessmentunitname <- u$assessmentunitname
+  out$state <- u$state
+  out$geometry_type <- "area"
+  out$distance_m <- d[keep]
+  out
+}
+
+# Shapes for grid units, in attains_unit_shapes()'s form.
+grid_unit_shapes <- function(ids, names = ids) {
+  b <- wa_grid_cells(ids)
+  lapply(which(!is.na(b[, 1])), function(i) {
+    list(id = ids[i], name = names[i], type = "area", parts = list(matrix(
+      c(b[i, 1], b[i, 3], b[i, 3], b[i, 1], b[i, 1],
+        b[i, 2], b[i, 2], b[i, 4], b[i, 4], b[i, 2]),
+      ncol = 2
+    )))
+  })
+}
+
+# attains_nearby() plus grid units that have no geometry of their own.
+nearby_units <- function(lon, lat, radius_m, units = NULL) {
+  gis <- attains_nearby(lon, lat, radius_m)
+  grid <- grid_unit_candidates(units, lon, lat, radius_m)
+  if (!is.null(grid) && !is.null(gis)) {
+    grid <- grid[!grid$assessmentunitidentifier %in% gis$assessmentunitidentifier, , drop = FALSE]
+  }
+  df <- rbind(gis, grid)
+  if (is.null(df) || !nrow(df)) return(NULL)
+  df[order(df$distance_m), , drop = FALSE]
+}
+
 # Watershed units cover every small stream of a HUC12 that has no unit of
 # its own (Oregon: "HUC12 Name: Balch Creek-Willamette River",
 # OR_WS_...). They contain every outfall, so they are the last choice.
@@ -312,15 +389,22 @@ WATERSHED_YIELD_M <- 100
 #      inside a larger lake or estuary unit).
 # Watershed units take part in 2 and 3 only when no other unit is within
 # WATERSHED_YIELD_M or agrees with the ICIS name.
-choose_unit <- function(cands, state = NULL, icis_name = NA) {
+# require_name: only units whose name agrees with ICIS's (the wider search,
+# where the nearest unit is usually a different water).
+choose_unit <- function(cands, state = NULL, icis_name = NA, require_name = FALSE) {
   if (is.null(cands) || !nrow(cands)) return(NULL)
   if (!is.null(state) && any(cands$state %in% state)) {
     cands <- cands[cands$state %in% state, , drop = FALSE]
   }
-  ws <- is_watershed_unit(cands)
   agree <- vapply(cands$assessmentunitname, function(n) {
     isTRUE(names_agree(icis_name, n))
   }, logical(1))
+  if (require_name) {
+    if (!any(agree)) return(NULL)
+    cands <- cands[agree, , drop = FALSE]
+    agree <- agree[agree]
+  }
+  ws <- is_watershed_unit(cands)
   pick <- function(i, method) {
     list(chosen = cands[i, ], others = cands[-i, , drop = FALSE], method = method)
   }
@@ -432,14 +516,20 @@ names_agree <- function(icis_name, unit_name) {
   length(intersect(a, name_words(unit_name))) > 0
 }
 
-# Match one location. Searches radius_m, then the wider radius if nothing
-# is in range. Returns a one-row data frame (unit NA when nothing is found).
+# Match one location. Searches radius_m[1]; if nothing is in range, the
+# wider radius, where only a unit whose name agrees with ICIS's counts (the
+# nearest unit 3 km away is usually another water: a tributary of the
+# river the plant discharges to). Returns a one-row data frame (unit NA
+# when nothing is found). units: the attains_units table, for Washington
+# grid units without geometry.
 match_receiving_water <- function(lon, lat, state = NULL, icis_name = NA,
-                                  radius_m = c(ATTAINS_RADIUS_M, 5000)) {
+                                  radius_m = c(ATTAINS_RADIUS_M, 5000),
+                                  units = NULL) {
   pick <- NULL
   if (!is.na(lon) && !is.na(lat)) {
-    for (r in radius_m) {
-      pick <- choose_unit(attains_nearby(lon, lat, r), state, icis_name)
+    for (k in seq_along(radius_m)) {
+      pick <- choose_unit(nearby_units(lon, lat, radius_m[k], units), state,
+                          icis_name, require_name = k > 1)
       if (!is.null(pick)) break
     }
   }
@@ -450,7 +540,7 @@ match_receiving_water <- function(lon, lat, state = NULL, icis_name = NA,
       reportingcycle = NA_character_, waterbodyreportlink = NA_character_,
       geometry_type = NA_character_, distance_m = NA_real_,
       use_groups = NA_character_, nearby = NA_character_,
-      match_method = sprintf("none within %s m", format(max(radius_m), big.mark = ",")),
+      match_method = sprintf("none within %s m", format(radius_m[1], big.mark = ",")),
       name_check = NA,
       stringsAsFactors = FALSE
     ))
@@ -640,7 +730,9 @@ attains_unit_shapes <- function(ids) {
       )
     }
   }
-  out
+  # Washington grid units without geometry: draw their cells.
+  got <- vapply(out, `[[`, "", "id")
+  c(out, grid_unit_shapes(setdiff(ids, got)))
 }
 
 # ── App helpers ───────────────────────────────────────────────────────────────
@@ -713,7 +805,7 @@ rematch_outfalls <- function(outfalls, state, i = seq_len(nrow(outfalls)),
   uk <- unique(key)
   m <- do.call(rbind, lapply(i[match(uk, key)], function(k) {
     match_receiving_water(outfalls$lon[k], outfalls$lat[k], state,
-                          outfalls$icis_water_body[k])
+                          outfalls$icis_water_body[k], units = units)
   }))
   m <- add_unit_details(m, units)[match(key, uk), , drop = FALSE]
   m$matched_on <- format(Sys.Date())

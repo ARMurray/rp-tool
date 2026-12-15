@@ -188,8 +188,14 @@ SELECT
   p.permit_status_code,
   p.effective_date,
   p.major_minor_status_flag,
-  MAX(pfc.latitude_measure)                        AS fac_lat,
-  MAX(pfc.longitude_measure)                       AS fac_long,
+  -- Fallback location: one outfall's coordinate pair (the lowest-numbered
+  -- outfall that has both), replaced below by the facility's own geocode.
+  MAX(pfc.latitude_measure) KEEP (DENSE_RANK FIRST ORDER BY
+    CASE WHEN pfc.latitude_measure IS NULL OR pfc.longitude_measure IS NULL
+         THEN 1 ELSE 0 END, pf.perm_feature_nmbr)  AS fac_lat,
+  MAX(pfc.longitude_measure) KEEP (DENSE_RANK FIRST ORDER BY
+    CASE WHEN pfc.latitude_measure IS NULL OR pfc.longitude_measure IS NULL
+         THEN 1 ELSE 0 END, pf.perm_feature_nmbr)  AS fac_long,
   fi.city,
   fi.state_code,
   fi.zip,
@@ -235,10 +241,60 @@ facilities_df <- facilities_df %>%
   )
 
 log_msg(sprintf(
-  "Facilities: %d permits, %d with coordinates",
+  "Facilities: %d permits, %d with outfall coordinates in ICIS",
   nrow(facilities_df),
   sum(!is.na(facilities_df$FAC_LAT))
 ))
+
+# Facility locations: the facility's own geocode in ICIS (the GEOCODE_LATITUDE
+# and GEOCODE_LONGITUDE that ECHO's ICIS_FACILITIES download publishes). Where
+# a facility has none, the outfall point from the query above stays. This runs
+# as its own query so that, if the columns are named differently in this
+# schema, the refresh still finishes with the outfall-based locations.
+fac_coords_sql <- sprintf(
+  "
+SELECT
+  p.external_permit_nmbr     AS permit_id,
+  MAX(fi.geocode_latitude)   AS geo_lat,
+  MAX(fi.geocode_longitude)  AS geo_long
+FROM icis_permit p
+JOIN xref_activity_facility_int xafi
+  ON p.activity_id = xafi.activity_id
+JOIN icis_facility_interest fi
+  ON xafi.icis_facility_interest_id = fi.icis_facility_interest_id
+WHERE SUBSTR(p.external_permit_nmbr, 1, 2) IN %s
+AND p.version_nmbr = 0
+AND p.permit_status_code IN ('EFF', 'ADC', 'PND')
+AND p.permit_type_code = 'NPD'
+GROUP BY p.external_permit_nmbr
+",
+  state_list
+)
+
+fac_coords <- tryCatch(
+  run_query(ora, fac_coords_sql, "facility geocodes"),
+  error = function(e) {
+    log_msg(
+      "WARNING: facility geocodes not read from ICIS_FACILITY_INTEREST",
+      "(", conditionMessage(e), "); keeping outfall-based locations"
+    )
+    NULL
+  }
+)
+if (!is.null(fac_coords) && nrow(fac_coords)) {
+  geo_lat <- suppressWarnings(as.numeric(fac_coords$GEO_LAT))
+  geo_lon <- suppressWarnings(as.numeric(fac_coords$GEO_LONG))
+  i <- match(facilities_df$PERMIT_ID, fac_coords$PERMIT_ID)
+  hit <- !is.na(i) & is.finite(geo_lat[i]) & is.finite(geo_lon[i]) &
+    geo_lat[i] != 0 & geo_lon[i] != 0 &
+    abs(geo_lat[i]) <= 90 & abs(geo_lon[i]) <= 180
+  facilities_df$FAC_LAT[hit] <- geo_lat[i[hit]]
+  facilities_df$FAC_LONG[hit] <- geo_lon[i[hit]]
+  log_msg(sprintf(
+    "Facility locations: %d from the ICIS facility geocode, %d from an outfall, %d with none",
+    sum(hit), sum(!hit & !is.na(facilities_df$FAC_LAT)), sum(is.na(facilities_df$FAC_LAT))
+  ))
+}
 
 # ── 2. Permitted Features (outfalls) ─────────────────────────────────────────
 # One row per outfall per permit — used for the outfall selector and map.

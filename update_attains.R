@@ -134,7 +134,7 @@ update_attains <- function(
     for (i in seq_len(nrow(locs))) {
       res[[i]] <- tryCatch(
         match_receiving_water(locs$lon[i], locs$lat[i], locs$state[i],
-                              locs$icis_water_body[i]),
+                              locs$icis_water_body[i], units = units),
         error = function(e) {
           attains_log(sprintf("  %.5f, %.5f: %s", locs$lat[i], locs$lon[i],
                               conditionMessage(e)))
