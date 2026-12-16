@@ -221,7 +221,7 @@ Both workflows share the same Analysis Settings, Findings, and Report pages. The
 
 The app uses a single-page layout with page routing. A persistent top bar appears on every page with the app title and version, a **← Back to Start** button (returns to the landing page), and a **User Guide** button (opens this document in a modal window). Within each page you also move using contextual buttons (e.g., "Return Home," "← Back to Search," "← Back to Settings").
 
-The landing page offers the two workflows, shows when the ICIS-NPDES snapshot was last updated, and has a **Download User Guide PDF** button for a printable copy of this guide.
+The landing page has a map of states and territories and a list of tribes; jurisdictions shown in color are available. Picking one (for this guide, Puerto Rico) opens its permit search page, which is where both workflows start: search for a permit for the NPDES workflow, or use the **Use the standalone calculator** link at the bottom of its sidebar. The landing page also shows when the ICIS-NPDES snapshot was last updated and has a **Download User Guide PDF** link for a printable copy of this guide.
 
 ---
 
@@ -231,19 +231,55 @@ Use this workflow when the facility has an active NPDES permit and effluent moni
 
 ## Step 1: Search and Select a Facility {#sec-select-facility}
 
-Click **Connect to ICIS-NPDES** on the landing page. This opens the facility selection page, which loads the list of NPDES permits for Puerto Rico from the local ICIS-NPDES database at application startup.
+Pick **Puerto Rico** on the landing page map. This opens the permit search page, with the list of Puerto Rico NPDES permits from the local ICIS-NPDES database.
 
-Use the **Search Permit ID or Facility Name** box to find the facility of interest. You can type either the NPDES ID (e.g., `PR0001031`) or any part of the facility name — the search is case-insensitive and matches partial strings. Select the facility from the dropdown. If the facility list cannot be loaded (for example, the database file is missing), a warning with a **↺ Retry** button appears above the search box.
+Use the **Search Permit ID or Facility Name** box in the sidebar to find the facility of interest. You can type either the NPDES ID (e.g., `PR0001031`) or any part of the facility name — the search is case-insensitive and matches partial strings. Select the facility from the dropdown. If the facility list cannot be loaded (for example, the database file is missing), a warning with a **↺ Retry** button appears above the search box.
 
-Once a facility is selected:
+Once a facility is selected, a map of the facility fills most of the page, and the **Settings** panel and **Fetch DMR Data** button appear below it.
 
-- The **map** displays a marker at the facility's reported latitude/longitude from the facility record in the local database
-- The **Facility Details** table displays key permit attributes from that facility record
-- The **Settings** panel and **Fetch DMR Data** button become visible
+![Permit search page for an example facility: the outfalls and their receiving water on the map, the facility details at the top left, and the map buttons underneath](img/select_permit.png)
 
-![Facility selection page showing the search box, map with marker, and Facility Details table](img/select_permit.png)
+### The Permit Map {#sec-permit-map}
 
-Set the **date range** for DMR retrieval using the Start Date and End Date inputs. The default range is the five years prior to today's date, which is appropriate for most permit reissuances. The date range controls which DMR records are pulled from the database — it does not filter the facility list.
+The map shows the facility and its outfalls on satellite imagery (switch to a street map in the layer box at the top right, where each layer can also be turned off):
+
+- **Facility** (yellow) — the facility location in ICIS
+- **Outfalls** — external outfalls (E, blue) and internal outfalls (I, pink), labeled with their outfall numbers, at their locations in ICIS. An outfall with no location of its own is placed at the facility.
+- **Receiving water** — the ATTAINS assessment unit each outfall is matched to: the nearest unit, drawn thick, in the color of the Water Type it sets (see @sec-receiving-waters)
+- **Nearby waters** — every other assessment unit in view, drawn thin in the same colors, so you can see the waters around the facility before moving an outfall. They load as you pan and zoom, once the map is zoomed in to about 15 km across.
+
+The legend at the bottom left gives the colors. Hover over a water to see its name, assessment unit ID, and the Water Type it would set. The box at the top left gives the facility's city, last permit status, and effective date; the permit number and name are in the search box.
+
+Under the map:
+
+- **Edit locations** — move outfalls that are in the wrong place (see @sec-edit-locations)
+- **Show outfall table** — opens the table of each outfall's receiving water (see @sec-receiving-waters); the button then reads **Hide outfall table**
+- **Open ECHO page** — the facility's ECHO Detailed Facility Report, in a new tab
+
+### Receiving Waters and the Water Type {#sec-receiving-waters}
+
+Each outfall is matched to the nearest ATTAINS assessment unit, and the **Water Type** under Settings (see @sec-water-type-filter) is set from those units' designated uses or use class, with a message saying what was set. Check it before fetching data; you can still change it by hand.
+
+The **outfall table** (opened with **Show outfall table**) has a row for each receiving water: the assessment unit (with a link to its How's My Waterway report and its distance from the outfall), the outfalls matched to it, the kind of water, its designated uses, the Water Type it sets, and the receiving water named in ICIS. A warning appears when the ICIS name and the ATTAINS name differ — often a sign that an outfall's location is off.
+
+### Editing Outfall Locations {#sec-edit-locations}
+
+Outfall locations in ICIS are sometimes missing or wrong. To move outfalls:
+
+1. Click **Edit locations** under the map. The map gets an orange border, and the buttons change to **Save edits** and **Cancel**.
+2. Drag each outfall to its discharge point. Each is matched again to the nearest assessment unit when you drop it, and the Water Type is updated.
+3. Click **Save edits**. A dialog lists the outfalls you moved and their new receiving waters, with an optional box for why they moved. Choose:
+   - **Save for everyone** — the new locations are saved, and everyone who opens the permit sees them, with your name and the date in the outfall table
+   - **This session only** — the moves are kept until you close the app; **Undo unsaved moves** under the map puts them back
+   - **Keep editing** — back to the map
+
+**Cancel** puts every outfall back where it was when you clicked **Edit locations**. Outfalls can only be dragged while editing is on.
+
+To put saved locations back at the ICIS locations, click **Restore ICIS locations** (shown while editing when the permit has saved locations), or the **restore ICIS location** link on an outfall's note in the outfall table. Restoring is saved for everyone too; earlier edits are kept in the history.
+
+### Date Range {#sec-date-range}
+
+Set the **date range** for DMR retrieval using the Start Date and End Date inputs in the sidebar. The default range is the five years prior to today's date, which is appropriate for most permit reissuances. The date range controls which DMR records are pulled from the database — it does not filter the facility list.
 
 ::: {.callout-note}
 **Selections persist within your session:** If you navigate away from the search page and return — for example, to revise a search — your permit ID, date range, NPDES forms, and water classification are retained. These reset only when the app is restarted. Analysis Settings on the Summary page (hardness, pH, temperature, dilution ratio, confidence level) are not persisted, because they re-select naturally when a different permit is fetched.
@@ -283,7 +319,7 @@ Select one or more **water classifications** from the multi-select dropdown. The
 | Class SG | Class SG ground waters |
 | Surface Waters | General surface water standards (Rule 1303.1) |
 
-These selections determine which WQS criteria rows are active for comparison. The default is **Class SB**. When multiple classifications are selected, the app performs the RP comparison independently for each class. Select **All** to evaluate against every applicable standard in the crosswalk — appropriate when the receiving water classification is uncertain or when you want to be comprehensive.
+These selections determine which WQS criteria rows are active for comparison. When a facility is selected, the Water Type is set from the outfalls' receiving waters (see @sec-receiving-waters); otherwise the default is **Class SB**. When multiple classifications are selected, the app performs the RP comparison independently for each class. Select **All** to evaluate against every applicable standard in the crosswalk — appropriate when the receiving water classification is uncertain or when you want to be comprehensive.
 
 ::: {.callout-important}
 **Class SD and conditional criteria:** If **Class SD** is selected, the *Receiving Water Inputs (Class SD)* panel appears in the Analysis Settings (see @sec-hardness-settings). It holds the hardness used for the hardness-dependent metals and the pH and temperature used for the TAN criterion. This panel is only shown for Class SD because those criteria are specific to Class SD surface waters under the PRWQSR.
@@ -455,7 +491,7 @@ Click **Run RP Analysis**. (This button is enabled once every flagged parameter 
 
 Use the Standalone Calculator when no NPDES ID exists (e.g., for a new permit application) or when you have local monitoring data and prefer not to retrieve data from the database.
 
-Click **Standalone Calculator** on the landing page. The Standalone page has a single sidebar with everything needed:
+Pick the jurisdiction on the landing page, then click **Use the standalone calculator** at the bottom of the permit search page's sidebar. The Standalone page has a single sidebar with everything needed:
 
 1. Select the **NPDES Forms** and **Water Type** (classification), as in @sec-configure-filters.
 2. Click **Download DMR Template**, complete it with your monitoring data (the same columns described in @sec-append-dmr), and upload it with **Upload Completed DMR Template**. For a standalone upload `perm_feature_nmbr` (outfall) is required along with the four columns listed there.
