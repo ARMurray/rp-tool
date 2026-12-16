@@ -176,9 +176,10 @@ jurisdiction under `attains.water_type_rules` in `config/jurisdictions.yml`
 (Region 10: marine, fresh with a drinking water use, fresh; Puerto Rico: the
 ATTAINS use class where there is one).
 
-**Outfall locations edited by permit writers.** A writer can drag an outfall on
-the map to its discharge point; it is matched again there, and the app offers to
-save the new location for everyone. Saved locations go to the `outfall_locations`
+**Outfall locations edited by permit writers.** With *Edit locations* (under the
+map) on, a writer can drag outfalls to their discharge points; each is matched
+again there. *Save edits* saves all the moves at once for everyone (or for the
+session only), and *Cancel* puts them back. Saved locations go to the `outfall_locations`
 table of the sewershed submissions database (PostgreSQL), created by
 `db/004_outfall_locations.sql` in the sewershed_plus repo (run it with that
 repo's `db/run_sql.R`). Every save adds a row with the old and new location, the

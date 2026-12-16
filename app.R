@@ -482,16 +482,20 @@ server <- function(input, output, session) {
     # Receiving waters of the picked permit's outfalls (R/attains.R).
     # outfalls_original is the state before any unsaved map moves (for
     # undo); outfalls_icis has every outfall at its ICIS location (for
-    # restoring saved edits); pending_move is a drag waiting for "Save";
-    # unit_shapes caches ATTAINS geometry by assessment unit id; map_redraw
-    # is bumped to redraw the outfalls on the existing map.
+    # restoring saved edits); editing is TRUE while Edit locations is on
+    # (outfalls can be dragged) and edit_start the outfalls when it was
+    # turned on (for Cancel); unit_shapes caches ATTAINS geometry by
+    # assessment unit id; map_redraw is bumped to redraw the outfalls on
+    # the existing map; show_table: the outfall table is open.
     outfalls = NULL,
     outfalls_original = NULL,
     outfalls_icis = NULL,
-    pending_move = NULL,
+    editing = FALSE,
+    edit_start = NULL,
     outfalls_permit = NULL,
     unit_shapes = list(),
-    map_redraw = 0
+    map_redraw = 0,
+    show_table = FALSE
   )
 
   # ── Jurisdiction ────────────────────────────────────────────────────────────
@@ -531,6 +535,8 @@ server <- function(input, output, session) {
       rv$outfalls_original <- NULL
       rv$outfalls_icis <- NULL
       rv$outfalls_permit <- NULL
+      rv$editing <- FALSE
+      rv$edit_start <- NULL
     }
     rv$jurisdiction <- id
     current_page("select")
@@ -965,8 +971,10 @@ server <- function(input, output, session) {
     default_water_type <- isolate(rv$saved_water_type) %||%
       s$default_water_type
 
+    show_table <- isTRUE(isolate(rv$show_table))
     tagList(jurisdiction_strip(), sidebarLayout(
       sidebarPanel(
+        width = 3,
         # Show retry UI when facility cache failed to load
         uiOutput("facility_load_status"),
         selectizeInput(
@@ -975,13 +983,10 @@ server <- function(input, output, session) {
           choices = "",
           options = list(placeholder = 'Type to search...')
         ),
-        fluidRow(
-          column(
-            6,
-            dateInput("date_start", "Start Date", value = default_date_start)
-          ),
-          column(6, dateInput("date_end", "End Date", value = default_date_end))
-        ),
+        # One under the other: side by side they are cut off in the narrow
+        # sidebar on smaller screens.
+        dateInput("date_start", "Start Date", value = default_date_start),
+        dateInput("date_end", "End Date", value = default_date_end),
         hr(),
         actionButton("back_home", "Return Home"),
         hr(),
@@ -996,11 +1001,35 @@ server <- function(input, output, session) {
         )
       ),
       mainPanel(
-        fluidRow(
-          column(6, leafletOutput("map", height = "400px")),
-          column(6, uiOutput("facility_details"))
-        ),
-        uiOutput("receiving_waters_panel"),
+        width = 9,
+        # The permit's map (facility details on it), the location and table
+        # buttons under it, and the outfall table, closed to start with.
+        shinyjs::hidden(div(
+          id = "map_block",
+          div(
+            id = "map_wrap",
+            class = paste("permit-map", if (isTRUE(isolate(rv$editing))) "editing"),
+            leafletOutput("map", height = "calc(100vh - 250px)"),
+            div(class = "map-edit-banner",
+                "Drag outfalls to their discharge points, then Save edits.")
+          ),
+          div(
+            class = "permit-map-toolbar",
+            uiOutput("location_tools", class = "map-tools"),
+            div(
+              class = "map-tools",
+              actionButton(
+                "toggle_outfall_table",
+                if (show_table) "Hide outfall table" else "Show outfall table",
+                icon = icon("table"), class = "btn-outline-secondary btn-sm"
+              ),
+              uiOutput("echo_link", inline = TRUE)
+            )
+          ),
+          (if (show_table) identity else shinyjs::hidden)(
+            div(id = "outfall_table_block", uiOutput("receiving_waters_panel"))
+          )
+        )),
         hr(),
         shinyjs::hidden(
           div(
@@ -1275,6 +1304,7 @@ server <- function(input, output, session) {
       )
       shinyjs::hide("filters_block")
       shinyjs::hide("fetch_dmr")
+      shinyjs::hide("map_block")
       return()
     }
     # A newly picked permit (not the same one restored on returning to this
@@ -1284,6 +1314,7 @@ server <- function(input, output, session) {
       load_receiving_waters(input$permit_id)
     }
     rv$selected_facility <- facility_match
+    shinyjs::show("map_block")
     shinyjs::show("filters_block")
     shinyjs::show("fetch_dmr")
   })
@@ -1292,9 +1323,10 @@ server <- function(input, output, session) {
   # Each outfall is matched to an ATTAINS assessment unit by location
   # (stored by update_attains.R; matched here if missing), and the Water
   # Type is set from those units by the jurisdiction's
-  # attains.water_type_rules. The writer can drag an outfall on the map to
-  # its discharge point to re-match it. Moves last for the session only;
-  # they are not saved anywhere yet.
+  # attains.water_type_rules. With Edit locations on, the writer can drag
+  # outfalls to their discharge points (each is matched again), then save
+  # the moves for everyone (R/location_edits.R) or keep them for the
+  # session.
   permit_state <- function() toupper(substr(rv$outfalls_permit %||% "", 1, 2))
 
   # The state's assessment units (water type, use class, uses) stored by
@@ -1373,6 +1405,8 @@ server <- function(input, output, session) {
 
   load_receiving_waters <- function(permit_id) {
     rv$outfalls_permit <- permit_id
+    rv$editing <- FALSE
+    rv$edit_start <- NULL
     nearby(empty_nearby())
     o <- tryCatch(
       apply_location_edits(load_permit_outfalls(SQLITE_PATH, permit_id), NULL),
@@ -1397,7 +1431,7 @@ server <- function(input, output, session) {
         last <- ed[order(o$edit_on[ed], decreasing = TRUE)][1]
         showNotification(
           sprintf(
-            "%s for this permit %s been moved by permit writers (most recently on %s by %s). See Receiving waters.",
+            "%s for this permit %s been moved by permit writers (most recently on %s by %s). See the outfall table.",
             if (length(ed) == 1) "1 outfall location" else paste(length(ed), "outfall locations"),
             if (length(ed) == 1) "has" else "have",
             o$edit_on[last], o$edit_by[last]
@@ -1471,44 +1505,173 @@ server <- function(input, output, session) {
     o <- rv$outfalls
     div(
       class = "receiving-waters-panel",
-      h5("Receiving waters"),
       p(
         class = "text-muted small",
         "Each outfall is matched to the nearest ATTAINS assessment unit. ",
         "The Water Type under Settings is set from these. If an outfall is ",
-        "in the wrong place, drag its marker to the discharge point and it ",
-        "is matched again. ",
+        "in the wrong place, click Edit locations under the map and drag it ",
+        "to the discharge point; it is matched again. ",
         if (is.null(LOCATION_DB)) {
           "Moves are kept for this session only."
         } else {
-          "You can save the new location so everyone sees it."
+          "Save edits saves the new locations so everyone sees them."
         }
       ),
-      if (!is.null(o) && (any(o$moved) || (!is.null(LOCATION_DB) && any(!is.na(o$edit_on))))) {
-        div(
-          class = "rw-location-actions",
-          if (any(o$moved)) {
-            actionButton("reset_outfalls", "Undo unsaved moves", icon = icon("rotate-left"),
-                         class = "btn-outline-secondary btn-sm")
-          },
-          if (!is.null(LOCATION_DB) && any(!is.na(o$edit_on))) {
-            actionButton("restore_icis_locations", "Restore ICIS locations",
-                         icon = icon("location-dot"), class = "btn-outline-secondary btn-sm")
-          }
-        )
-      },
       receiving_waters_ui(jur_s(), o, restore = !is.null(LOCATION_DB))
     )
   })
 
+  observeEvent(input$toggle_outfall_table, {
+    rv$show_table <- !isTRUE(rv$show_table)
+    shinyjs::toggle("outfall_table_block", condition = rv$show_table)
+    updateActionButton(
+      session, "toggle_outfall_table",
+      label = if (rv$show_table) "Hide outfall table" else "Show outfall table"
+    )
+  })
+
+  output$echo_link <- renderUI({
+    req(rv$selected_facility)
+    tags$a(
+      href = paste0("https://echo.epa.gov/detailed-facility-report?fid=",
+                    utils::URLencode(rv$selected_facility$SourceID %||% "", reserved = TRUE),
+                    "&sys=NPDES"),
+      target = "_blank", class = "btn btn-outline-secondary btn-sm",
+      icon("arrow-up-right-from-square"), "Open ECHO page"
+    )
+  })
+
+  # ── Editing outfall locations ──────────────────────────────────────────────
+  # Edit locations makes the outfalls draggable; Save edits saves every
+  # moved outfall at once (or keeps the moves for the session) and Cancel
+  # puts them back where they were when editing started.
+  output$location_tools <- renderUI({
+    req(rv$selected_facility)
+    o <- rv$outfalls
+    if (is.null(o) || !any(!is.na(o$lat))) {
+      return(tags$small(class = "text-muted", "No outfall locations in ICIS to edit."))
+    }
+    if (isTRUE(rv$editing)) {
+      n <- sum(o$moved)
+      tagList(
+        actionButton("save_location_edits", "Save edits", icon = icon("check"),
+                     class = "btn-primary btn-sm"),
+        actionButton("cancel_location_edits", "Cancel", class = "btn-outline-secondary btn-sm"),
+        if (!is.null(LOCATION_DB) && any(!is.na(o$edit_on))) {
+          actionButton("restore_icis_locations", "Restore ICIS locations",
+                       icon = icon("location-dot"), class = "btn-outline-secondary btn-sm")
+        },
+        tags$span(
+          class = "map-tools-hint",
+          if (n == 0) "Drag outfalls to move them." else sprintf("%d outfall%s moved.", n, if (n == 1) "" else "s")
+        )
+      )
+    } else {
+      tagList(
+        actionButton("edit_locations", "Edit locations", icon = icon("up-down-left-right"),
+                     class = "btn-outline-primary btn-sm"),
+        if (any(o$moved)) {
+          tagList(
+            actionButton("reset_outfalls", "Undo unsaved moves", icon = icon("rotate-left"),
+                         class = "btn-outline-secondary btn-sm"),
+            tags$span(class = "map-tools-hint", "Moves kept for this session only.")
+          )
+        }
+      )
+    }
+  })
+
+  observeEvent(input$edit_locations, {
+    req(rv$outfalls)
+    rv$edit_start <- rv$outfalls
+    rv$editing <- TRUE
+  })
+
+  # Turning editing on or off: redraw the outfalls (draggable or not) and
+  # mark the map.
+  observeEvent(rv$editing, ignoreInit = TRUE, {
+    shinyjs::toggleClass("map_wrap", "editing", condition = isTRUE(rv$editing))
+    rv$map_redraw <- rv$map_redraw + 1
+  })
+
+  observeEvent(input$cancel_location_edits, {
+    st <- rv$edit_start
+    changed <- !is.null(st) && !is.null(rv$outfalls) &&
+      !isTRUE(all.equal(st[, c("lat", "lon")], rv$outfalls[, c("lat", "lon")]))
+    if (!is.null(st)) rv$outfalls <- st
+    rv$edit_start <- NULL
+    rv$editing <- FALSE
+    if (changed) apply_receiving_water_types("Moves canceled. ")
+  })
+
+  # Rows of `base` (an outfalls table) replaced by the same outfalls' rows
+  # of `o`.
+  replace_outfall_rows <- function(base, o, nmbrs) {
+    if (is.null(base)) return(base)
+    j <- match(nmbrs, base$perm_feature_nmbr)
+    ok <- !is.na(j)
+    base[j[ok], ] <- o[match(nmbrs[ok], o$perm_feature_nmbr), names(base)]
+    base
+  }
+
+  observeEvent(input$save_location_edits, {
+    o <- rv$outfalls
+    mv <- which(o$moved)
+    if (!length(mv)) {
+      rv$editing <- FALSE
+      return()
+    }
+    if (is.null(LOCATION_DB)) {
+      rv$editing <- FALSE
+      showNotification("The moves are kept for this session only (no location database is set up).",
+                       type = "message")
+      return()
+    }
+    showModal(modalDialog(
+      title = if (length(mv) == 1) {
+        sprintf("Save outfall %s's new location?", o$perm_feature_nmbr[mv])
+      } else {
+        sprintf("Save %d new outfall locations?", length(mv))
+      },
+      p(
+        "Saved locations are shown to everyone who opens this permit, with ",
+        "your name and today's date. They can be put back at the ICIS ",
+        "locations later."
+      ),
+      tags$ul(lapply(mv, function(i) {
+        tags$li(sprintf(
+          "%s: %s", o$perm_feature_nmbr[i],
+          if (is.na(o$assessmentunitname[i])) "no assessment unit nearby" else o$assessmentunitname[i]
+        ))
+      })),
+      textAreaInput(
+        "move_note", "Why they moved (optional)", width = "100%", rows = 2,
+        placeholder = "For example: discharge points from the permit application map"
+      ),
+      footer = tagList(
+        modalButton("Keep editing"),
+        actionButton("keep_moves_session", "This session only"),
+        actionButton("save_outfall_moves", "Save for everyone", class = "btn-primary")
+      ),
+      # Wide enough for the three buttons on one line.
+      size = "l",
+      easyClose = FALSE
+    ))
+  })
+
+  observeEvent(input$keep_moves_session, {
+    removeModal()
+    rv$editing <- FALSE
+    showNotification("The moves are kept for this session only.", type = "message")
+  })
+
   observeEvent(input$map_marker_dragend, {
     ev <- input$map_marker_dragend
-    req(startsWith(ev$id %||% "", "outfall_"), !is.null(rv$outfalls))
+    req(isTRUE(rv$editing), startsWith(ev$id %||% "", "outfall_"), !is.null(rv$outfalls))
     nmbr <- sub("^outfall_", "", ev$id)
     o <- rv$outfalls
     i <- which(o$perm_feature_nmbr == nmbr)
     req(length(i) == 1)
-    before <- list(lat = o$lat[i], lon = o$lon[i], source = o$location_source[i])
     o$lat[i] <- round(ev$lat, 6)
     o$lon[i] <- round(ev$lng, 6)
     o$moved[i] <- TRUE
@@ -1536,30 +1699,6 @@ server <- function(input, output, session) {
       nmbr,
       if (is.na(o$assessmentunitname[i])) "no assessment unit nearby" else o$assessmentunitname[i]
     ))
-    if (!is.null(LOCATION_DB)) {
-      rv$pending_move <- list(
-        permit = rv$outfalls_permit, nmbr = nmbr,
-        old_lat = before$lat, old_lon = before$lon, old_source = before$source,
-        new_lat = o$lat[i], new_lon = o$lon[i]
-      )
-      showModal(modalDialog(
-        title = sprintf("Save outfall %s's new location?", nmbr),
-        p(
-          "A saved location is shown to everyone who opens this permit, ",
-          "with your name and today's date. It can be put back at the ICIS ",
-          "location later."
-        ),
-        textAreaInput(
-          "move_note", "Why it moved (optional)", width = "100%", rows = 2,
-          placeholder = "For example: discharge point from the permit application map"
-        ),
-        footer = tagList(
-          modalButton("Only for this session"),
-          actionButton("save_outfall_move", "Save for everyone", class = "btn-primary")
-        ),
-        easyClose = FALSE
-      ))
-    }
   })
 
   # Who made an edit: the Posit Connect username (locally, the computer's).
@@ -1568,47 +1707,55 @@ server <- function(input, output, session) {
     if (is.null(u) || !nzchar(u)) paste0(Sys.info()[["user"]], " (local)") else u
   }
 
-  observeEvent(input$save_outfall_move, {
-    pm <- rv$pending_move
+  # Save every moved outfall (old location: the last saved or ICIS one).
+  observeEvent(input$save_outfall_moves, {
     removeModal()
-    rv$pending_move <- NULL
-    req(pm, identical(pm$permit, rv$outfalls_permit))
-    note <- input$move_note
-    who <- edit_user()
-    res <- tryCatch(
-      save_location_edit(
-        LOCATION_DB, pm$permit, pm$nmbr, pm$old_lat, pm$old_lon, pm$old_source,
-        pm$new_lat, pm$new_lon, who, note
-      ),
-      error = function(e) e
-    )
-    if (inherits(res, "error")) {
-      showNotification(
-        paste0("Could not save outfall ", pm$nmbr, "'s location (", conditionMessage(res),
-               "). It is kept for this session only."),
-        type = "error", duration = 10
-      )
-      return()
-    }
     o <- rv$outfalls
-    i <- match(pm$nmbr, o$perm_feature_nmbr)
-    # Only if the marker is still where it was saved (not dragged again since).
-    if (!is.na(i) && isTRUE(all.equal(c(o$lat[i], o$lon[i]), c(pm$new_lat, pm$new_lon)))) {
+    orig <- rv$outfalls_original
+    mv <- which(o$moved)
+    req(length(mv))
+    note <- input$move_note
+    note <- if (nzchar(trimws(note %||% ""))) trimws(note) else NA_character_
+    who <- edit_user()
+    saved <- character(0)
+    for (i in mv) {
+      nm <- o$perm_feature_nmbr[i]
+      j <- match(nm, orig$perm_feature_nmbr)
+      res <- tryCatch(
+        save_location_edit(
+          LOCATION_DB, rv$outfalls_permit, nm, orig$lat[j], orig$lon[j],
+          orig$location_source[j], o$lat[i], o$lon[i], who, note
+        ),
+        error = function(e) e
+      )
+      if (inherits(res, "error")) {
+        showNotification(
+          paste0("Could not save outfall ", nm, "'s location (", conditionMessage(res),
+                 "). It is kept for this session only."),
+          type = "error", duration = 10
+        )
+        next
+      }
       o$location_source[i] <- "Edited"
       o$moved[i] <- FALSE
       o$edit_by[i] <- who
       o$edit_on[i] <- edit_date(res$submitdatetime[1])
-      o$edit_note[i] <- if (nzchar(trimws(note %||% ""))) trimws(note) else NA_character_
-      rv$outfalls <- o
-      # Undo of unsaved moves now comes back to the saved location.
-      orig <- rv$outfalls_original
-      j <- match(pm$nmbr, orig$perm_feature_nmbr)
-      if (!is.na(j)) {
-        orig[j, ] <- o[i, names(orig)]
-        rv$outfalls_original <- orig
-      }
+      o$edit_note[i] <- note
+      saved <- c(saved, nm)
     }
-    showNotification(sprintf("Outfall %s's location saved.", pm$nmbr), type = "message")
+    rv$outfalls <- o
+    # Undo of unsaved moves now comes back to the saved locations.
+    rv$outfalls_original <- replace_outfall_rows(orig, o, saved)
+    rv$edit_start <- NULL
+    rv$editing <- FALSE
+    if (length(saved)) {
+      showNotification(
+        sprintf("Saved the new location%s of outfall%s %s.",
+                if (length(saved) > 1) "s" else "", if (length(saved) > 1) "s" else "",
+                paste(saved, collapse = ", ")),
+        type = "message"
+      )
+    }
   })
 
   # The restore dialog; `selected`: outfall numbers ticked to start with
@@ -1679,10 +1826,9 @@ server <- function(input, output, session) {
       )
     }
     rv$outfalls <- o
-    orig <- rv$outfalls_original
-    j <- match(done, orig$perm_feature_nmbr)
-    orig[j[!is.na(j)], ] <- o[match(done[!is.na(j)], o$perm_feature_nmbr), names(orig)]
-    rv$outfalls_original <- orig
+    rv$outfalls_original <- replace_outfall_rows(rv$outfalls_original, o, done)
+    # Cancel keeps the restore.
+    rv$edit_start <- replace_outfall_rows(rv$edit_start, o, done)
     fetch_unit_shapes()
     rv$map_redraw <- rv$map_redraw + 1
     apply_receiving_water_types(sprintf(
@@ -1702,7 +1848,7 @@ server <- function(input, output, session) {
     leafletProxy("map") %>%
       clearGroup("Outfalls") %>%
       clearGroup("Receiving water") %>%
-      draw_receiving_waters(rv$outfalls, rv$unit_shapes) %>%
+      draw_receiving_waters(rv$outfalls, rv$unit_shapes, draggable = isTRUE(rv$editing)) %>%
       clearGroup("Nearby waters") %>%
       draw_nearby_waters(nearby(), rv$outfalls)
   })
@@ -2593,11 +2739,11 @@ server <- function(input, output, session) {
   })
 
   # --- OUTPUTS: Summary page
-  # Matched assessment units (blue) and draggable outfall markers. Works on
-  # a new map or a leafletProxy. Outfalls that share a location (several
-  # placed at the facility) are spread in a small circle so each marker can
-  # be picked up; the offset is only for display.
-  draw_receiving_waters <- function(m, o, shapes) {
+  # Matched assessment units and the outfall markers (draggable while Edit
+  # locations is on). Works on a new map or a leafletProxy. Outfalls that
+  # share a location (several placed at the facility) are spread in a small
+  # circle so each marker can be picked up; the offset is only for display.
+  draw_receiving_waters <- function(m, o, shapes, draggable = FALSE) {
     if (is.null(o) || !nrow(o)) {
       return(m)
     }
@@ -2661,7 +2807,8 @@ server <- function(input, output, session) {
       label = format_outfall_label_short(o$perm_feature_nmbr, o$perm_feature_type_code),
       labelOptions = labelOptions(permanent = TRUE, direction = "right",
                                   offset = c(MAP_ICON_PX / 2, 0)),
-      options = markerOptions(draggable = TRUE, title = "Drag to the discharge point"),
+      options = markerOptions(draggable = draggable,
+                              title = if (draggable) "Drag to the discharge point" else ""),
       group = "Outfalls"
     )
   }
@@ -2781,7 +2928,7 @@ server <- function(input, output, session) {
       addTiles(group = "Street map") %>%
       # Nearby waters go under the matched units (overlayPane is 400).
       addMapPane("nearby_waters", zIndex = 380) %>%
-      draw_receiving_waters(o, isolate(rv$unit_shapes))
+      draw_receiving_waters(o, isolate(rv$unit_shapes), draggable = isTRUE(isolate(rv$editing)))
     if (isTRUE(is.finite(f$FacLat) && is.finite(f$FacLong))) {
       m <- addMarkers(
         m,
@@ -2802,7 +2949,10 @@ server <- function(input, output, session) {
         options = layersControlOptions(collapsed = FALSE)
       ) %>%
       hideGroup("Street map") %>%
-      addControl(map_legend(), position = "bottomleft")
+      addControl(facility_details_html(f), position = "topleft", className = "map-details") %>%
+      addControl(map_legend(), position = "bottomleft") %>%
+      # The facility details take the top left; zoom buttons go bottom right.
+      htmlwidgets::onRender("function(el, x) { this.zoomControl.setPosition('bottomright'); }")
     # Frame the facility and outfalls with 100 m to spare.
     lat <- c(f$FacLat, o$lat)
     lon <- c(f$FacLong, o$lon)
@@ -2814,12 +2964,9 @@ server <- function(input, output, session) {
     fitBounds(m, b[1], b[2], b[3], b[4])
   })
 
-  # Add more robust facility details
-
-  output$facility_details <- renderUI({
-    req(rv$selected_facility)
-    f <- rv$selected_facility
-
+  # Facility details shown on the map (the permit number and name are in
+  # the search box).
+  facility_details_html <- function(f) {
     # Map permit status codes to human-readable labels
     status_labels <- c(
       "EFF" = "Effective",
@@ -2848,35 +2995,14 @@ server <- function(input, output, session) {
       error = function(e) "—"
     )
 
-    permit_id <- f$SourceID %||% "—"
-    fac_name <- f$CWPName %||% "—"
-    city <- f$city %||% "—"
-    state <- f$state_code %||% "—"
-    echo_url <- paste0(
-      "https://echo.epa.gov/detailed-facility-report?fid=",
-      permit_id,
-      "&sys=NPDES"
-    )
-
-    tagList(
-      h4("Facility Details"),
-      tags$table(
-        style = "line-height:1.8; font-size:14px;",
-        tags$tr(tags$td(tags$b("Permit #:")), tags$td(permit_id)),
-        tags$tr(tags$td(tags$b("Facility Name:")), tags$td(fac_name)),
-        tags$tr(tags$td(tags$b("City:")), tags$td(city)),
-        tags$tr(tags$td(tags$b("State:")), tags$td(state)),
-        tags$tr(tags$td(tags$b("Last Status:")), tags$td(status_text)),
-        tags$tr(tags$td(tags$b("Effective Date:")), tags$td(status_date_text))
-      ),
-      br(),
-      tags$a(
-        href = echo_url,
-        target = "_blank",
-        "Click here to open ECHO page"
-      )
-    )
-  })
+    place <- paste(Filter(function(x) !is.na(x) && nzchar(x),
+                          c(f$city %||% NA, f$state_code %||% NA)), collapse = ", ")
+    as.character(tags$div(
+      if (nzchar(place)) tags$div(class = "md-place", place),
+      tags$div(tags$span(class = "md-label", "Last status:"), status_text),
+      tags$div(tags$span(class = "md-label", "Effective date:"), status_date_text)
+    ))
+  }
 
   # Coverage summary header — static description + last monitoring period date
   output$coverage_summary_header <- renderUI({

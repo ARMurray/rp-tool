@@ -101,11 +101,33 @@
 .wqs-changes { max-height: 55vh; overflow-y: auto; margin-bottom: 16px; }
 .wqs-changes thead th { position: sticky; top: 0; background: #fff; }
 
-/* Permit search page: receiving water of each outfall */
-.receiving-waters-panel { margin-top: 14px; }
-.receiving-waters-panel h5 { margin-bottom: 4px; }
+/* Permit search page: the map, with the facility details on it */
+.permit-map { position: relative; border-radius: 6px; overflow: hidden; }
+.permit-map #map { min-height: 460px; }
+.permit-map.editing { box-shadow: 0 0 0 3px #e69f00; }
+.permit-map .map-edit-banner {
+  display: none; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  z-index: 1000; pointer-events: none; white-space: nowrap;
+  background: #fff7e6; border: 1px solid #e69f00; border-radius: 4px;
+  padding: 4px 10px; font-size: 13px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.permit-map.editing .map-edit-banner { display: block; }
+.leaflet-control.map-details {
+  background: rgba(255, 255, 255, 0.92); border-radius: 4px; padding: 6px 10px;
+  font-size: 13px; line-height: 1.45; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.map-details .md-place { font-weight: 600; }
+.map-details .md-label { color: #5f6b73; margin-right: 4px; }
+.permit-map-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; flex-wrap: wrap; margin: 8px 0 4px;
+}
+.permit-map-toolbar .map-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.permit-map-toolbar .map-tools-hint { font-size: 13px; color: #5f6b73; }
+
+/* Permit search page: receiving water of each outfall (the outfall table) */
+.receiving-waters-panel { margin-top: 10px; }
 .receiving-waters .rw-swatch { display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: 3px; border-radius: 2px; }
-.receiving-waters-panel .rw-location-actions { display: flex; gap: 8px; margin: -4px 0 8px; }
 .receiving-waters { font-size: 12.5px; margin-bottom: 0; }
 .receiving-waters th { font-weight: 600; white-space: nowrap; }
 .receiving-waters td { vertical-align: top; }
