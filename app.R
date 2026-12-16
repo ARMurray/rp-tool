@@ -487,11 +487,18 @@ server <- function(input, output, session) {
     # turned on (for Cancel); unit_shapes caches ATTAINS geometry by
     # assessment unit id; map_redraw is bumped to redraw the outfalls on
     # the existing map; show_table: the outfall table is open.
+    # facility (R/location_edits.R facility_state()) is the facility point
+    # on the map, with facility_original, facility_icis and
+    # edit_start_facility its counterparts of the outfall tables.
     outfalls = NULL,
     outfalls_original = NULL,
     outfalls_icis = NULL,
+    facility = NULL,
+    facility_original = NULL,
+    facility_icis = NULL,
     editing = FALSE,
     edit_start = NULL,
+    edit_start_facility = NULL,
     outfalls_permit = NULL,
     unit_shapes = list(),
     map_redraw = 0,
@@ -535,8 +542,12 @@ server <- function(input, output, session) {
       rv$outfalls_original <- NULL
       rv$outfalls_icis <- NULL
       rv$outfalls_permit <- NULL
+      rv$facility <- NULL
+      rv$facility_original <- NULL
+      rv$facility_icis <- NULL
       rv$editing <- FALSE
       rv$edit_start <- NULL
+      rv$edit_start_facility <- NULL
     }
     rv$jurisdiction <- id
     current_page("select")
@@ -1311,7 +1322,7 @@ server <- function(input, output, session) {
     # page): load its outfalls and set the Water Type from their receiving
     # waters. Set before selected_facility so the map draws them.
     if (!identical(rv$outfalls_permit, input$permit_id)) {
-      load_receiving_waters(input$permit_id)
+      load_receiving_waters(input$permit_id, facility_match)
     }
     rv$selected_facility <- facility_match
     shinyjs::show("map_block")
@@ -1403,17 +1414,40 @@ server <- function(input, output, session) {
     proxy %>% clearGroup("Nearby waters") %>% draw_nearby_waters(nb, rv$outfalls)
   })
 
-  load_receiving_waters <- function(permit_id) {
+  # A missing facility_locations table (sewershed_plus's run_sql.R not run
+  # yet) is reported once per session, not on every permit.
+  facility_read_warned <- FALSE
+
+  load_receiving_waters <- function(permit_id, f) {
     rv$outfalls_permit <- permit_id
     rv$editing <- FALSE
     rv$edit_start <- NULL
+    rv$edit_start_facility <- NULL
     nearby(empty_nearby())
     o <- tryCatch(
       apply_location_edits(load_permit_outfalls(SQLITE_PATH, permit_id), NULL),
       error = function(e) NULL
     )
     rv$outfalls_icis <- o
+    fac_icis <- facility_state(f$FacLat, f$FacLong)
+    fac <- fac_icis
     # Locations saved by earlier users.
+    if (!is.null(LOCATION_DB)) {
+      fe <- tryCatch(
+        load_facility_edit(LOCATION_DB, permit_id),
+        error = function(e) {
+          if (!facility_read_warned) {
+            showNotification(
+              paste("The saved facility location could not be read:", conditionMessage(e)),
+              type = "warning"
+            )
+            facility_read_warned <<- TRUE
+          }
+          NULL
+        }
+      )
+      fac <- facility_state(f$FacLat, f$FacLong, fe)
+    }
     if (!is.null(o) && !is.null(LOCATION_DB)) {
       edits <- tryCatch(
         load_location_edits(LOCATION_DB, permit_id),
@@ -1426,19 +1460,30 @@ server <- function(input, output, session) {
         }
       )
       o <- apply_location_edits(o, edits)
-      ed <- which(!is.na(o$edit_on))
-      if (length(ed)) {
-        last <- ed[order(o$edit_on[ed], decreasing = TRUE)][1]
-        showNotification(
-          sprintf(
-            "%s for this permit %s been moved by permit writers (most recently on %s by %s). See the outfall table.",
-            if (length(ed) == 1) "1 outfall location" else paste(length(ed), "outfall locations"),
-            if (length(ed) == 1) "has" else "have",
-            o$edit_on[last], o$edit_by[last]
-          ),
-          type = "message", duration = 10
-        )
-      }
+    }
+    # Outfalls with no location of their own go where the facility is.
+    o <- follow_facility(o, fac)$outfalls
+    rv$facility_icis <- fac_icis
+    rv$facility <- fac
+    rv$facility_original <- fac
+    who <- data.frame(
+      on = c(if (!is.null(o)) o$edit_on, fac$edit_on),
+      by = c(if (!is.null(o)) o$edit_by, fac$edit_by),
+      stringsAsFactors = FALSE
+    )
+    who <- who[!is.na(who$on), , drop = FALSE]
+    if (nrow(who)) {
+      n_out <- if (is.null(o)) 0 else sum(!is.na(o$edit_on))
+      last <- order(who$on, decreasing = TRUE)[1]
+      showNotification(
+        sprintf(
+          "%s for this permit %s been moved by permit writers (most recently on %s by %s). See the outfall table.",
+          location_list(identical(fac$source, "Edited"), n_out),
+          if (nrow(who) == 1) "has" else "have",
+          who$on[last], who$by[last]
+        ),
+        type = "message", duration = 10
+      )
     }
     todo <- if (!is.null(o)) which(is.na(o$match_method) & !is.na(o$lat))
     if (length(todo)) {
@@ -1508,18 +1553,41 @@ server <- function(input, output, session) {
       p(
         class = "text-muted small",
         "Each outfall is matched to the nearest ATTAINS assessment unit. ",
-        "The Water Type under Settings is set from these. If an outfall is ",
-        "in the wrong place, click Edit locations under the map and drag it ",
-        "to the discharge point; it is matched again. ",
+        "The Water Type under Settings is set from these. If an outfall or ",
+        "the facility is in the wrong place, click Edit locations under the ",
+        "map and drag it; outfalls are matched again. ",
         if (is.null(LOCATION_DB)) {
           "Moves are kept for this session only."
         } else {
           "Save edits saves the new locations so everyone sees them."
         }
       ),
+      facility_location_note(rv$facility),
       receiving_waters_ui(jur_s(), o, restore = !is.null(LOCATION_DB))
     )
   })
+
+  # Where the facility point came from, when it is not ICIS's.
+  facility_location_note <- function(fac) {
+    if (is.null(fac)) return(NULL)
+    if (isTRUE(fac$moved)) {
+      return(p(class = "small text-primary", "Facility moved on the map (not saved)."))
+    }
+    if (!identical(fac$source, "Edited")) return(NULL)
+    note <- fac$edit_note
+    p(
+      class = "small text-primary",
+      sprintf("Facility location edited by %s on %s%s", fac$edit_by, fac$edit_on,
+              if (!is.na(note) && nzchar(note)) paste0(": ", note) else ""),
+      if (!is.null(LOCATION_DB)) {
+        tagList(" (", tags$a(
+          href = "#", class = "rw-restore",
+          onclick = "Shiny.setInputValue('restore_icis_one', 'facility', {priority: 'event'}); return false;",
+          "restore ICIS location", .noWS = "outside"
+        ), ")")
+      }
+    )
+  }
 
   observeEvent(input$toggle_outfall_table, {
     rv$show_table <- !isTRUE(rv$show_table)
@@ -1541,36 +1609,49 @@ server <- function(input, output, session) {
     )
   })
 
-  # ── Editing outfall locations ──────────────────────────────────────────────
-  # Edit locations makes the outfalls draggable; Save edits saves every
-  # moved outfall at once (or keeps the moves for the session) and Cancel
-  # puts them back where they were when editing started.
+  # ── Editing outfall and facility locations ─────────────────────────────────
+  # Edit locations makes the outfalls and the facility draggable; Save edits
+  # saves every move at once (or keeps the moves for the session) and Cancel
+  # puts them back where they were when editing started. Outfalls with no
+  # location of their own move with the facility.
+  fac_on_map <- function(f) !is.null(f) && isTRUE(is.finite(f$lat) && is.finite(f$lon))
+  outfalls_moved <- function(o) if (is.null(o)) integer(0) else which(o$moved %in% TRUE)
+
   output$location_tools <- renderUI({
     req(rv$selected_facility)
     o <- rv$outfalls
-    if (is.null(o) || !any(!is.na(o$lat))) {
-      return(tags$small(class = "text-muted", "No outfall locations in ICIS to edit."))
+    fac <- rv$facility
+    if (!fac_on_map(fac) && (is.null(o) || !any(!is.na(o$lat)))) {
+      return(tags$small(class = "text-muted", "No facility or outfall locations in ICIS to edit."))
     }
+    n <- length(outfalls_moved(o))
+    fac_moved <- isTRUE(fac$moved)
     if (isTRUE(rv$editing)) {
-      n <- sum(o$moved)
       tagList(
         actionButton("save_location_edits", "Save edits", icon = icon("check"),
                      class = "btn-primary btn-sm"),
         actionButton("cancel_location_edits", "Cancel", class = "btn-outline-secondary btn-sm"),
-        if (!is.null(LOCATION_DB) && any(!is.na(o$edit_on))) {
+        if (!is.null(LOCATION_DB) &&
+            ((!is.null(o) && any(!is.na(o$edit_on))) || identical(fac$source, "Edited"))) {
           actionButton("restore_icis_locations", "Restore ICIS locations",
                        icon = icon("location-dot"), class = "btn-outline-secondary btn-sm")
         },
         tags$span(
           class = "map-tools-hint",
-          if (n == 0) "Drag outfalls to move them." else sprintf("%d outfall%s moved.", n, if (n == 1) "" else "s")
+          if (n == 0 && !fac_moved) {
+            "Drag the facility or outfalls to move them."
+          } else {
+            paste0(paste(c(if (fac_moved) "Facility",
+                           if (n) sprintf("%d outfall%s", n, if (n == 1) "" else "s")),
+                         collapse = " and "), " moved.")
+          }
         )
       )
     } else {
       tagList(
         actionButton("edit_locations", "Edit locations", icon = icon("up-down-left-right"),
                      class = "btn-outline-primary btn-sm"),
-        if (any(o$moved)) {
+        if (n || fac_moved) {
           tagList(
             actionButton("reset_outfalls", "Undo unsaved moves", icon = icon("rotate-left"),
                          class = "btn-outline-secondary btn-sm"),
@@ -1582,8 +1663,9 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$edit_locations, {
-    req(rv$outfalls)
+    req(!is.null(rv$outfalls) || fac_on_map(rv$facility))
     rv$edit_start <- rv$outfalls
+    rv$edit_start_facility <- rv$facility
     rv$editing <- TRUE
   })
 
@@ -1596,11 +1678,15 @@ server <- function(input, output, session) {
 
   observeEvent(input$cancel_location_edits, {
     st <- rv$edit_start
+    sf <- rv$edit_start_facility
     changed <- !is.null(st) && !is.null(rv$outfalls) &&
       !isTRUE(all.equal(st[, c("lat", "lon")], rv$outfalls[, c("lat", "lon")]))
     if (!is.null(st)) rv$outfalls <- st
+    if (!is.null(sf)) rv$facility <- sf
     rv$edit_start <- NULL
+    rv$edit_start_facility <- NULL
     rv$editing <- FALSE
+    rv$map_redraw <- rv$map_redraw + 1
     if (changed) apply_receiving_water_types("Moves canceled. ")
   })
 
@@ -1616,8 +1702,9 @@ server <- function(input, output, session) {
 
   observeEvent(input$save_location_edits, {
     o <- rv$outfalls
-    mv <- which(o$moved)
-    if (!length(mv)) {
+    mv <- outfalls_moved(o)
+    fac_moved <- isTRUE(rv$facility$moved)
+    if (!length(mv) && !fac_moved) {
       rv$editing <- FALSE
       return()
     }
@@ -1627,23 +1714,45 @@ server <- function(input, output, session) {
                        type = "message")
       return()
     }
+    unit_name <- function(i) {
+      if (is.na(o$assessmentunitname[i])) "no assessment unit nearby" else o$assessmentunitname[i]
+    }
+    # Outfalls that ICIS has no location for, which moved with the facility.
+    followers <- if (fac_moved && !is.null(o)) {
+      which(o$location_source %in% "ICIS facility" & !o$moved %in% TRUE)
+    } else {
+      integer(0)
+    }
+    n <- length(mv) + fac_moved
     showModal(modalDialog(
-      title = if (length(mv) == 1) {
-        sprintf("Save outfall %s's new location?", o$perm_feature_nmbr[mv])
+      title = if (n > 1) {
+        sprintf("Save %d new locations?", n)
+      } else if (fac_moved) {
+        "Save the facility's new location?"
       } else {
-        sprintf("Save %d new outfall locations?", length(mv))
+        sprintf("Save outfall %s's new location?", o$perm_feature_nmbr[mv])
       },
       p(
         "Saved locations are shown to everyone who opens this permit, with ",
         "your name and today's date. They can be put back at the ICIS ",
         "locations later."
       ),
-      tags$ul(lapply(mv, function(i) {
-        tags$li(sprintf(
-          "%s: %s", o$perm_feature_nmbr[i],
-          if (is.na(o$assessmentunitname[i])) "no assessment unit nearby" else o$assessmentunitname[i]
-        ))
-      })),
+      tags$ul(
+        if (fac_moved) {
+          tags$li(
+            "Facility",
+            if (length(followers)) {
+              sprintf(
+                " (outfall%s %s, which ICIS has no location for, moved with it: %s)",
+                if (length(followers) > 1) "s" else "",
+                paste(o$perm_feature_nmbr[followers], collapse = ", "),
+                paste(unique(vapply(followers, unit_name, "")), collapse = "; ")
+              )
+            }
+          )
+        },
+        lapply(mv, function(i) tags$li(sprintf("%s: %s", o$perm_feature_nmbr[i], unit_name(i))))
+      ),
       textAreaInput(
         "move_note", "Why they moved (optional)", width = "100%", rows = 2,
         placeholder = "For example: discharge points from the permit application map"
@@ -1665,9 +1774,54 @@ server <- function(input, output, session) {
     showNotification("The moves are kept for this session only.", type = "message")
   })
 
+  # Matching outfalls rows `i` again, with a message instead of an error
+  # when ATTAINS cannot be reached.
+  rematch_rows <- function(o, i, message) {
+    if (!length(i)) return(o)
+    withProgress(
+      message = message, value = 0.5,
+      tryCatch(
+        rematch_outfalls(o, permit_state(), i, permit_units()),
+        error = function(e) {
+          showNotification(paste("Could not reach ATTAINS:", conditionMessage(e)), type = "error")
+          for (k in MATCH_COLS) o[[k]][i] <- NA
+          o$match_method[i] <- "ATTAINS could not be reached"
+          o
+        }
+      )
+    )
+  }
+
   observeEvent(input$map_marker_dragend, {
     ev <- input$map_marker_dragend
-    req(isTRUE(rv$editing), startsWith(ev$id %||% "", "outfall_"), !is.null(rv$outfalls))
+    req(isTRUE(rv$editing))
+    # The facility: outfalls with no location of their own move with it.
+    if (identical(ev$id, "facility")) {
+      fac <- rv$facility
+      req(fac)
+      fac$lat <- round(ev$lat, 6)
+      fac$lon <- round(ev$lng, 6)
+      fac$moved <- TRUE
+      rv$facility <- fac
+      fo <- follow_facility(rv$outfalls, fac)
+      if (length(fo$rows)) {
+        o <- rematch_rows(fo$outfalls, fo$rows, "Finding receiving waters in ATTAINS...")
+        rv$outfalls <- o
+        fetch_unit_shapes()
+      }
+      rv$map_redraw <- rv$map_redraw + 1
+      if (length(fo$rows)) {
+        apply_receiving_water_types(sprintf(
+          "Facility moved; outfall%s %s moved with it. ",
+          if (length(fo$rows) > 1) "s" else "",
+          paste(rv$outfalls$perm_feature_nmbr[fo$rows], collapse = ", ")
+        ))
+      } else {
+        showNotification("Facility moved.", type = "message")
+      }
+      return()
+    }
+    req(startsWith(ev$id %||% "", "outfall_"), !is.null(rv$outfalls))
     nmbr <- sub("^outfall_", "", ev$id)
     o <- rv$outfalls
     i <- which(o$perm_feature_nmbr == nmbr)
@@ -1675,22 +1829,7 @@ server <- function(input, output, session) {
     o$lat[i] <- round(ev$lat, 6)
     o$lon[i] <- round(ev$lng, 6)
     o$moved[i] <- TRUE
-    o <- withProgress(
-      message = sprintf("Finding the receiving water for outfall %s...", nmbr),
-      value = 0.5,
-      tryCatch(
-        rematch_outfalls(o, permit_state(), i, permit_units()),
-        error = function(e) {
-          showNotification(
-            paste("Could not reach ATTAINS:", conditionMessage(e)),
-            type = "error"
-          )
-          for (k in MATCH_COLS) o[[k]][i] <- NA
-          o$match_method[i] <- "ATTAINS could not be reached"
-          o
-        }
-      )
-    )
+    o <- rematch_rows(o, i, sprintf("Finding the receiving water for outfall %s...", nmbr))
     rv$outfalls <- o
     fetch_unit_shapes()
     rv$map_redraw <- rv$map_redraw + 1
@@ -1707,17 +1846,49 @@ server <- function(input, output, session) {
     if (is.null(u) || !nzchar(u)) paste0(Sys.info()[["user"]], " (local)") else u
   }
 
-  # Save every moved outfall (old location: the last saved or ICIS one).
+  # Save the facility and every moved outfall (old location: the last saved
+  # or ICIS one).
   observeEvent(input$save_outfall_moves, {
     removeModal()
     o <- rv$outfalls
     orig <- rv$outfalls_original
-    mv <- which(o$moved)
-    req(length(mv))
+    mv <- outfalls_moved(o)
+    fac <- rv$facility
+    req(length(mv) || isTRUE(fac$moved))
     note <- input$move_note
     note <- if (nzchar(trimws(note %||% ""))) trimws(note) else NA_character_
     who <- edit_user()
     saved <- character(0)
+    fac_saved <- FALSE
+    if (isTRUE(fac$moved)) {
+      fo <- rv$facility_original
+      res <- tryCatch(
+        save_facility_edit(LOCATION_DB, rv$outfalls_permit, fo$lat, fo$lon, fo$source,
+                           fac$lat, fac$lon, who, note),
+        error = function(e) e
+      )
+      if (inherits(res, "error")) {
+        showNotification(
+          paste0("Could not save the facility's location (", conditionMessage(res),
+                 "). It is kept for this session only."),
+          type = "error", duration = 10
+        )
+      } else {
+        fac$source <- "Edited"
+        fac$moved <- FALSE
+        fac$edit_by <- who
+        fac$edit_on <- edit_date(res$submitdatetime[1])
+        fac$edit_note <- note
+        rv$facility <- fac
+        rv$facility_original <- fac
+        fac_saved <- TRUE
+        # Outfalls placed at the facility: undo now comes back to it here.
+        if (!is.null(o)) {
+          at_fac <- o$perm_feature_nmbr[o$location_source %in% "ICIS facility" & !o$moved %in% TRUE]
+          orig <- replace_outfall_rows(orig, o, at_fac)
+        }
+      }
+    }
     for (i in mv) {
       nm <- o$perm_feature_nmbr[i]
       j <- match(nm, orig$perm_feature_nmbr)
@@ -1747,31 +1918,37 @@ server <- function(input, output, session) {
     # Undo of unsaved moves now comes back to the saved locations.
     rv$outfalls_original <- replace_outfall_rows(orig, o, saved)
     rv$edit_start <- NULL
+    rv$edit_start_facility <- NULL
     rv$editing <- FALSE
-    if (length(saved)) {
+    if (length(saved) || fac_saved) {
       showNotification(
-        sprintf("Saved the new location%s of outfall%s %s.",
-                if (length(saved) > 1) "s" else "", if (length(saved) > 1) "s" else "",
-                paste(saved, collapse = ", ")),
+        sprintf("Saved the new location%s of %s.",
+                if (length(saved) + fac_saved > 1) "s" else "", moved_list(fac_saved, saved)),
         type = "message"
       )
     }
   })
 
-  # The restore dialog; `selected`: outfall numbers ticked to start with
-  # (all edited outfalls by default).
+  # The restore dialog; `selected`: outfall numbers (or "facility") ticked
+  # to start with (every saved edit by default).
   show_restore_modal <- function(selected = NULL) {
     o <- rv$outfalls
-    ed <- which(!is.na(o$edit_on))
-    req(length(ed))
-    choices <- stats::setNames(
-      o$perm_feature_nmbr[ed],
-      sprintf("%s (moved by %s on %s)", o$perm_feature_nmbr[ed], o$edit_by[ed], o$edit_on[ed])
+    fac <- rv$facility
+    ed <- if (is.null(o)) integer(0) else which(!is.na(o$edit_on))
+    fac_ed <- identical(fac$source, "Edited")
+    req(length(ed) || fac_ed)
+    choices <- c(
+      if (fac_ed) stats::setNames("facility", sprintf("Facility (moved by %s on %s)", fac$edit_by, fac$edit_on)),
+      stats::setNames(
+        o$perm_feature_nmbr[ed],
+        sprintf("Outfall %s (moved by %s on %s)", o$perm_feature_nmbr[ed], o$edit_by[ed], o$edit_on[ed])
+      )
     )
     showModal(modalDialog(
-      title = "Put outfalls back at their ICIS locations?",
-      p("This is saved for everyone who opens this permit. The edits stay in the history."),
-      checkboxGroupInput("restore_nmbrs", "Outfalls", choices = choices,
+      title = "Put back at the ICIS locations?",
+      p("This is saved for everyone who opens this permit. The edits stay in the history.",
+        if (fac_ed) " Outfalls that ICIS has no location for move with the facility."),
+      checkboxGroupInput("restore_nmbrs", "Locations", choices = choices,
                          selected = selected %||% unname(choices)),
       textAreaInput("restore_note", "Why (optional)", width = "100%", rows = 2),
       footer = tagList(
@@ -1784,19 +1961,39 @@ server <- function(input, output, session) {
   # The link on one outfall's "edited by" note in the table.
   observeEvent(input$restore_icis_one, {
     nm <- input$restore_icis_one
-    req(nm %in% rv$outfalls$perm_feature_nmbr)
+    req(nm %in% c("facility", rv$outfalls$perm_feature_nmbr))
     show_restore_modal(nm)
   })
 
   observeEvent(input$confirm_restore_icis, {
     nmbrs <- input$restore_nmbrs
     removeModal()
-    req(length(nmbrs), !is.null(rv$outfalls_icis))
+    req(length(nmbrs))
     o <- rv$outfalls
     icis <- rv$outfalls_icis
     who <- edit_user()
     done <- character(0)
+    fac_done <- FALSE
+    if ("facility" %in% nmbrs) {
+      fac <- rv$facility
+      res <- tryCatch(
+        save_facility_edit(LOCATION_DB, rv$outfalls_permit, fac$lat, fac$lon, fac$source,
+                           NA, NA, who, input$restore_note),
+        error = function(e) e
+      )
+      if (inherits(res, "error")) {
+        showNotification(paste("Could not restore the facility:", conditionMessage(res)),
+                         type = "error", duration = 10)
+      } else {
+        rv$facility <- rv$facility_icis
+        rv$facility_original <- rv$facility_icis
+        if (!is.null(rv$edit_start_facility)) rv$edit_start_facility <- rv$facility_icis
+        fac_done <- TRUE
+      }
+      nmbrs <- setdiff(nmbrs, "facility")
+    }
     for (nm in nmbrs) {
+      if (is.null(o) || is.null(icis)) break
       i <- match(nm, o$perm_feature_nmbr)
       if (is.na(i)) next
       res <- tryCatch(
@@ -1816,31 +2013,33 @@ server <- function(input, output, session) {
       o[i, ] <- icis[match(nm, icis$perm_feature_nmbr), names(o)]
       done <- c(done, nm)
     }
-    req(length(done))
-    todo <- which(o$perm_feature_nmbr %in% done & is.na(o$match_method) & !is.na(o$lat))
-    if (length(todo)) {
-      o <- withProgress(
-        message = "Finding receiving waters in ATTAINS...", value = 0.5,
-        tryCatch(rematch_outfalls(o, permit_state(), todo, permit_units()),
-                 error = function(e) o)
-      )
+    req(length(done) || fac_done)
+    # Outfalls with no location of their own go where the facility now is
+    # (back at ICIS's facility location, or still at an edited one).
+    fo <- follow_facility(o, rv$facility)
+    o <- fo$outfalls
+    changed <- unique(c(done, if (!is.null(o)) o$perm_feature_nmbr[fo$rows]))
+    if (!is.null(o)) {
+      todo <- which(o$perm_feature_nmbr %in% changed & is.na(o$match_method) & !is.na(o$lat))
+      o <- rematch_rows(o, todo, "Finding receiving waters in ATTAINS...")
     }
     rv$outfalls <- o
-    rv$outfalls_original <- replace_outfall_rows(rv$outfalls_original, o, done)
+    rv$outfalls_original <- replace_outfall_rows(rv$outfalls_original, o, changed)
     # Cancel keeps the restore.
-    rv$edit_start <- replace_outfall_rows(rv$edit_start, o, done)
+    rv$edit_start <- replace_outfall_rows(rv$edit_start, o, changed)
     fetch_unit_shapes()
     rv$map_redraw <- rv$map_redraw + 1
     apply_receiving_water_types(sprintf(
-      "Outfall%s %s back at the ICIS location. ",
-      if (length(done) > 1) "s" else "", paste(done, collapse = ", ")
+      "Put %s back at the ICIS location%s. ",
+      moved_list(fac_done, done), if (length(done) + fac_done > 1) "s" else ""
     ))
   })
 
   observeEvent(input$reset_outfalls, {
     rv$outfalls <- rv$outfalls_original
+    if (!is.null(rv$facility_original)) rv$facility <- rv$facility_original
     rv$map_redraw <- rv$map_redraw + 1
-    apply_receiving_water_types("Outfall locations restored. ")
+    apply_receiving_water_types("Locations restored. ")
   })
 
   # Redraw outfalls and units on the existing map (keeps the zoom).
@@ -1849,6 +2048,8 @@ server <- function(input, output, session) {
       clearGroup("Outfalls") %>%
       clearGroup("Receiving water") %>%
       draw_receiving_waters(rv$outfalls, rv$unit_shapes, draggable = isTRUE(rv$editing)) %>%
+      clearGroup("Facility") %>%
+      draw_facility(rv$facility, draggable = isTRUE(rv$editing)) %>%
       clearGroup("Nearby waters") %>%
       draw_nearby_waters(nearby(), rv$outfalls)
   })
@@ -2912,6 +3113,32 @@ server <- function(input, output, session) {
     )
   }
 
+  # The facility point (rv$facility), draggable while Edit locations is on.
+  # Works on a new map or a leafletProxy.
+  draw_facility <- function(m, fac, draggable = FALSE) {
+    if (!fac_on_map(fac)) return(m)
+    addMarkers(
+      m,
+      lng = fac$lon,
+      lat = fac$lat,
+      layerId = "facility",
+      icon = makeIcon(
+        MAP_ICONS[["facility"]], iconWidth = MAP_ICON_PX, iconHeight = MAP_ICON_PX,
+        iconAnchorX = MAP_ICON_PX / 2, iconAnchorY = MAP_ICON_PX / 2
+      ),
+      label = if (isTRUE(fac$moved)) {
+        "Facility location (moved, not saved)"
+      } else if (identical(fac$source, "Edited")) {
+        sprintf("Facility location (edited by %s on %s)", fac$edit_by, fac$edit_on)
+      } else {
+        "Facility location (ICIS)"
+      },
+      options = markerOptions(draggable = draggable,
+                              title = if (draggable) "Drag to the facility's location" else ""),
+      group = "Facility"
+    )
+  }
+
   # Corners of the box around the points, widened by pad_m meters.
   padded_bounds <- function(lat, lon, pad_m = 100) {
     dlat <- pad_m / 111320
@@ -2923,25 +3150,14 @@ server <- function(input, output, session) {
     req(rv$selected_facility)
     f <- rv$selected_facility
     o <- isolate(rv$outfalls)
+    fac <- isolate(rv$facility) %||% facility_state(f$FacLat, f$FacLong)
     m <- leaflet() %>%
       addProviderTiles(providers$Esri.WorldImagery, group = "Satellite") %>%
       addTiles(group = "Street map") %>%
       # Nearby waters go under the matched units (overlayPane is 400).
       addMapPane("nearby_waters", zIndex = 380) %>%
-      draw_receiving_waters(o, isolate(rv$unit_shapes), draggable = isTRUE(isolate(rv$editing)))
-    if (isTRUE(is.finite(f$FacLat) && is.finite(f$FacLong))) {
-      m <- addMarkers(
-        m,
-        lng = f$FacLong,
-        lat = f$FacLat,
-        icon = makeIcon(
-          MAP_ICONS[["facility"]], iconWidth = MAP_ICON_PX, iconHeight = MAP_ICON_PX,
-          iconAnchorX = MAP_ICON_PX / 2, iconAnchorY = MAP_ICON_PX / 2
-        ),
-        label = "Facility location (ICIS)",
-        group = "Facility"
-      )
-    }
+      draw_receiving_waters(o, isolate(rv$unit_shapes), draggable = isTRUE(isolate(rv$editing))) %>%
+      draw_facility(fac, draggable = isTRUE(isolate(rv$editing)))
     m <- m %>%
       addLayersControl(
         baseGroups = c("Satellite", "Street map"),
@@ -2954,8 +3170,8 @@ server <- function(input, output, session) {
       # The facility details take the top left; zoom buttons go bottom right.
       htmlwidgets::onRender("function(el, x) { this.zoomControl.setPosition('bottomright'); }")
     # Frame the facility and outfalls with 100 m to spare.
-    lat <- c(f$FacLat, o$lat)
-    lon <- c(f$FacLong, o$lon)
+    lat <- c(fac$lat, o$lat)
+    lon <- c(fac$lon, o$lon)
     keep <- !is.na(lat) & !is.na(lon)
     if (!any(keep)) {
       return(m)

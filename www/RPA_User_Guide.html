@@ -2361,7 +2361,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#sec-permit-map" id="toc-sec-permit-map" class="nav-link" data-scroll-target="#sec-permit-map">The Permit Map</a></li>
   <li><a href="#sec-receiving-waters" id="toc-sec-receiving-waters" class="nav-link" data-scroll-target="#sec-receiving-waters">Receiving Waters and the Water Type</a></li>
-  <li><a href="#sec-edit-locations" id="toc-sec-edit-locations" class="nav-link" data-scroll-target="#sec-edit-locations">Editing Outfall Locations</a></li>
+  <li><a href="#sec-edit-locations" id="toc-sec-edit-locations" class="nav-link" data-scroll-target="#sec-edit-locations">Editing Outfall and Facility Locations</a></li>
   <li><a href="#sec-date-range" id="toc-sec-date-range" class="nav-link" data-scroll-target="#sec-date-range">Date Range</a></li>
   </ul></li>
   <li><a href="#sec-configure-filters" id="toc-sec-configure-filters" class="nav-link" data-scroll-target="#sec-configure-filters">Step 2: Configure Filters</a>
@@ -2639,7 +2639,7 @@ Note
 <h3 class="anchored" data-anchor-id="sec-permit-map">The Permit Map</h3>
 <p>The map shows the facility and its outfalls on satellite imagery (switch to a street map in the layer box at the top right, where each layer can also be turned off):</p>
 <ul>
-<li><strong>Facility</strong> (yellow) — the facility location in ICIS</li>
+<li><strong>Facility</strong> (yellow) — the facility location in ICIS, or where a permit writer moved it</li>
 <li><strong>Outfalls</strong> — external outfalls (E, blue) and internal outfalls (I, pink), labeled with their outfall numbers, at their locations in ICIS. An outfall with no location of its own is placed at the facility.</li>
 <li><strong>Receiving water</strong> — the ATTAINS assessment unit each outfall is matched to: the nearest unit, drawn thick, in the color of the Water Type it sets (see <a href="#sec-receiving-waters" class="quarto-xref">Section 4.1.2</a>)</li>
 <li><strong>Nearby waters</strong> — every other assessment unit in view, drawn thin in the same colors, so you can see the waters around the facility before moving an outfall. They load as you pan and zoom, once the map is zoomed in to about 15 km across.</li>
@@ -2647,7 +2647,7 @@ Note
 <p>The legend at the bottom left gives the colors. Hover over a water to see its name, assessment unit ID, and the Water Type it would set. The box at the top left gives the facility’s city, last permit status, and effective date; the permit number and name are in the search box.</p>
 <p>Under the map:</p>
 <ul>
-<li><strong>Edit locations</strong> — move outfalls that are in the wrong place (see <a href="#sec-edit-locations" class="quarto-xref">Section 4.1.3</a>)</li>
+<li><strong>Edit locations</strong> — move outfalls, or the facility, when they are in the wrong place (see <a href="#sec-edit-locations" class="quarto-xref">Section 4.1.3</a>)</li>
 <li><strong>Show outfall table</strong> — opens the table of each outfall’s receiving water (see <a href="#sec-receiving-waters" class="quarto-xref">Section 4.1.2</a>); the button then reads <strong>Hide outfall table</strong></li>
 <li><strong>Open ECHO page</strong> — the facility’s ECHO Detailed Facility Report, in a new tab</li>
 </ul>
@@ -2658,20 +2658,21 @@ Note
 <p>The <strong>outfall table</strong> (opened with <strong>Show outfall table</strong>) has a row for each receiving water: the assessment unit (with a link to its How’s My Waterway report and its distance from the outfall), the outfalls matched to it, the kind of water, its designated uses, the Water Type it sets, and the receiving water named in ICIS. A warning appears when the ICIS name and the ATTAINS name differ — often a sign that an outfall’s location is off.</p>
 </section>
 <section id="sec-edit-locations" class="level3">
-<h3 class="anchored" data-anchor-id="sec-edit-locations">Editing Outfall Locations</h3>
-<p>Outfall locations in ICIS are sometimes missing or wrong. To move outfalls:</p>
+<h3 class="anchored" data-anchor-id="sec-edit-locations">Editing Outfall and Facility Locations</h3>
+<p>Outfall and facility locations in ICIS are sometimes missing or wrong. To move them:</p>
 <ol type="1">
 <li>Click <strong>Edit locations</strong> under the map. The map gets an orange border, and the buttons change to <strong>Save edits</strong> and <strong>Cancel</strong>.</li>
 <li>Drag each outfall to its discharge point. Each is matched again to the nearest assessment unit when you drop it, and the Water Type is updated.</li>
-<li>Click <strong>Save edits</strong>. A dialog lists the outfalls you moved and their new receiving waters, with an optional box for why they moved. Choose:
+<li>Drag the facility (yellow) to the facility’s location if it is wrong. Outfalls that ICIS has no location for are drawn at the facility, so they move with it and are matched again, unless you have already dragged them somewhere else.</li>
+<li>Click <strong>Save edits</strong>. A dialog lists what you moved and the new receiving waters, with an optional box for why. Choose:
 <ul>
 <li><strong>Save for everyone</strong> — the new locations are saved, and everyone who opens the permit sees them, with your name and the date in the outfall table</li>
 <li><strong>This session only</strong> — the moves are kept until you close the app; <strong>Undo unsaved moves</strong> under the map puts them back</li>
 <li><strong>Keep editing</strong> — back to the map</li>
 </ul></li>
 </ol>
-<p><strong>Cancel</strong> puts every outfall back where it was when you clicked <strong>Edit locations</strong>. Outfalls can only be dragged while editing is on.</p>
-<p>To put saved locations back at the ICIS locations, click <strong>Restore ICIS locations</strong> (shown while editing when the permit has saved locations), or the <strong>restore ICIS location</strong> link on an outfall’s note in the outfall table. Restoring is saved for everyone too; earlier edits are kept in the history.</p>
+<p><strong>Cancel</strong> puts the facility and every outfall back where they were when you clicked <strong>Edit locations</strong>. Nothing can be dragged while editing is off.</p>
+<p>To put saved locations back at the ICIS locations, click <strong>Restore ICIS locations</strong> (shown while editing when the permit has saved locations) and tick the facility or outfalls to restore, or click the <strong>restore ICIS location</strong> link on a note in the outfall table (a saved facility location has its note above the table). Restoring is saved for everyone too; earlier edits are kept in the history.</p>
 </section>
 <section id="sec-date-range" class="level3">
 <h3 class="anchored" data-anchor-id="sec-date-range">Date Range</h3>

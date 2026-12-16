@@ -176,17 +176,21 @@ jurisdiction under `attains.water_type_rules` in `config/jurisdictions.yml`
 (Region 10: marine, fresh with a drinking water use, fresh; Puerto Rico: the
 ATTAINS use class where there is one).
 
-**Outfall locations edited by permit writers.** With *Edit locations* (under the
-map) on, a writer can drag outfalls to their discharge points; each is matched
-again there. *Save edits* saves all the moves at once for everyone (or for the
-session only), and *Cancel* puts them back. Saved locations go to the `outfall_locations`
-table of the sewershed submissions database (PostgreSQL), created by
-`db/004_outfall_locations.sql` in the sewershed_plus repo (run it with that
-repo's `db/run_sql.R`). Every save adds a row with the old and new location, the
-writer's Posit Connect username, the date and an optional reason; nothing is
-overwritten. The next user of the permit sees the outfall at its saved location
-with "edited by ... on ...", and *Restore ICIS locations* puts outfalls back
-(also saved, as a new row). The code is in `R/location_edits.R`.
+**Outfall and facility locations edited by permit writers.** With *Edit
+locations* (under the map) on, a writer can drag outfalls to their discharge
+points, and the facility to its location; outfalls are matched again where they
+land. Outfalls that ICIS has no location for are drawn at the facility and move
+with it, unless someone has placed them. *Save edits* saves all the moves at
+once for everyone (or for the session only), and *Cancel* puts them back. Saved
+locations go to the `outfall_locations` and `facility_locations` tables of the
+sewershed submissions database (PostgreSQL), created by
+`db/004_outfall_locations.sql` and `db/005_facility_locations.sql` in the
+sewershed_plus repo (run them with that repo's `db/run_sql.R`). Every save adds
+a row with the old and new location, the writer's Posit Connect username, the
+date and an optional reason; nothing is overwritten. The next user of the
+permit sees the outfall or facility at its saved location with "edited by ...
+on ...", and *Restore ICIS locations* puts them back (also saved, as a new
+row). The code is in `R/location_edits.R`.
 
 The app logs in with the sewershed map's account, from environment variables:
 on Posit Connect the same ones the sewershed map uses (`DBNAME`, `HOST`,

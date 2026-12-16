@@ -243,7 +243,7 @@ Once a facility is selected, a map of the facility fills most of the page, and t
 
 The map shows the facility and its outfalls on satellite imagery (switch to a street map in the layer box at the top right, where each layer can also be turned off):
 
-- **Facility** (yellow) — the facility location in ICIS
+- **Facility** (yellow) — the facility location in ICIS, or where a permit writer moved it
 - **Outfalls** — external outfalls (E, blue) and internal outfalls (I, pink), labeled with their outfall numbers, at their locations in ICIS. An outfall with no location of its own is placed at the facility.
 - **Receiving water** — the ATTAINS assessment unit each outfall is matched to: the nearest unit, drawn thick, in the color of the Water Type it sets (see @sec-receiving-waters)
 - **Nearby waters** — every other assessment unit in view, drawn thin in the same colors, so you can see the waters around the facility before moving an outfall. They load as you pan and zoom, once the map is zoomed in to about 15 km across.
@@ -252,7 +252,7 @@ The legend at the bottom left gives the colors. Hover over a water to see its na
 
 Under the map:
 
-- **Edit locations** — move outfalls that are in the wrong place (see @sec-edit-locations)
+- **Edit locations** — move outfalls, or the facility, when they are in the wrong place (see @sec-edit-locations)
 - **Show outfall table** — opens the table of each outfall's receiving water (see @sec-receiving-waters); the button then reads **Hide outfall table**
 - **Open ECHO page** — the facility's ECHO Detailed Facility Report, in a new tab
 
@@ -262,20 +262,21 @@ Each outfall is matched to the nearest ATTAINS assessment unit, and the **Water 
 
 The **outfall table** (opened with **Show outfall table**) has a row for each receiving water: the assessment unit (with a link to its How's My Waterway report and its distance from the outfall), the outfalls matched to it, the kind of water, its designated uses, the Water Type it sets, and the receiving water named in ICIS. A warning appears when the ICIS name and the ATTAINS name differ — often a sign that an outfall's location is off.
 
-### Editing Outfall Locations {#sec-edit-locations}
+### Editing Outfall and Facility Locations {#sec-edit-locations}
 
-Outfall locations in ICIS are sometimes missing or wrong. To move outfalls:
+Outfall and facility locations in ICIS are sometimes missing or wrong. To move them:
 
 1. Click **Edit locations** under the map. The map gets an orange border, and the buttons change to **Save edits** and **Cancel**.
 2. Drag each outfall to its discharge point. Each is matched again to the nearest assessment unit when you drop it, and the Water Type is updated.
-3. Click **Save edits**. A dialog lists the outfalls you moved and their new receiving waters, with an optional box for why they moved. Choose:
+3. Drag the facility (yellow) to the facility's location if it is wrong. Outfalls that ICIS has no location for are drawn at the facility, so they move with it and are matched again, unless you have already dragged them somewhere else.
+4. Click **Save edits**. A dialog lists what you moved and the new receiving waters, with an optional box for why. Choose:
    - **Save for everyone** — the new locations are saved, and everyone who opens the permit sees them, with your name and the date in the outfall table
    - **This session only** — the moves are kept until you close the app; **Undo unsaved moves** under the map puts them back
    - **Keep editing** — back to the map
 
-**Cancel** puts every outfall back where it was when you clicked **Edit locations**. Outfalls can only be dragged while editing is on.
+**Cancel** puts the facility and every outfall back where they were when you clicked **Edit locations**. Nothing can be dragged while editing is off.
 
-To put saved locations back at the ICIS locations, click **Restore ICIS locations** (shown while editing when the permit has saved locations), or the **restore ICIS location** link on an outfall's note in the outfall table. Restoring is saved for everyone too; earlier edits are kept in the history.
+To put saved locations back at the ICIS locations, click **Restore ICIS locations** (shown while editing when the permit has saved locations) and tick the facility or outfalls to restore, or click the **restore ICIS location** link on a note in the outfall table (a saved facility location has its note above the table). Restoring is saved for everyone too; earlier edits are kept in the history.
 
 ### Date Range {#sec-date-range}
 
